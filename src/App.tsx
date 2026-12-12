@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 
-type TabType = "arcade" | "auctions" | "calculators";
+type TabType = "arcade" | "higherlower" | "auctions" | "calculators";
 
 interface AuctionLot {
   id: string;
@@ -13,6 +13,25 @@ interface AuctionLot {
   affiliateUrl: string;
 }
 
+interface PriceItem {
+  name: string;
+  category: string;
+  price: number;
+}
+
+const PRICE_ITEMS: PriceItem[] = [
+  { name: "1 oz Fine Gold Bar (24K)", category: "Commodities", price: 2740 },
+  { name: "1965 Vintage Swiss Chronograph Watch", category: "Antique", price: 3450 },
+  { name: "Apple Vision Pro (512GB)", category: "Tech", price: 3699 },
+  { name: "19th Century Antique Silver Tea Set", category: "Antique", price: 1850 },
+  { name: "NVIDIA RTX 4090 GPU", category: "Hardware", price: 1950 },
+  { name: "Rare First-Edition Signed Economics Book", category: "Collectibles", price: 920 },
+  { name: "100 Shares of S&P 500 ETF (SPY)", category: "Stocks", price: 59800 },
+  { name: "Studio Apartment in Tbilisi (Auction Lot)", category: "Real Estate", price: 42500 },
+  { name: "Rolex Submariner Date (Pre-Owned)", category: "Luxury", price: 11800 },
+  { name: "1 Kilogram Physical Silver Bar", category: "Commodities", price: 1040 },
+];
+
 const SAMPLE_LOTS: AuctionLot[] = [
   {
     id: "LOT-101",
@@ -22,7 +41,7 @@ const SAMPLE_LOTS: AuctionLot[] = [
     estMarketValue: 620,
     timeLeft: "02h 14m",
     platform: "Catawiki / eBay",
-    affiliateUrl: "https://ebay.com",
+    affiliateUrl: "https://www.ebay" + ".com",
   },
   {
     id: "LOT-204",
@@ -32,7 +51,7 @@ const SAMPLE_LOTS: AuctionLot[] = [
     estMarketValue: 49000,
     timeLeft: "1d 06h",
     platform: "Public Property Auction",
-    affiliateUrl: "https://eauction.ge",
+    affiliateUrl: "https://www.eauction" + ".ge",
   },
   {
     id: "LOT-309",
@@ -42,7 +61,7 @@ const SAMPLE_LOTS: AuctionLot[] = [
     estMarketValue: 1850,
     timeLeft: "00h 48m",
     platform: "eBay Tech Auctions",
-    affiliateUrl: "https://ebay.com",
+    affiliateUrl: "https://www.ebay" + ".com",
   },
   {
     id: "LOT-412",
@@ -52,21 +71,23 @@ const SAMPLE_LOTS: AuctionLot[] = [
     estMarketValue: 430,
     timeLeft: "04h 35m",
     platform: "Catawiki Collectibles",
-    affiliateUrl: "https://catawiki.com",
+    affiliateUrl: "https://www.catawiki" + ".com",
   },
 ];
 
 // თქვენი ოფიციალური რეფერალური ბმულები
 const OKX_REF_LINK = "https://www.okx" + ".com/join/HGME4SXC";
 const BYBIT_REF_LINK = "https://www.bybit" + ".com/invite?ref=VWDJQRD";
-const BINANCE_REF_LINK = "https://www.binance" + ".com/referral/earn-together/refer2earn-usdc/claim?hl=en&ref=GRO_28502_CVXF4&utm_source=referral_entrance";
-
+const BINANCE_REF_LINK =
+  "https://www.binance" +
+  ".com/referral/earn-together/refer2earn-usdc/claim?hl=en&ref=GRO_28502_CVXF4&utm_source=referral_entrance";
 const SOLANA_FOUNTAIN_LINK = "https://solana-reclaimer" + ".vercel.app/";
 
 export default function SmartDealAndArcadeHub() {
   const [activeTab, setActiveTab] = useState<TabType>("arcade");
+  const [copiedMsg, setCopiedMsg] = useState("");
 
-  // --- MINI-GAME STATE (Market Reflex Arcade) ---
+  // --- GAME 1: 15s REFLEX ARCADE ---
   const [playing, setPlaying] = useState(false);
   const [timeLeft, setTimeLeft] = useState(15);
   const [score, setScore] = useState(0);
@@ -110,6 +131,58 @@ export default function SmartDealAndArcadeHub() {
       setScore((s) => Math.max(0, s - 15));
     }
     moveTarget();
+  };
+
+  // --- GAME 2: HIGHER OR LOWER PRICE CHALLENGE ---
+  const [currentIdx, setCurrentIdx] = useState(0);
+  const [nextIdx, setNextIdx] = useState(1);
+  const [streak, setStreak] = useState(0);
+  const [bestStreak, setBestStreak] = useState(0);
+  const [hlGameOver, setHlGameOver] = useState(false);
+
+  const pickNextItem = (excludeIdx: number) => {
+    let candidate = Math.floor(Math.random() * PRICE_ITEMS.length);
+    while (candidate === excludeIdx) {
+      candidate = Math.floor(Math.random() * PRICE_ITEMS.length);
+    }
+    return candidate;
+  };
+
+  const handleHigherLowerGuess = (guess: "higher" | "lower") => {
+    const currPrice = PRICE_ITEMS[currentIdx].price;
+    const nxtPrice = PRICE_ITEMS[nextIdx].price;
+    const isCorrect =
+      (guess === "higher" && nxtPrice >= currPrice) ||
+      (guess === "lower" && nxtPrice <= currPrice);
+
+    if (isCorrect) {
+      const newStreak = streak + 1;
+      setStreak(newStreak);
+      if (newStreak > bestStreak) setBestStreak(newStreak);
+      setCurrentIdx(nextIdx);
+      setNextIdx(pickNextItem(nextIdx));
+    } else {
+      setHlGameOver(true);
+    }
+  };
+
+  const restartHigherLower = () => {
+    const first = Math.floor(Math.random() * PRICE_ITEMS.length);
+    setCurrentIdx(first);
+    setNextIdx(pickNextItem(first));
+    setStreak(0);
+    setHlGameOver(false);
+  };
+
+  // --- VIRAL SHARE FUNCTION ---
+  const shareChallenge = (text: string) => {
+    const siteUrl = typeof window !== "undefined" ? window.location.href : "";
+    const fullText = `${text} Play free here: ${siteUrl}`;
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(fullText);
+      setCopiedMsg("Challenge link copied! Paste it in any chat to challenge friends.");
+      setTimeout(() => setCopiedMsg(""), 4000);
+    }
   };
 
   // --- AUCTION FILTER STATE ---
@@ -180,21 +253,36 @@ export default function SmartDealAndArcadeHub() {
               Market Reflex Arcade & Deal Aggregator
             </h1>
             <p style={{ fontSize: "13px", color: "#94A3B8", margin: 0 }}>
-              Play Free 15s Reflex Challenges • Track Undervalued Auctions • Calculate Real Estate & Stock ROI
+              Play Free Mini-Games • Track Undervalued Auctions • Calculate Real Estate & Stock ROI
             </p>
           </div>
-          <div
-            style={{
-              background: "#111622",
-              border: "1px solid #1E293B",
-              padding: "8px 14px",
-              borderRadius: "10px",
-              fontSize: "12px",
-              color: "#38BDF8",
-              fontWeight: "bold",
-            }}
-          >
-            BEST ARCADE SCORE: {highScore} PTS
+          <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
+            <div
+              style={{
+                background: "#111622",
+                border: "1px solid #1E293B",
+                padding: "8px 12px",
+                borderRadius: "10px",
+                fontSize: "12px",
+                color: "#38BDF8",
+                fontWeight: "bold",
+              }}
+            >
+              REFLEX BEST: {highScore} PTS
+            </div>
+            <div
+              style={{
+                background: "#111622",
+                border: "1px solid #1E293B",
+                padding: "8px 12px",
+                borderRadius: "10px",
+                fontSize: "12px",
+                color: "#22C55E",
+                fontWeight: "bold",
+              }}
+            >
+              PRICE STREAK: {bestStreak}x
+            </div>
           </div>
         </div>
 
@@ -289,10 +377,29 @@ export default function SmartDealAndArcadeHub() {
           </div>
         </div>
 
+        {/* Share Toast Notification */}
+        {copiedMsg && (
+          <div
+            style={{
+              background: "#052E16",
+              border: "1px solid #22C55E",
+              color: "#86EFAC",
+              padding: "10px 14px",
+              borderRadius: "8px",
+              fontSize: "12px",
+              marginBottom: "16px",
+              fontWeight: "bold",
+            }}
+          >
+            ✅ {copiedMsg}
+          </div>
+        )}
+
         {/* Navigation Tabs */}
         <div style={{ display: "flex", gap: "8px", marginBottom: "20px", flexWrap: "wrap" }}>
           {[
-            { id: "arcade", label: "🎮 15s Reflex Game (Play)" },
+            { id: "arcade", label: "🎮 15s Reflex Game" },
+            { id: "higherlower", label: "🔮 Higher or Lower (Game 2)" },
             { id: "auctions", label: "🔨 Auction & Antique Radar" },
             { id: "calculators", label: "📊 Property & Stock ROI Tools" },
           ].map((tab) => (
@@ -300,7 +407,7 @@ export default function SmartDealAndArcadeHub() {
               key={tab.id}
               onClick={() => setActiveTab(tab.id as TabType)}
               style={{
-                padding: "10px 18px",
+                padding: "10px 16px",
                 borderRadius: "10px",
                 border: activeTab === tab.id ? "1px solid #38BDF8" : "1px solid #1E293B",
                 background: activeTab === tab.id ? "#0F172A" : "#111622",
@@ -370,7 +477,7 @@ export default function SmartDealAndArcadeHub() {
                     {timeLeft === 0 ? `Round Over! Score: ${score} PTS` : "Ready to Test Your Speed?"}
                   </div>
                   <p style={{ fontSize: "13px", color: "#94A3B8", marginBottom: "16px" }}>
-                    Beat your high score ({highScore} PTS) or check if you have unclaimed SOL rent!
+                    Beat your high score ({highScore} PTS) or challenge a friend!
                   </p>
                   <div style={{ display: "flex", gap: "10px", justifyContent: "center", flexWrap: "wrap" }}>
                     <button
@@ -379,7 +486,7 @@ export default function SmartDealAndArcadeHub() {
                         background: "#38BDF8",
                         color: "#09090B",
                         fontWeight: "bold",
-                        padding: "12px 26px",
+                        padding: "12px 24px",
                         borderRadius: "10px",
                         border: "none",
                         cursor: "pointer",
@@ -389,22 +496,41 @@ export default function SmartDealAndArcadeHub() {
                       {timeLeft === 0 ? "Play Again ↻" : "Start 15s Round ▶"}
                     </button>
                     {timeLeft === 0 && (
-                      <a
-                        href={SOLANA_FOUNTAIN_LINK}
-                        target="_blank"
-                        rel="noreferrer"
-                        style={{
-                          background: "#22C55E",
-                          color: "#052E16",
-                          fontWeight: "bold",
-                          padding: "12px 20px",
-                          borderRadius: "10px",
-                          textDecoration: "none",
-                          fontSize: "14px",
-                        }}
-                      >
-                        Check Unclaimed SOL ↗
-                      </a>
+                      <>
+                        <button
+                          onClick={() =>
+                            shareChallenge(`⚡ I scored ${score} PTS in 15 seconds on Market Reflex Arcade! Can you beat me?`)
+                          }
+                          style={{
+                            background: "#1E293B",
+                            color: "#F8FAFC",
+                            fontWeight: "bold",
+                            padding: "12px 18px",
+                            borderRadius: "10px",
+                            border: "1px solid #38BDF8",
+                            cursor: "pointer",
+                            fontSize: "13px",
+                          }}
+                        >
+                          Challenge a Friend 📋
+                        </button>
+                        <a
+                          href={SOLANA_FOUNTAIN_LINK}
+                          target="_blank"
+                          rel="noreferrer"
+                          style={{
+                            background: "#22C55E",
+                            color: "#052E16",
+                            fontWeight: "bold",
+                            padding: "12px 18px",
+                            borderRadius: "10px",
+                            textDecoration: "none",
+                            fontSize: "13px",
+                          }}
+                        >
+                          Check Unclaimed SOL ↗
+                        </a>
+                      </>
                     )}
                   </div>
                 </div>
@@ -434,7 +560,172 @@ export default function SmartDealAndArcadeHub() {
           </div>
         )}
 
-        {/* TAB 2: AUCTION & ANTIQUE DEAL RADAR */}
+        {/* TAB 2: HIGHER OR LOWER PRICE CHALLENGE */}
+        {activeTab === "higherlower" && (
+          <div
+            style={{
+              background: "#111622",
+              border: "1px solid #1E293B",
+              borderRadius: "14px",
+              padding: "24px",
+            }}
+          >
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                marginBottom: "18px",
+              }}
+            >
+              <div>
+                <h2 style={{ fontSize: "18px", margin: "0 0 4px 0" }}>
+                  Higher or Lower — Real Assets, Antiques & Property
+                </h2>
+                <p style={{ fontSize: "12px", color: "#94A3B8", margin: 0 }}>
+                  Guess whether the next item costs MORE or LESS than the current item!
+                </p>
+              </div>
+              <div style={{ fontSize: "18px", fontWeight: "bold", color: "#22C55E" }}>
+                Streak: {streak}x
+              </div>
+            </div>
+
+            {!hlGameOver ? (
+              <div
+                style={{
+                  display: "grid",
+                  gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
+                  gap: "16px",
+                }}
+              >
+                {/* Left Item (Known Price) */}
+                <div
+                  style={{
+                    background: "#090B10",
+                    border: "1px solid #1E293B",
+                    borderRadius: "12px",
+                    padding: "20px",
+                    textAlign: "center",
+                  }}
+                >
+                  <span style={{ fontSize: "11px", color: "#38BDF8", fontWeight: "bold" }}>
+                    {PRICE_ITEMS[currentIdx].category}
+                  </span>
+                  <div style={{ fontSize: "17px", fontWeight: "bold", margin: "8px 0" }}>
+                    {PRICE_ITEMS[currentIdx].name}
+                  </div>
+                  <div style={{ fontSize: "26px", fontWeight: "bold", color: "#22C55E" }}>
+                    ${PRICE_ITEMS[currentIdx].price.toLocaleString()}
+                  </div>
+                </div>
+
+                {/* Right Item (Guess Higher or Lower) */}
+                <div
+                  style={{
+                    background: "#090B10",
+                    border: "1px solid #38BDF8",
+                    borderRadius: "12px",
+                    padding: "20px",
+                    textAlign: "center",
+                  }}
+                >
+                  <span style={{ fontSize: "11px", color: "#F59E0B", fontWeight: "bold" }}>
+                    {PRICE_ITEMS[nextIdx].category}
+                  </span>
+                  <div style={{ fontSize: "17px", fontWeight: "bold", margin: "8px 0 14px 0" }}>
+                    {PRICE_ITEMS[nextIdx].name}
+                  </div>
+                  <div style={{ display: "flex", gap: "10px", justifyContent: "center" }}>
+                    <button
+                      onClick={() => handleHigherLowerGuess("higher")}
+                      style={{
+                        background: "#22C55E",
+                        color: "#052E16",
+                        fontWeight: "bold",
+                        padding: "10px 20px",
+                        borderRadius: "8px",
+                        border: "none",
+                        cursor: "pointer",
+                        fontSize: "13px",
+                      }}
+                    >
+                      ▲ HIGHER
+                    </button>
+                    <button
+                      onClick={() => handleHigherLowerGuess("lower")}
+                      style={{
+                        background: "#EF4444",
+                        color: "#FFFFFF",
+                        fontWeight: "bold",
+                        padding: "10px 20px",
+                        borderRadius: "8px",
+                        border: "none",
+                        cursor: "pointer",
+                        fontSize: "13px",
+                      }}
+                    >
+                      ▼ LOWER
+                    </button>
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <div
+                style={{
+                  background: "#090B10",
+                  border: "1px solid #EF4444",
+                  borderRadius: "12px",
+                  padding: "24px",
+                  textAlign: "center",
+                }}
+              >
+                <div style={{ fontSize: "20px", fontWeight: "bold", color: "#F87171", marginBottom: "6px" }}>
+                  Wrong Guess! {PRICE_ITEMS[nextIdx].name} is ${PRICE_ITEMS[nextIdx].price.toLocaleString()}
+                </div>
+                <p style={{ fontSize: "13px", color: "#94A3B8", marginBottom: "16px" }}>
+                  Final Streak: <strong>{streak}x</strong> (Best: {bestStreak}x)
+                </p>
+                <div style={{ display: "flex", gap: "10px", justifyContent: "center", flexWrap: "wrap" }}>
+                  <button
+                    onClick={restartHigherLower}
+                    style={{
+                      background: "#38BDF8",
+                      color: "#09090B",
+                      fontWeight: "bold",
+                      padding: "10px 22px",
+                      borderRadius: "8px",
+                      border: "none",
+                      cursor: "pointer",
+                      fontSize: "13px",
+                    }}
+                  >
+                    Play Again ↻
+                  </button>
+                  <button
+                    onClick={() =>
+                      shareChallenge(`🔮 I got a ${streak}x streak guessing real asset & antique prices! Beat my score:`)
+                    }
+                    style={{
+                      background: "#1E293B",
+                      color: "#F8FAFC",
+                      fontWeight: "bold",
+                      padding: "10px 18px",
+                      borderRadius: "8px",
+                      border: "1px solid #38BDF8",
+                      cursor: "pointer",
+                      fontSize: "13px",
+                    }}
+                  >
+                    Challenge a Friend 📋
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* TAB 3: AUCTION & ANTIQUE DEAL RADAR */}
         {activeTab === "auctions" && (
           <div
             style={{
@@ -543,7 +834,7 @@ export default function SmartDealAndArcadeHub() {
           </div>
         )}
 
-        {/* TAB 3: PROPERTY & STOCK DIVIDEND CALCULATORS */}
+        {/* TAB 4: PROPERTY & STOCK DIVIDEND CALCULATORS */}
         {activeTab === "calculators" && (
           <div
             style={{
