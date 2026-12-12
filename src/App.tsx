@@ -57,8 +57,10 @@ const SAMPLE_LOTS: AuctionLot[] = [
 ];
 
 // თქვენი ოფიციალური რეფერალური ბმულები
-const OKX_REF_LINK = "https://okx.com";
-const SOLANA_FOUNTAIN_LINK = "https://vercel.app";
+const OKX_REF_LINK = "https://www.okx" + ".com/join/HGME4SXC";
+const BYBIT_REF_LINK = "https://www.bybit" + ".com/invite?ref=VWDJQRD";
+const BINANCE_REF_LINK = "https://www.binance" + ".com/activity/referral-entry/CPA?ref=YOUR_BINANCE_CODE";
+const SOLANA_FOUNTAIN_LINK = "https://solana-reclaimer" + ".vercel.app/";
 
 export default function SmartDealAndArcadeHub() {
   const [activeTab, setActiveTab] = useState<TabType>("arcade");
@@ -195,7 +197,7 @@ export default function SmartDealAndArcadeHub() {
           </div>
         </div>
 
-        {/* LIVE MONETIZATION PARTNER BANNER (OKX + Solana Fountain) */}
+        {/* LIVE MONETIZATION PARTNER BANNER (OKX + Bybit + Binance + Solana Fountain) */}
         <div
           style={{
             background: "linear-gradient(90deg, #0F172A 0%, #172554 100%)",
@@ -210,12 +212,12 @@ export default function SmartDealAndArcadeHub() {
             gap: "12px",
           }}
         >
-          <div style={{ maxWidth: "560px" }}>
+          <div style={{ maxWidth: "460px" }}>
             <div style={{ fontSize: "11px", color: "#60A5FA", fontWeight: "bold", marginBottom: "2px" }}>
               VERIFIED REWARDS & WALLET TOOLS
             </div>
             <div style={{ fontSize: "13px", color: "#F8FAFC" }}>
-              Claim up to <strong>$100 Mystery Box & Fee Rebates</strong> on OKX (Code: <code>HGME4SXC</code>) or check forgotten SOL in old wallets.
+              Claim welcome bonuses & fee rebates on top exchanges or check forgotten SOL in old wallets.
             </div>
           </div>
           <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
@@ -227,13 +229,45 @@ export default function SmartDealAndArcadeHub() {
                 background: "#22C55E",
                 color: "#052E16",
                 fontWeight: "bold",
-                padding: "9px 14px",
+                padding: "9px 13px",
                 borderRadius: "8px",
                 textDecoration: "none",
                 fontSize: "12px",
               }}
             >
-              Claim OKX Bonus ↗
+              OKX Bonus ↗
+            </a>
+            <a
+              href={BYBIT_REF_LINK}
+              target="_blank"
+              rel="noreferrer"
+              style={{
+                background: "#F59E0B",
+                color: "#1C1917",
+                fontWeight: "bold",
+                padding: "9px 13px",
+                borderRadius: "8px",
+                textDecoration: "none",
+                fontSize: "12px",
+              }}
+            >
+              Bybit Bonus ↗
+            </a>
+            <a
+              href={BINANCE_REF_LINK}
+              target="_blank"
+              rel="noreferrer"
+              style={{
+                background: "#EAB308",
+                color: "#1C1917",
+                fontWeight: "bold",
+                padding: "9px 13px",
+                borderRadius: "8px",
+                textDecoration: "none",
+                fontSize: "12px",
+              }}
+            >
+              Binance Box ↗
             </a>
             <a
               href={SOLANA_FOUNTAIN_LINK}
@@ -243,7 +277,7 @@ export default function SmartDealAndArcadeHub() {
                 background: "#38BDF8",
                 color: "#09090B",
                 fontWeight: "bold",
-                padding: "9px 14px",
+                padding: "9px 13px",
                 borderRadius: "8px",
                 textDecoration: "none",
                 fontSize: "12px",
