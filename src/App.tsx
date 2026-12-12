@@ -1,11 +1,13 @@
 import React, { useState, useEffect } from "react";
 
 type TabType = "arcade" | "higherlower" | "auctions" | "calculators";
+type LangType = "en" | "es";
 
 interface AuctionLot {
   id: string;
   category: "Antique" | "Real Estate" | "Electronics";
-  title: string;
+  titleEn: string;
+  titleEs: string;
   currentBid: number;
   estMarketValue: number;
   timeLeft: string;
@@ -14,29 +16,31 @@ interface AuctionLot {
 }
 
 interface PriceItem {
-  name: string;
+  nameEn: string;
+  nameEs: string;
   category: string;
   price: number;
 }
 
 const PRICE_ITEMS: PriceItem[] = [
-  { name: "1 oz Fine Gold Bar (24K)", category: "Commodities", price: 2740 },
-  { name: "1965 Vintage Swiss Chronograph Watch", category: "Antique", price: 3450 },
-  { name: "Apple Vision Pro (512GB)", category: "Tech", price: 3699 },
-  { name: "19th Century Antique Silver Tea Set", category: "Antique", price: 1850 },
-  { name: "NVIDIA RTX 4090 GPU", category: "Hardware", price: 1950 },
-  { name: "Rare First-Edition Signed Economics Book", category: "Collectibles", price: 920 },
-  { name: "100 Shares of S&P 500 ETF (SPY)", category: "Stocks", price: 59800 },
-  { name: "Studio Apartment in Tbilisi (Auction Lot)", category: "Real Estate", price: 42500 },
-  { name: "Rolex Submariner Date (Pre-Owned)", category: "Luxury", price: 11800 },
-  { name: "1 Kilogram Physical Silver Bar", category: "Commodities", price: 1040 },
+  { nameEn: "1 oz Fine Gold Bar (24K)", nameEs: "Lingote de Oro Fino 1 oz (24K)", category: "Commodities", price: 2740 },
+  { nameEn: "1965 Vintage Swiss Chronograph Watch", nameEs: "Reloj Cronógrafo Suizo Vintage 1965", category: "Antique", price: 3450 },
+  { nameEn: "Apple Vision Pro (512GB)", nameEs: "Apple Vision Pro (512GB)", category: "Tech", price: 3699 },
+  { nameEn: "19th Century Antique Silver Tea Set", nameEs: "Juego de Té de Plata Antigua Siglo XIX", category: "Antique", price: 1850 },
+  { nameEn: "NVIDIA RTX 4090 GPU", nameEs: "Tarjeta Gráfica NVIDIA RTX 4090", category: "Hardware", price: 1950 },
+  { nameEn: "Rare First-Edition Signed Economics Book", nameEs: "Libro de Economía Primera Edición Firmado", category: "Collectibles", price: 920 },
+  { nameEn: "100 Shares of S&P 500 ETF (SPY)", nameEs: "100 Acciones del ETF S&P 500 (SPY)", category: "Stocks", price: 59800 },
+  { nameEn: "Studio Apartment in Tbilisi (Auction Lot)", nameEs: "Apartamento Estudio en Tiflis (Subasta)", category: "Real Estate", price: 42500 },
+  { nameEn: "Rolex Submariner Date (Pre-Owned)", nameEs: "Rolex Submariner Date (Segunda Mano)", category: "Luxury", price: 11800 },
+  { nameEn: "1 Kilogram Physical Silver Bar", nameEs: "Lingote de Plata Física de 1 Kilogramo", category: "Commodities", price: 1040 },
 ];
 
 const SAMPLE_LOTS: AuctionLot[] = [
   {
     id: "LOT-101",
     category: "Antique",
-    title: "1920s Mechanical Chronometer Pocket Watch (Verified Movement)",
+    titleEn: "1920s Mechanical Chronometer Pocket Watch (Verified Movement)",
+    titleEs: "Reloj de Bolsillo Cronómetro Mecánico 1920s (Verificado)",
     currentBid: 340,
     estMarketValue: 620,
     timeLeft: "02h 14m",
@@ -46,7 +50,8 @@ const SAMPLE_LOTS: AuctionLot[] = [
   {
     id: "LOT-204",
     category: "Real Estate",
-    title: "Studio Apartment — High-Yield Tourist District (Auction Lot)",
+    titleEn: "Studio Apartment — High-Yield Tourist District (Auction Lot)",
+    titleEs: "Apartamento Estudio — Zona Turística de Alta Rentabilidad",
     currentBid: 38500,
     estMarketValue: 49000,
     timeLeft: "1d 06h",
@@ -56,7 +61,8 @@ const SAMPLE_LOTS: AuctionLot[] = [
   {
     id: "LOT-309",
     category: "Electronics",
-    title: "Refurbished Enterprise GPU Workstation Node (2x RTX)",
+    titleEn: "Refurbished Enterprise GPU Workstation Node (2x RTX)",
+    titleEs: "Estación de Trabajo GPU Reacondicionada (2x RTX)",
     currentBid: 1150,
     estMarketValue: 1850,
     timeLeft: "00h 48m",
@@ -66,7 +72,8 @@ const SAMPLE_LOTS: AuctionLot[] = [
   {
     id: "LOT-412",
     category: "Antique",
-    title: "Signed First-Edition Numismatic Atlas & Silver Coin Set",
+    titleEn: "Signed First-Edition Numismatic Atlas & Silver Coin Set",
+    titleEs: "Atlas Numismático Primera Edición y Set de Monedas de Plata",
     currentBid: 210,
     estMarketValue: 430,
     timeLeft: "04h 35m",
@@ -84,6 +91,7 @@ const BINANCE_REF_LINK =
 const SOLANA_FOUNTAIN_LINK = "https://solana-reclaimer" + ".vercel.app/";
 
 export default function SmartDealAndArcadeHub() {
+  const [lang, setLang] = useState<LangType>("en");
   const [activeTab, setActiveTab] = useState<TabType>("arcade");
   const [copiedMsg, setCopiedMsg] = useState("");
 
@@ -177,10 +185,17 @@ export default function SmartDealAndArcadeHub() {
   // --- VIRAL SHARE FUNCTION ---
   const shareChallenge = (text: string) => {
     const siteUrl = typeof window !== "undefined" ? window.location.href : "";
-    const fullText = `${text} Play free here: ${siteUrl}`;
+    const fullText =
+      lang === "en"
+        ? `${text} Play free here: ${siteUrl}`
+        : `${text} Juega gratis aquí: ${siteUrl}`;
     if (navigator.clipboard) {
       navigator.clipboard.writeText(fullText);
-      setCopiedMsg("Challenge link copied! Paste it in any chat to challenge friends.");
+      setCopiedMsg(
+        lang === "en"
+          ? "Challenge link copied! Paste it in any chat to challenge friends."
+          : "¡Enlace copiado! Pégalo en cualquier chat para retar a tus amigos."
+      );
       setTimeout(() => setCopiedMsg(""), 4000);
     }
   };
@@ -250,13 +265,32 @@ export default function SmartDealAndArcadeHub() {
               SMART DEAL, AUCTION & ARCADE HUB
             </span>
             <h1 style={{ fontSize: "24px", margin: "8px 0 4px 0", color: "#FFFFFF" }}>
-              Market Reflex Arcade & Deal Aggregator
+              {lang === "en"
+                ? "Market Reflex Arcade & Deal Aggregator"
+                : "Arcade de Reflejos y Radar de Subastas"}
             </h1>
             <p style={{ fontSize: "13px", color: "#94A3B8", margin: 0 }}>
-              Play Free Mini-Games • Track Undervalued Auctions • Calculate Real Estate & Stock ROI
+              {lang === "en"
+                ? "Play Free Mini-Games • Track Undervalued Auctions • Calculate Real Estate & Stock ROI"
+                : "Juega Mini-Juegos Gratis • Encuentra Subastas Baratas • Calcula Rentabilidad ROI"}
             </p>
           </div>
-          <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
+          <div style={{ display: "flex", gap: "8px", flexWrap: "wrap", alignItems: "center" }}>
+            <button
+              onClick={() => setLang(lang === "en" ? "es" : "en")}
+              style={{
+                background: "#1E293B",
+                border: "1px solid #38BDF8",
+                color: "#38BDF8",
+                padding: "8px 12px",
+                borderRadius: "10px",
+                fontSize: "12px",
+                fontWeight: "bold",
+                cursor: "pointer",
+              }}
+            >
+              🌐 {lang === "en" ? "EN / ES" : "ES / EN"}
+            </button>
             <div
               style={{
                 background: "#111622",
@@ -268,7 +302,7 @@ export default function SmartDealAndArcadeHub() {
                 fontWeight: "bold",
               }}
             >
-              REFLEX BEST: {highScore} PTS
+              {lang === "en" ? "REFLEX BEST" : "RÉCORD"}: {highScore} PTS
             </div>
             <div
               style={{
@@ -281,7 +315,7 @@ export default function SmartDealAndArcadeHub() {
                 fontWeight: "bold",
               }}
             >
-              PRICE STREAK: {bestStreak}x
+              {lang === "en" ? "PRICE STREAK" : "RACHA"}: {bestStreak}x
             </div>
           </div>
         </div>
@@ -303,10 +337,14 @@ export default function SmartDealAndArcadeHub() {
         >
           <div style={{ maxWidth: "460px" }}>
             <div style={{ fontSize: "11px", color: "#60A5FA", fontWeight: "bold", marginBottom: "2px" }}>
-              VERIFIED REWARDS & WALLET TOOLS
+              {lang === "en"
+                ? "VERIFIED REWARDS & WALLET TOOLS"
+                : "BONOS VERIFICADOS Y HERRAMIENTAS DE BILLETERA"}
             </div>
             <div style={{ fontSize: "13px", color: "#F8FAFC" }}>
-              Claim welcome bonuses & fee rebates on top exchanges or check forgotten SOL in old wallets.
+              {lang === "en"
+                ? "Claim welcome bonuses & fee rebates on top exchanges or check forgotten SOL in old wallets."
+                : "Reclama bonos de bienvenida y reembolsos en los mejores exchanges o recupera SOL olvidado."}
             </div>
           </div>
           <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
@@ -324,7 +362,7 @@ export default function SmartDealAndArcadeHub() {
                 fontSize: "12px",
               }}
             >
-              OKX Bonus ↗
+              {lang === "en" ? "OKX Bonus ↗" : "Bono OKX ↗"}
             </a>
             <a
               href={BYBIT_REF_LINK}
@@ -340,7 +378,7 @@ export default function SmartDealAndArcadeHub() {
                 fontSize: "12px",
               }}
             >
-              Bybit Bonus ↗
+              {lang === "en" ? "Bybit Bonus ↗" : "Bono Bybit ↗"}
             </a>
             <a
               href={BINANCE_REF_LINK}
@@ -356,7 +394,7 @@ export default function SmartDealAndArcadeHub() {
                 fontSize: "12px",
               }}
             >
-              Binance Box ↗
+              {lang === "en" ? "Binance Box ↗" : "Caja Binance ↗"}
             </a>
             <a
               href={SOLANA_FOUNTAIN_LINK}
@@ -372,7 +410,7 @@ export default function SmartDealAndArcadeHub() {
                 fontSize: "12px",
               }}
             >
-              Find Free SOL ↗
+              {lang === "en" ? "Find Free SOL ↗" : "SOL Gratis ↗"}
             </a>
           </div>
         </div>
@@ -398,10 +436,10 @@ export default function SmartDealAndArcadeHub() {
         {/* Navigation Tabs */}
         <div style={{ display: "flex", gap: "8px", marginBottom: "20px", flexWrap: "wrap" }}>
           {[
-            { id: "arcade", label: "🎮 15s Reflex Game" },
-            { id: "higherlower", label: "🔮 Higher or Lower (Game 2)" },
-            { id: "auctions", label: "🔨 Auction & Antique Radar" },
-            { id: "calculators", label: "📊 Property & Stock ROI Tools" },
+            { id: "arcade", label: lang === "en" ? "🎮 15s Reflex Game" : "🎮 Juego Reflejos 15s" },
+            { id: "higherlower", label: lang === "en" ? "🔮 Higher or Lower (Game 2)" : "🔮 Mayor o Menor (Juego 2)" },
+            { id: "auctions", label: lang === "en" ? "🔨 Auction & Antique Radar" : "🔨 Radar de Subastas" },
+            { id: "calculators", label: lang === "en" ? "📊 Property & Stock ROI Tools" : "📊 Calculadoras ROI" },
           ].map((tab) => (
             <button
               key={tab.id}
@@ -442,10 +480,14 @@ export default function SmartDealAndArcadeHub() {
             >
               <div>
                 <h2 style={{ fontSize: "18px", margin: "0 0 4px 0" }}>
-                  Catch the Green Alpha (+10) • Avoid Red Traps (-15)
+                  {lang === "en"
+                    ? "Catch the Green Alpha (+10) • Avoid Red Traps (-15)"
+                    : "Atrapa los Verdes (+10) • Evita las Trampas Rojas (-15)"}
                 </h2>
                 <p style={{ fontSize: "12px", color: "#94A3B8", margin: 0 }}>
-                  Fast-paced reflex challenge. Tap as many green targets as possible in 15 seconds!
+                  {lang === "en"
+                    ? "Fast-paced reflex challenge. Tap as many green targets as possible in 15 seconds!"
+                    : "Desafío rápido de reflejos. ¡Toca tantos objetivos verdes como puedas en 15 segundos!"}
                 </p>
               </div>
               <div style={{ textAlign: "right" }}>
@@ -453,7 +495,7 @@ export default function SmartDealAndArcadeHub() {
                   {score} PTS
                 </div>
                 <div style={{ fontSize: "12px", color: timeLeft <= 5 ? "#F87171" : "#94A3B8" }}>
-                  Time: {timeLeft}s
+                  {lang === "en" ? "Time" : "Tiempo"}: {timeLeft}s
                 </div>
               </div>
             </div>
@@ -474,10 +516,18 @@ export default function SmartDealAndArcadeHub() {
               {!playing ? (
                 <div style={{ textAlign: "center", padding: "20px" }}>
                   <div style={{ fontSize: "22px", fontWeight: "bold", marginBottom: "8px" }}>
-                    {timeLeft === 0 ? `Round Over! Score: ${score} PTS` : "Ready to Test Your Speed?"}
+                    {timeLeft === 0
+                      ? lang === "en"
+                        ? `Round Over! Score: ${score} PTS`
+                        : `¡Ronda Terminada! Puntos: ${score} PTS`
+                      : lang === "en"
+                      ? "Ready to Test Your Speed?"
+                      : "¿Listo para Probar tu Velocidad?"}
                   </div>
                   <p style={{ fontSize: "13px", color: "#94A3B8", marginBottom: "16px" }}>
-                    Beat your high score ({highScore} PTS) or challenge a friend!
+                    {lang === "en"
+                      ? `Beat your high score (${highScore} PTS) or challenge a friend!`
+                      : `¡Supera tu récord (${highScore} PTS) o reta a un amigo!`}
                   </p>
                   <div style={{ display: "flex", gap: "10px", justifyContent: "center", flexWrap: "wrap" }}>
                     <button
@@ -493,13 +543,23 @@ export default function SmartDealAndArcadeHub() {
                         fontSize: "14px",
                       }}
                     >
-                      {timeLeft === 0 ? "Play Again ↻" : "Start 15s Round ▶"}
+                      {timeLeft === 0
+                        ? lang === "en"
+                          ? "Play Again ↻"
+                          : "Jugar de Nuevo ↻"
+                        : lang === "en"
+                        ? "Start 15s Round ▶"
+                        : "Iniciar Ronda 15s ▶"}
                     </button>
                     {timeLeft === 0 && (
                       <>
                         <button
                           onClick={() =>
-                            shareChallenge(`⚡ I scored ${score} PTS in 15 seconds on Market Reflex Arcade! Can you beat me?`)
+                            shareChallenge(
+                              lang === "en"
+                                ? `⚡ I scored ${score} PTS in 15 seconds on Market Reflex Arcade! Can you beat me?`
+                                : `⚡ ¡Hice ${score} PTS en 15 segundos en Market Reflex Arcade! ¿Puedes superarme?`
+                            )
                           }
                           style={{
                             background: "#1E293B",
@@ -512,7 +572,7 @@ export default function SmartDealAndArcadeHub() {
                             fontSize: "13px",
                           }}
                         >
-                          Challenge a Friend 📋
+                          {lang === "en" ? "Challenge a Friend 📋" : "Retar a un Amigo 📋"}
                         </button>
                         <a
                           href={SOLANA_FOUNTAIN_LINK}
@@ -528,7 +588,7 @@ export default function SmartDealAndArcadeHub() {
                             fontSize: "13px",
                           }}
                         >
-                          Check Unclaimed SOL ↗
+                          {lang === "en" ? "Check Unclaimed SOL ↗" : "Revisar SOL Gratis ↗"}
                         </a>
                       </>
                     )}
@@ -580,14 +640,18 @@ export default function SmartDealAndArcadeHub() {
             >
               <div>
                 <h2 style={{ fontSize: "18px", margin: "0 0 4px 0" }}>
-                  Higher or Lower — Real Assets, Antiques & Property
+                  {lang === "en"
+                    ? "Higher or Lower — Real Assets, Antiques & Property"
+                    : "Mayor o Menor — Activos Reales, Antigüedades y Propiedades"}
                 </h2>
                 <p style={{ fontSize: "12px", color: "#94A3B8", margin: 0 }}>
-                  Guess whether the next item costs MORE or LESS than the current item!
+                  {lang === "en"
+                    ? "Guess whether the next item costs MORE or LESS than the current item!"
+                    : "¡Adivina si el siguiente artículo cuesta MÁS o MENOS que el actual!"}
                 </p>
               </div>
               <div style={{ fontSize: "18px", fontWeight: "bold", color: "#22C55E" }}>
-                Streak: {streak}x
+                {lang === "en" ? "Streak" : "Racha"}: {streak}x
               </div>
             </div>
 
@@ -599,7 +663,6 @@ export default function SmartDealAndArcadeHub() {
                   gap: "16px",
                 }}
               >
-                {/* Left Item (Known Price) */}
                 <div
                   style={{
                     background: "#090B10",
@@ -613,14 +676,13 @@ export default function SmartDealAndArcadeHub() {
                     {PRICE_ITEMS[currentIdx].category}
                   </span>
                   <div style={{ fontSize: "17px", fontWeight: "bold", margin: "8px 0" }}>
-                    {PRICE_ITEMS[currentIdx].name}
+                    {lang === "en" ? PRICE_ITEMS[currentIdx].nameEn : PRICE_ITEMS[currentIdx].nameEs}
                   </div>
                   <div style={{ fontSize: "26px", fontWeight: "bold", color: "#22C55E" }}>
                     ${PRICE_ITEMS[currentIdx].price.toLocaleString()}
                   </div>
                 </div>
 
-                {/* Right Item (Guess Higher or Lower) */}
                 <div
                   style={{
                     background: "#090B10",
@@ -634,7 +696,7 @@ export default function SmartDealAndArcadeHub() {
                     {PRICE_ITEMS[nextIdx].category}
                   </span>
                   <div style={{ fontSize: "17px", fontWeight: "bold", margin: "8px 0 14px 0" }}>
-                    {PRICE_ITEMS[nextIdx].name}
+                    {lang === "en" ? PRICE_ITEMS[nextIdx].nameEn : PRICE_ITEMS[nextIdx].nameEs}
                   </div>
                   <div style={{ display: "flex", gap: "10px", justifyContent: "center" }}>
                     <button
@@ -650,7 +712,7 @@ export default function SmartDealAndArcadeHub() {
                         fontSize: "13px",
                       }}
                     >
-                      ▲ HIGHER
+                      ▲ {lang === "en" ? "HIGHER" : "MAYOR"}
                     </button>
                     <button
                       onClick={() => handleHigherLowerGuess("lower")}
@@ -665,7 +727,7 @@ export default function SmartDealAndArcadeHub() {
                         fontSize: "13px",
                       }}
                     >
-                      ▼ LOWER
+                      ▼ {lang === "en" ? "LOWER" : "MENOR"}
                     </button>
                   </div>
                 </div>
@@ -681,10 +743,12 @@ export default function SmartDealAndArcadeHub() {
                 }}
               >
                 <div style={{ fontSize: "20px", fontWeight: "bold", color: "#F87171", marginBottom: "6px" }}>
-                  Wrong Guess! {PRICE_ITEMS[nextIdx].name} is ${PRICE_ITEMS[nextIdx].price.toLocaleString()}
+                  {lang === "en"
+                    ? `Wrong Guess! ${PRICE_ITEMS[nextIdx].nameEn} is $${PRICE_ITEMS[nextIdx].price.toLocaleString()}`
+                    : `¡Fallaste! ${PRICE_ITEMS[nextIdx].nameEs} cuesta $${PRICE_ITEMS[nextIdx].price.toLocaleString()}`}
                 </div>
                 <p style={{ fontSize: "13px", color: "#94A3B8", marginBottom: "16px" }}>
-                  Final Streak: <strong>{streak}x</strong> (Best: {bestStreak}x)
+                  {lang === "en" ? "Final Streak" : "Racha Final"}: <strong>{streak}x</strong>
                 </p>
                 <div style={{ display: "flex", gap: "10px", justifyContent: "center", flexWrap: "wrap" }}>
                   <button
@@ -700,11 +764,15 @@ export default function SmartDealAndArcadeHub() {
                       fontSize: "13px",
                     }}
                   >
-                    Play Again ↻
+                    {lang === "en" ? "Play Again ↻" : "Jugar de Nuevo ↻"}
                   </button>
                   <button
                     onClick={() =>
-                      shareChallenge(`🔮 I got a ${streak}x streak guessing real asset & antique prices! Beat my score:`)
+                      shareChallenge(
+                        lang === "en"
+                          ? `🔮 I got a ${streak}x streak guessing real asset & antique prices! Beat my score:`
+                          : `🔮 ¡Logré una racha de ${streak}x adivinando precios de antigüedades y activos! Supérame:`
+                      )
                     }
                     style={{
                       background: "#1E293B",
@@ -717,7 +785,7 @@ export default function SmartDealAndArcadeHub() {
                       fontSize: "13px",
                     }}
                   >
-                    Challenge a Friend 📋
+                    {lang === "en" ? "Challenge a Friend 📋" : "Retar a un Amigo 📋"}
                   </button>
                 </div>
               </div>
@@ -746,7 +814,9 @@ export default function SmartDealAndArcadeHub() {
               }}
             >
               <h2 style={{ fontSize: "18px", margin: 0 }}>
-                Curated Undervalued Auction Lots (Antiques, Property & Tech)
+                {lang === "en"
+                  ? "Curated Undervalued Auction Lots (Antiques, Property & Tech)"
+                  : "Lotes de Subasta Infravalorados (Antigüedades, Propiedades y Tecnología)"}
               </h2>
               <div style={{ display: "flex", gap: "6px" }}>
                 {["All", "Antique", "Real Estate", "Electronics"].map((cat) => (
@@ -798,16 +868,18 @@ export default function SmartDealAndArcadeHub() {
                           textTransform: "uppercase",
                         }}
                       >
-                        {lot.category} • {lot.platform} • Ends in {lot.timeLeft}
+                        {lot.category} • {lot.platform} • {lot.timeLeft}
                       </span>
                       <div style={{ fontSize: "15px", fontWeight: "bold", margin: "4px 0" }}>
-                        {lot.title}
+                        {lang === "en" ? lot.titleEn : lot.titleEs}
                       </div>
                       <div style={{ fontSize: "12px", color: "#94A3B8" }}>
-                        Current Bid: <strong style={{ color: "#FFFFFF" }}>${lot.currentBid.toLocaleString()}</strong> • Est. Value:{" "}
+                        {lang === "en" ? "Current Bid" : "Puja Actual"}:{" "}
+                        <strong style={{ color: "#FFFFFF" }}>${lot.currentBid.toLocaleString()}</strong> •{" "}
+                        {lang === "en" ? "Est. Value" : "Valor Est."}:{" "}
                         <strong>${lot.estMarketValue.toLocaleString()}</strong>{" "}
                         <span style={{ color: "#22C55E", fontWeight: "bold" }}>
-                          ({discountPct}% Below Est. Value)
+                          ({discountPct}% {lang === "en" ? "Below Est. Value" : "Bajo Valor Est."})
                         </span>
                       </div>
                     </div>
@@ -825,7 +897,7 @@ export default function SmartDealAndArcadeHub() {
                         fontSize: "12px",
                       }}
                     >
-                      Inspect Lot ↗
+                      {lang === "en" ? "Inspect Lot ↗" : "Ver Lote ↗"}
                     </a>
                   </div>
                 );
@@ -843,7 +915,6 @@ export default function SmartDealAndArcadeHub() {
               gap: "16px",
             }}
           >
-            {/* Real Estate Rental ROI Calculator */}
             <div
               style={{
                 background: "#111622",
@@ -853,10 +924,12 @@ export default function SmartDealAndArcadeHub() {
               }}
             >
               <h3 style={{ fontSize: "16px", margin: "0 0 12px 0", color: "#38BDF8" }}>
-                🏢 Real Estate Rental Yield & Payback
+                {lang === "en"
+                  ? "🏢 Real Estate Rental Yield & Payback"
+                  : "🏢 Rentabilidad y Retorno Inmobiliario"}
               </h3>
               <label style={{ display: "block", fontSize: "12px", color: "#94A3B8", marginBottom: "4px" }}>
-                Property Purchase Price ($)
+                {lang === "en" ? "Property Purchase Price ($)" : "Precio de Compra ($)"}
               </label>
               <input
                 type="number"
@@ -873,7 +946,7 @@ export default function SmartDealAndArcadeHub() {
                 }}
               />
               <label style={{ display: "block", fontSize: "12px", color: "#94A3B8", marginBottom: "4px" }}>
-                Expected Monthly Rent ($)
+                {lang === "en" ? "Expected Monthly Rent ($)" : "Alquiler Mensual Esperado ($)"}
               </label>
               <input
                 type="number"
@@ -890,7 +963,7 @@ export default function SmartDealAndArcadeHub() {
                 }}
               />
               <label style={{ display: "block", fontSize: "12px", color: "#94A3B8", marginBottom: "4px" }}>
-                Annual Maintenance / Tax ($)
+                {lang === "en" ? "Annual Maintenance / Tax ($)" : "Gastos e Impuestos Anuales ($)"}
               </label>
               <input
                 type="number"
@@ -908,15 +981,18 @@ export default function SmartDealAndArcadeHub() {
               />
               <div style={{ background: "#090B10", padding: "12px", borderRadius: "10px", border: "1px solid #1E293B" }}>
                 <div style={{ fontSize: "12px", color: "#94A3B8" }}>
-                  Net Annual Yield: <strong style={{ color: "#22C55E", fontSize: "16px" }}>{annualYieldPercent}%</strong>
+                  {lang === "en" ? "Net Annual Yield" : "Rentabilidad Neta Anual"}:{" "}
+                  <strong style={{ color: "#22C55E", fontSize: "16px" }}>{annualYieldPercent}%</strong>
                 </div>
                 <div style={{ fontSize: "12px", color: "#94A3B8", marginTop: "4px" }}>
-                  Full Payback Period: <strong style={{ color: "#FFFFFF" }}>{paybackYears} Years</strong>
+                  {lang === "en" ? "Full Payback Period" : "Período de Recuperación"}:{" "}
+                  <strong style={{ color: "#FFFFFF" }}>
+                    {paybackYears} {lang === "en" ? "Years" : "Años"}
+                  </strong>
                 </div>
               </div>
             </div>
 
-            {/* Stock Dividend Compounding Calculator */}
             <div
               style={{
                 background: "#111622",
@@ -926,10 +1002,12 @@ export default function SmartDealAndArcadeHub() {
               }}
             >
               <h3 style={{ fontSize: "16px", margin: "0 0 12px 0", color: "#38BDF8" }}>
-                📈 Stock Dividend & Compound Estimator
+                {lang === "en"
+                  ? "📈 Stock Dividend & Compound Estimator"
+                  : "📈 Calculadora de Dividendos e Interés Compuesto"}
               </h3>
               <label style={{ display: "block", fontSize: "12px", color: "#94A3B8", marginBottom: "4px" }}>
-                Initial Portfolio ($)
+                {lang === "en" ? "Initial Portfolio ($)" : "Inversión Inicial ($)"}
               </label>
               <input
                 type="number"
@@ -946,7 +1024,7 @@ export default function SmartDealAndArcadeHub() {
                 }}
               />
               <label style={{ display: "block", fontSize: "12px", color: "#94A3B8", marginBottom: "4px" }}>
-                Annual Yield / Return (%)
+                {lang === "en" ? "Annual Yield / Return (%)" : "Rendimiento Anual (%)"}
               </label>
               <input
                 type="number"
@@ -964,7 +1042,7 @@ export default function SmartDealAndArcadeHub() {
                 }}
               />
               <label style={{ display: "block", fontSize: "12px", color: "#94A3B8", marginBottom: "4px" }}>
-                Holding Duration (Years)
+                {lang === "en" ? "Holding Duration (Years)" : "Duración (Años)"}
               </label>
               <input
                 type="number"
@@ -982,11 +1060,11 @@ export default function SmartDealAndArcadeHub() {
               />
               <div style={{ background: "#090B10", padding: "12px", borderRadius: "10px", border: "1px solid #1E293B" }}>
                 <div style={{ fontSize: "12px", color: "#94A3B8" }}>
-                  Projected Value ({yearsHold}y):{" "}
+                  {lang === "en" ? `Projected Value (${yearsHold}y)` : `Valor Proyectado (${yearsHold} años)`}:{" "}
                   <strong style={{ color: "#22C55E", fontSize: "16px" }}>${Number(projectedValue).toLocaleString()}</strong>
                 </div>
                 <div style={{ fontSize: "12px", color: "#94A3B8", marginTop: "4px" }}>
-                  Net Compound Gain:{" "}
+                  {lang === "en" ? "Net Compound Gain" : "Ganancia Neta"}:{" "}
                   <strong style={{ color: "#FFFFFF" }}>
                     +${(Number(projectedValue) - stockInvest).toLocaleString()}
                   </strong>
