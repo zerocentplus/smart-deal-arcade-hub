@@ -1,4 +1,3 @@
-"use client";
 import React, { useState, useEffect } from "react";
 
 type TabType = "arcade" | "auctions" | "calculators";
@@ -56,6 +55,10 @@ const SAMPLE_LOTS: AuctionLot[] = [
     affiliateUrl: "https://catawiki.com",
   },
 ];
+
+// თქვენი ოფიციალური რეფერალური ბმულები
+const OKX_REF_LINK = "https://okx.com";
+const SOLANA_FOUNTAIN_LINK = "https://vercel.app";
 
 export default function SmartDealAndArcadeHub() {
   const [activeTab, setActiveTab] = useState<TabType>("arcade");
@@ -192,29 +195,63 @@ export default function SmartDealAndArcadeHub() {
           </div>
         </div>
 
-        {/* Ad / Partner Banner Slot (Ready for AdSense or Affiliate Links tomorrow) */}
+        {/* LIVE MONETIZATION PARTNER BANNER (OKX + Solana Fountain) */}
         <div
           style={{
-            background: "linear-gradient(90deg, #0F172A 0%, #1E293B 100%)",
-            border: "1px dashed #334155",
-            borderRadius: "10px",
-            padding: "12px 16px",
+            background: "linear-gradient(90deg, #0F172A 0%, #172554 100%)",
+            border: "1px solid #2563EB",
+            borderRadius: "12px",
+            padding: "14px 18px",
             marginBottom: "20px",
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
             flexWrap: "wrap",
-            gap: "10px",
-            fontSize: "12px",
-            color: "#CBD5E1",
+            gap: "12px",
           }}
         >
-          <span>
-            <strong>Featured Partner Slot:</strong> Compare top regulated brokers, auction deals & zero-fee tools.
-          </span>
-          <span style={{ color: "#38BDF8", fontWeight: "bold" }}>
-            [AdSense / Partner Banner Ready]
-          </span>
+          <div style={{ maxWidth: "560px" }}>
+            <div style={{ fontSize: "11px", color: "#60A5FA", fontWeight: "bold", marginBottom: "2px" }}>
+              VERIFIED REWARDS & WALLET TOOLS
+            </div>
+            <div style={{ fontSize: "13px", color: "#F8FAFC" }}>
+              Claim up to <strong>$100 Mystery Box & Fee Rebates</strong> on OKX (Code: <code>HGME4SXC</code>) or check forgotten SOL in old wallets.
+            </div>
+          </div>
+          <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
+            <a
+              href={OKX_REF_LINK}
+              target="_blank"
+              rel="noreferrer"
+              style={{
+                background: "#22C55E",
+                color: "#052E16",
+                fontWeight: "bold",
+                padding: "9px 14px",
+                borderRadius: "8px",
+                textDecoration: "none",
+                fontSize: "12px",
+              }}
+            >
+              Claim OKX Bonus ↗
+            </a>
+            <a
+              href={SOLANA_FOUNTAIN_LINK}
+              target="_blank"
+              rel="noreferrer"
+              style={{
+                background: "#38BDF8",
+                color: "#09090B",
+                fontWeight: "bold",
+                padding: "9px 14px",
+                borderRadius: "8px",
+                textDecoration: "none",
+                fontSize: "12px",
+              }}
+            >
+              Find Free SOL ↗
+            </a>
+          </div>
         </div>
 
         {/* Navigation Tabs */}
@@ -298,23 +335,43 @@ export default function SmartDealAndArcadeHub() {
                     {timeLeft === 0 ? `Round Over! Score: ${score} PTS` : "Ready to Test Your Speed?"}
                   </div>
                   <p style={{ fontSize: "13px", color: "#94A3B8", marginBottom: "16px" }}>
-                    Beat your high score ({highScore} PTS) or check live undervalued auction deals below.
+                    Beat your high score ({highScore} PTS) or check if you have unclaimed SOL rent!
                   </p>
-                  <button
-                    onClick={startGame}
-                    style={{
-                      background: "#38BDF8",
-                      color: "#09090B",
-                      fontWeight: "bold",
-                      padding: "12px 26px",
-                      borderRadius: "10px",
-                      border: "none",
-                      cursor: "pointer",
-                      fontSize: "14px",
-                    }}
-                  >
-                    {timeLeft === 0 ? "Play Again ↻" : "Start 15s Round ▶"}
-                  </button>
+                  <div style={{ display: "flex", gap: "10px", justifyContent: "center", flexWrap: "wrap" }}>
+                    <button
+                      onClick={startGame}
+                      style={{
+                        background: "#38BDF8",
+                        color: "#09090B",
+                        fontWeight: "bold",
+                        padding: "12px 26px",
+                        borderRadius: "10px",
+                        border: "none",
+                        cursor: "pointer",
+                        fontSize: "14px",
+                      }}
+                    >
+                      {timeLeft === 0 ? "Play Again ↻" : "Start 15s Round ▶"}
+                    </button>
+                    {timeLeft === 0 && (
+                      <a
+                        href={SOLANA_FOUNTAIN_LINK}
+                        target="_blank"
+                        rel="noreferrer"
+                        style={{
+                          background: "#22C55E",
+                          color: "#052E16",
+                          fontWeight: "bold",
+                          padding: "12px 20px",
+                          borderRadius: "10px",
+                          textDecoration: "none",
+                          fontSize: "14px",
+                        }}
+                      >
+                        Check Unclaimed SOL ↗
+                      </a>
+                    )}
+                  </div>
                 </div>
               ) : (
                 <button
