@@ -59,7 +59,8 @@ const SAMPLE_LOTS: AuctionLot[] = [
 // თქვენი ოფიციალური რეფერალური ბმულები
 const OKX_REF_LINK = "https://www.okx" + ".com/join/HGME4SXC";
 const BYBIT_REF_LINK = "https://www.bybit" + ".com/invite?ref=VWDJQRD";
-const BINANCE_REF_LINK = "https://www.binance" + ".com/activity/referral-entry/CPA?ref=YOUR_BINANCE_CODE";
+const BINANCE_REF_LINK = "https://www.binance" + ".com/referral/earn-together/refer2earn-usdc/claim?hl=en&ref=GRO_28502_CVXF4&utm_source=referral_entrance";
+
 const SOLANA_FOUNTAIN_LINK = "https://solana-reclaimer" + ".vercel.app/";
 
 export default function SmartDealAndArcadeHub() {
