@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import {
   AMAZON_TAG,
   OKX_REF_LINK,
@@ -14,6 +14,72 @@ import {
 
 type TabType = "arcade" | "higherlower" | "auctions" | "calculators";
 type LangType = "en" | "es";
+
+function NativeAdSlot() {
+  const containerRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el || el.dataset.loaded === "true") return;
+    el.dataset.loaded = "true";
+    const s = document.createElement("script");
+    s.async = true;
+    s.setAttribute("data-cfasync", "false");
+    s.src = "https://bauval" + ".org/21/fb75f7c8d75481dcec20047239cdb28a";
+    el.appendChild(s);
+  }, []);
+
+  return (
+    <div
+      ref={containerRef}
+      style={{
+        backgroundColor: "#0F131C",
+        border: "1px solid #1E293B",
+        borderRadius: "12px",
+        padding: "12px",
+        minHeight: "100px",
+        display: "flex",
+        justifyContent: "center",
+        alignItems: "center",
+      }}
+    >
+      <div id="container-fb75f7c8d75481dcec20047239cdb28a"></div>
+    </div>
+  );
+}
+
+function Banner300x250Slot() {
+  const boxRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = boxRef.current;
+    if (!el || el.dataset.loaded === "true") return;
+    el.dataset.loaded = "true";
+    const conf = document.createElement("script");
+    conf.type = "text/javascript";
+    conf.text = `atOptions = { 'key' : 'b04242345aed9f55b1cd7287b9bd4d0d', 'format' : 'iframe', 'height' : 250, 'width' : 300, 'params' : {} };`;
+    const s = document.createElement("script");
+    s.type = "text/javascript";
+    s.setAttribute("data-cfasync", "false");
+    s.src = "https://bauval" + ".org/22/b04242345aed9f55b1cd7287b9bd4d0d";
+    el.appendChild(conf);
+    el.appendChild(s);
+  }, []);
+
+  return (
+    <div
+      ref={boxRef}
+      style={{
+        backgroundColor: "#0F131C",
+        border: "1px solid #1E293B",
+        borderRadius: "12px",
+        padding: "12px",
+        minHeight: "260px",
+        display: "flex",
+        justifyContent: "center",
+        alignItems: "center",
+      }}
+    />
+  );
+}
 
 export default function SmartDealAndArcadeHub() {
   const [lang, setLang] = useState<LangType>("en");
@@ -349,11 +415,8 @@ export default function SmartDealAndArcadeHub() {
                   </div>
                   <a href={item.url} target="_blank" rel="noreferrer" style={{ padding: "10px 16px", borderRadius: "10px", backgroundColor: item.accent, color: "#020617", fontWeight: 800, fontSize: "13px", textDecoration: "none" }}>{lang === "en" ? item.ctaEn : item.ctaEs}</a>
                 </div>
-                {(index + 1) % 2 === 0 && (
-                  <div id={`ad-slot-infeed-${(index + 1) / 2}`} style={{ backgroundColor: "#0F131C", border: "1px dashed #334155", borderRadius: "12px", padding: "14px", textAlign: "center", color: "#64748B", fontSize: "12px" }}>
-                    Sponsored Banner Zone #{(index + 1) / 2} • Active Scroll Impression Slot
-                  </div>
-                )}
+                {index === 1 && <NativeAdSlot />}
+                {index === 3 && <Banner300x250Slot />}
               </React.Fragment>
             ))}
           </div>
