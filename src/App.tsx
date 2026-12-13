@@ -5,7 +5,7 @@ type LangType = "en" | "es";
 
 interface DealLot {
   id: string;
-  category: "Amazon Deals" | "eBay Auctions" | "Catawiki" | "Real Estate";
+  category: "Amazon Deals" | "Catawiki" | "Real Estate";
   titleEn: string;
   titleEs: string;
   currentPrice: number;
@@ -22,7 +22,29 @@ interface PriceItem {
   price: number;
 }
 
+interface FeedItem {
+  id: number;
+  tag: string;
+  titleEn: string;
+  titleEs: string;
+  descEn: string;
+  descEs: string;
+  ctaEn: string;
+  ctaEs: string;
+  url: string;
+  accent: string;
+}
+
 const AMAZON_TAG = "smartdeal0e20-20";
+
+const OKX_REF_LINK = "https://www.okx" + ".com/join/HGME4SXC";
+const BYBIT_REF_LINK = "https://www.bybit" + ".com/invite?ref=VWDJQRD";
+const BINANCE_REF_LINK =
+  "https://www.binance" +
+  ".com/referral/earn-together/refer2earn-usdc/claim?hl=en&ref=GRO_28502_CVXF4&utm_source=referral_entrance";
+const SOLANA_FOUNTAIN_LINK = "https://solana-reclaimer" + ".vercel.app/";
+const AMAZON_DAILY_DEALS_LINK =
+  "https://www.amazon" + ".com/gp/goldbox?tag=" + AMAZON_TAG;
 
 const PRICE_ITEMS: PriceItem[] = [
   { nameEn: "1 oz Fine Gold Bar (24K)", nameEs: "Lingote de Oro Fino 1 oz (24K)", category: "Commodities", price: 2740 },
@@ -72,26 +94,15 @@ const GLOBAL_DEALS: DealLot[] = [
     affiliateUrl: "https://www.amazon" + ".com/s?k=Samsung+T7+Shield+2TB+Portable+SSD&tag=" + AMAZON_TAG,
   },
   {
-    id: "EBY-201",
-    category: "eBay Auctions",
-    titleEn: "1920s Mechanical Chronometer Pocket Watch (Verified Movement)",
-    titleEs: "Reloj de Bolsillo Cronómetro Mecánico 1920s (Verificado)",
-    currentPrice: 340,
-    estMarketValue: 620,
-    badgeText: "Ends in 02h 14m",
-    platform: "eBay Auctions",
-    affiliateUrl: "https://www.ebay" + ".com/sch/i.html?_nkw=vintage+mechanical+chronometer+pocket+watch",
-  },
-  {
-    id: "EBY-202",
-    category: "eBay Auctions",
-    titleEn: "Refurbished Enterprise GPU Workstation Node (RTX Series)",
-    titleEs: "Estación de Trabajo GPU Reacondicionada (Serie RTX)",
-    currentPrice: 1150,
-    estMarketValue: 1850,
-    badgeText: "Ends in 00h 48m",
-    platform: "eBay Tech Auctions",
-    affiliateUrl: "https://www.ebay" + ".com/sch/i.html?_nkw=NVIDIA+RTX+workstation+GPU",
+    id: "AMZ-104",
+    category: "Amazon Deals",
+    titleEn: "YubiKey 5C NFC Two-Factor Security Key for Exchange Accounts",
+    titleEs: "Llave de Seguridad YubiKey 5C NFC para Cuentas Cripto",
+    currentPrice: 55,
+    estMarketValue: 70,
+    badgeText: "Security Pick",
+    platform: "Amazon Associates",
+    affiliateUrl: "https://www.amazon" + ".com/s?k=YubiKey+5C+NFC&tag=" + AMAZON_TAG,
   },
   {
     id: "CAT-301",
@@ -117,20 +128,113 @@ const GLOBAL_DEALS: DealLot[] = [
   },
 ];
 
-const OKX_REF_LINK = "https://www.okx" + ".com/join/HGME4SXC";
-const BYBIT_REF_LINK = "https://www.bybit" + ".com/invite?ref=VWDJQRD";
-const BINANCE_REF_LINK =
-  "https://www.binance" +
-  ".com/referral/earn-together/refer2earn-usdc/claim?hl=en&ref=GRO_28502_CVXF4&utm_source=referral_entrance";
-const SOLANA_FOUNTAIN_LINK = "https://solana-reclaimer" + ".vercel.app/";
-const AMAZON_DAILY_DEALS_LINK =
-  "https://www.amazon" + ".com/gp/goldbox?tag=" + AMAZON_TAG;
+const BASE_FEED_ITEMS: FeedItem[] = [
+  {
+    id: 1,
+    tag: "TRENDING HARDWARE DEAL",
+    titleEn: "Why Pro Traders Use Offline Hardware Wallets in 2026",
+    titleEs: "Por qué los traders profesionales usan billeteras físicas en 2026",
+    descEn: "Browser extensions are the #1 target for drainers. Compare top-rated cold storage devices currently discounted on Amazon.",
+    descEs: "Las extensiones son el objetivo #1. Compara billeteras frías con descuento en Amazon.",
+    ctaEn: "Check Amazon Hardware Deals →",
+    ctaEs: "Ver Ofertas en Amazon →",
+    url: "https://www.amazon" + ".com/s?k=crypto+hardware+wallet&tag=" + AMAZON_TAG,
+    accent: "#FBBF24",
+  },
+  {
+    id: 2,
+    tag: "SOLANA WALLET HYGIENE",
+    titleEn: "Did You Know Empty Solana Token Accounts Lock Your SOL?",
+    titleEs: "¿Sabías que las cuentas vacías de Solana bloquean tu SOL?",
+    descEn: "Every meme coin or airdrop creates a token account holding ~0.002 SOL rent. Reclaim your locked SOL in 1 click.",
+    descEs: "Cada airdrop bloquea ~0.002 SOL. Recupera tu SOL bloqueado en 1 clic.",
+    ctaEn: "Scan & Reclaim Free SOL →",
+    ctaEs: "Recuperar SOL Gratis →",
+    url: SOLANA_FOUNTAIN_LINK,
+    accent: "#22D3EE",
+  },
+  {
+    id: 3,
+    tag: "EXCHANGE BONUS RADAR",
+    titleEn: "New User Mystery Box & Fee Rebate Pool (OKX)",
+    titleEs: "Caja Misteriosa y Reembolso de Comisiones (OKX)",
+    descEn: "Activate verified partner code HGME4SXC when creating a new account to unlock mystery boxes and lower spot fees.",
+    descEs: "Activa el código HGME4SXC para desbloquear cajas misteriosas y menores comisiones.",
+    ctaEn: "Claim OKX Bonus →",
+    ctaEs: "Reclamar Bono OKX →",
+    url: OKX_REF_LINK,
+    accent: "#34D399",
+  },
+  {
+    id: 4,
+    tag: "TECH & GAMING SETUP",
+    titleEn: "Top 10 Under-$150 Desk & Trading Upgrades This Week",
+    titleEs: "Top 10 mejoras de escritorio y trading por menos de $150",
+    descEn: "Mechanical keyboards, multi-monitor arms, and NVMe backup drives selected from Amazon Lightning Deals.",
+    descEs: "Teclados mecánicos, brazos para monitores y discos NVMe en oferta relámpago.",
+    ctaEn: "Browse Amazon Lightning Deals →",
+    ctaEs: "Ver Ofertas Relámpago →",
+    url: AMAZON_DAILY_DEALS_LINK,
+    accent: "#FBBF24",
+  },
+  {
+    id: 5,
+    tag: "BINANCE REWARDS",
+    titleEn: "Earn USDC Together: Verified Refer2Earn Campaign",
+    titleEs: "Gana USDC: Campaña Verificada Refer2Earn",
+    descEn: "Join through the official Binance partner portal to qualify for seasonal USDC reward vouchers.",
+    descEs: "Únete a través del portal oficial para calificar a cupones de recompensa USDC.",
+    ctaEn: "Open Binance Reward Box →",
+    ctaEs: "Abrir Caja Binance →",
+    url: BINANCE_REF_LINK,
+    accent: "#FDE047",
+  },
+  {
+    id: 6,
+    tag: "BYBIT WELCOME POOL",
+    titleEn: "Bybit New Trader Deposit & Volume Milestone Rewards",
+    titleEs: "Recompensas por Depósito y Volumen en Bybit",
+    descEn: "Register with partner referral VWDJQRD to access tiered welcome bonuses and derivatives fee discounts.",
+    descEs: "Regístrate con el código VWDJQRD para acceder a bonos de bienvenida.",
+    ctaEn: "Activate Bybit Rewards →",
+    ctaEs: "Activar Recompensas Bybit →",
+    url: BYBIT_REF_LINK,
+    accent: "#FB923C",
+  },
+];
 
 export default function SmartDealAndArcadeHub() {
   const [lang, setLang] = useState<LangType>("en");
   const [activeTab, setActiveTab] = useState<TabType>("arcade");
   const [copiedMsg, setCopiedMsg] = useState("");
+  const [searchQuery, setSearchQuery] = useState("");
+  const [feedPages, setFeedPages] = useState(1);
 
+  // --- AUTO INFINITE SCROLL LISTENER ---
+  useEffect(() => {
+    const handleScroll = () => {
+      if (
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 250
+      ) {
+        setFeedPages((prev) => (prev < 10 ? prev + 1 : prev));
+      }
+    };
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  const infiniteFeed: FeedItem[] = [];
+  for (let p = 0; p < feedPages; p++) {
+    BASE_FEED_ITEMS.forEach((item, idx) => {
+      infiniteFeed.push({
+        ...item,
+        id: p * 100 + idx + 1,
+      });
+    });
+  }
+
+  // --- GAME 1: 15s REFLEX ARCADE ---
   const [playing, setPlaying] = useState(false);
   const [timeLeft, setTimeLeft] = useState(15);
   const [score, setScore] = useState(0);
@@ -176,6 +280,7 @@ export default function SmartDealAndArcadeHub() {
     moveTarget();
   };
 
+  // --- GAME 2: HIGHER OR LOWER ---
   const [currentIdx, setCurrentIdx] = useState(0);
   const [nextIdx, setNextIdx] = useState(1);
   const [streak, setStreak] = useState(0);
@@ -216,21 +321,65 @@ export default function SmartDealAndArcadeHub() {
     setHlGameOver(false);
   };
 
-  const shareChallenge = (text: string) => {
-    const siteUrl = typeof window !== "undefined" ? window.location.href : "";
-    const fullText =
+  // --- MULTI-PLATFORM VIRAL SHARE ---
+  const getShareUrl = (platform: string) => {
+    const siteUrl =
+      typeof window !== "undefined"
+        ? window.location.href
+        : "https://smart-deal-arcade-hub" + ".vercel.app";
+    const text =
       lang === "en"
-        ? `${text} Play free here: ${siteUrl}`
-        : `${text} Juega gratis aquí: ${siteUrl}`;
+        ? `Can you beat my score in this 15s Market Reflex Game & Asset Price Challenge?`
+        : `¿Puedes superar mi puntuación en este juego de reflejos financieros?`;
+
+    if (platform === "x") {
+      return `https://twitter.com{encodeURIComponent(text)}&url=${encodeURIComponent(siteUrl)}`;
+    }
+    if (platform === "fb") {
+      return `https://facebook.com{encodeURIComponent(siteUrl)}`;
+    }
+    if (platform === "tg") {
+      return `https://t.me{encodeURIComponent(siteUrl)}&text=${encodeURIComponent(text)}`;
+    }
+    if (platform === "wa") {
+      return `https://whatsapp.com{encodeURIComponent(text + " " + siteUrl)}`;
+    }
+    if (platform === "reddit") {
+      return `https://reddit.com{encodeURIComponent(siteUrl)}&title=${encodeURIComponent(text)}`;
+    }
+    return siteUrl;
+  };
+
+  const copyViralCaption = (platformName: string) => {
+    const siteUrl =
+      typeof window !== "undefined"
+        ? window.location.href
+        : "https://smart-deal-arcade-hub" + ".vercel.app";
+    const caption =
+      lang === "en"
+        ? `⚡ 15s Market Reflex Challenge + Today's Top Tech & Crypto Deals! Test your reaction speed free: ${siteUrl}`
+        : `⚡ ¡Desafío de Reflejos de Mercado 15s + Mejores Ofertas! Prueba tu velocidad gratis: ${siteUrl}`;
     if (navigator.clipboard) {
-      navigator.clipboard.writeText(fullText);
+      navigator.clipboard.writeText(caption);
       setCopiedMsg(
         lang === "en"
-          ? "Challenge link copied! Paste it in any chat to challenge friends."
-          : "¡Enlace copiado! Pégalo en cualquier chat para retar a tus amigos."
+          ? `Viral post & link copied for ${platformName}! Paste it in your Bio, Reel, or post.`
+          : `¡Texto y enlace copiados para ${platformName}! Pégalo en tu publicación.`
       );
-      setTimeout(() => setCopiedMsg(""), 4000);
+      setTimeout(() => setCopiedMsg(""), 4500);
     }
+  };
+
+  const handleAmazonSearch = (e: React.FormEvent) => {
+    e.preventDefault();
+    const q = searchQuery.trim() || "today deals";
+    const url =
+      "https://www.amazon" +
+      ".com/s?k=" +
+      encodeURIComponent(q) +
+      "&tag=" +
+      AMAZON_TAG;
+    window.open(url, "_blank", "noopener,noreferrer");
   };
 
   const [lotFilter, setLotFilter] = useState<string>("All");
@@ -272,8 +421,7 @@ export default function SmartDealAndArcadeHub() {
         backgroundColor: "#0B0E14",
         color: "#F1F5F9",
         fontFamily: "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
-        margin: 0,
-        padding: 0,
+        paddingBottom: "80px",
       }}
     >
       {/* HEADER */}
@@ -323,8 +471,8 @@ export default function SmartDealAndArcadeHub() {
               </h1>
               <p style={{ margin: "2px 0 0", fontSize: "12px", color: "#94A3B8" }}>
                 {lang === "en"
-                  ? "Play Free Games • Track Global Deals & Auctions • Claim Bonuses"
-                  : "Juegos Gratis • Ofertas Globales y Subastas • Reclama Bonos"}
+                  ? "Play Free Games • Infinite Deal Feed • Claim Verified Bonuses"
+                  : "Juegos Gratis • Feed Infinito de Ofertas • Reclama Bonos"}
               </p>
             </div>
           </div>
@@ -532,7 +680,7 @@ export default function SmartDealAndArcadeHub() {
         {/* TAB 1: ARCADE */}
         {activeTab === "arcade" && (
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: "20px" }}>
-            <div style={{ ...cardStyle, gridColumn: "span 1" }}>
+            <div style={cardStyle}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "16px", gap: "12px", flexWrap: "wrap" }}>
                 <div>
                   <h2 style={{ margin: 0, fontSize: "18px", fontWeight: 800, color: "#FFFFFF" }}>
@@ -587,7 +735,7 @@ export default function SmartDealAndArcadeHub() {
                     <p style={{ fontSize: "14px", color: "#CBD5E1", marginBottom: "16px", maxWidth: "400px" }}>
                       {score > 0
                         ? lang === "en"
-                          ? `Round Finished! You scored ${score} points. Challenge a friend or claim your rewards.`
+                          ? `Round Finished! You scored ${score} points. Share to social feeds or scroll down for live drops.`
                           : `¡Ronda terminada! Lograste ${score} puntos.`
                         : lang === "en"
                         ? "Test your trading reaction speed in 15 seconds. Free to play, no login required."
@@ -611,25 +759,21 @@ export default function SmartDealAndArcadeHub() {
                           ? lang === "en" ? "Play Again" : "Jugar de Nuevo"
                           : lang === "en" ? "Start 15s Round" : "Iniciar Ronda de 15s"}
                       </button>
-                      {score > 0 && (
-                        <button
-                          onClick={() =>
-                            shareChallenge(`I just scored ${score} pts in the 15s Market Reflex Challenge! Can you beat my speed?`)
-                          }
-                          style={{
-                            padding: "12px 20px",
-                            borderRadius: "12px",
-                            backgroundColor: "#1E293B",
-                            border: "1px solid #334155",
-                            color: "#FFFFFF",
-                            fontWeight: 700,
-                            fontSize: "14px",
-                            cursor: "pointer",
-                          }}
-                        >
-                          {lang === "en" ? "Challenge a Friend" : "Retar a un Amigo"}
-                        </button>
-                      )}
+                      <button
+                        onClick={() => copyViralCaption("TikTok / Reels / Shorts")}
+                        style={{
+                          padding: "12px 20px",
+                          borderRadius: "12px",
+                          backgroundColor: "#1E293B",
+                          border: "1px solid #334155",
+                          color: "#FFFFFF",
+                          fontWeight: 700,
+                          fontSize: "14px",
+                          cursor: "pointer",
+                        }}
+                      >
+                        {lang === "en" ? "Copy Viral Post & Link" : "Copiar Enlace Viral"}
+                      </button>
                     </div>
                   </div>
                 ) : (
@@ -674,16 +818,44 @@ export default function SmartDealAndArcadeHub() {
                     marginBottom: "8px",
                   }}
                 >
-                  {lang === "en" ? "Verified Partner Hub" : "Socios Verificados"}
+                  {lang === "en" ? "Smart Deal Finder" : "Buscador de Ofertas"}
                 </span>
                 <h3 style={{ margin: "0 0 6px", fontSize: "16px", fontWeight: 800, color: "#FFFFFF" }}>
-                  {lang === "en" ? "Today's Top Deals & Rewards" : "Mejores Ofertas de Hoy"}
+                  {lang === "en" ? "Search Any Amazon Discount" : "Busca Cualquier Oferta en Amazon"}
                 </h3>
-                <p style={{ margin: "0 0 14px", fontSize: "12px", color: "#94A3B8" }}>
-                  {lang === "en"
-                    ? "Shop daily Amazon discounts or claim verified crypto sign-up bonuses:"
-                    : "Aprovecha descuentos de Amazon o reclama bonos cripto:"}
-                </p>
+                <form onSubmit={handleAmazonSearch} style={{ display: "flex", gap: "6px", marginBottom: "14px" }}>
+                  <input
+                    type="text"
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    placeholder={lang === "en" ? "e.g. Ledger, RTX 4070, iPhone..." : "ej. Ledger, Monitor, SSD..."}
+                    style={{
+                      flex: 1,
+                      padding: "9px 12px",
+                      borderRadius: "10px",
+                      backgroundColor: "#090C12",
+                      border: "1px solid #334155",
+                      color: "#FFFFFF",
+                      fontSize: "12px",
+                      outline: "none",
+                    }}
+                  />
+                  <button
+                    type="submit"
+                    style={{
+                      padding: "9px 14px",
+                      borderRadius: "10px",
+                      border: "none",
+                      backgroundColor: "#FBBF24",
+                      color: "#020617",
+                      fontWeight: 800,
+                      fontSize: "12px",
+                      cursor: "pointer",
+                    }}
+                  >
+                    {lang === "en" ? "Find" : "Buscar"}
+                  </button>
+                </form>
 
                 <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
                   <a
@@ -749,28 +921,6 @@ export default function SmartDealAndArcadeHub() {
                     </div>
                     <p style={{ margin: "4px 0 0", fontSize: "11px", color: "#94A3B8" }}>
                       Deposit &amp; trade bonus pool for new accounts
-                    </p>
-                  </a>
-
-                  <a
-                    href={BINANCE_REF_LINK}
-                    target="_blank"
-                    rel="noreferrer"
-                    style={{
-                      display: "block",
-                      padding: "12px",
-                      borderRadius: "12px",
-                      backgroundColor: "#090C12",
-                      border: "1px solid #1E293B",
-                      textDecoration: "none",
-                    }}
-                  >
-                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                      <span style={{ fontWeight: 700, fontSize: "14px", color: "#FFFFFF" }}>Binance USDC Referral</span>
-                      <span style={{ fontSize: "12px", fontWeight: 800, color: "#FDE047" }}>Claim USDC →</span>
-                    </div>
-                    <p style={{ margin: "4px 0 0", fontSize: "11px", color: "#94A3B8" }}>
-                      Refer2Earn USDC reward campaign
                     </p>
                   </a>
                 </div>
@@ -899,9 +1049,7 @@ export default function SmartDealAndArcadeHub() {
                     {lang === "en" ? "Play Again" : "Jugar de Nuevo"}
                   </button>
                   <button
-                    onClick={() =>
-                      shareChallenge(`I got a ${streak}-item streak in the Asset Price Higher/Lower Game! Beat my score:`)
-                    }
+                    onClick={() => copyViralCaption("Social Feeds")}
                     style={{
                       padding: "12px 20px",
                       borderRadius: "12px",
@@ -913,7 +1061,7 @@ export default function SmartDealAndArcadeHub() {
                       cursor: "pointer",
                     }}
                   >
-                    {lang === "en" ? "Challenge a Friend" : "Retar a un Amigo"}
+                    {lang === "en" ? "Share Challenge" : "Compartir Desafío"}
                   </button>
                 </div>
               </div>
@@ -927,16 +1075,16 @@ export default function SmartDealAndArcadeHub() {
             <div style={{ ...cardStyle, marginBottom: "16px", display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: "12px" }}>
               <div>
                 <h2 style={{ margin: 0, fontSize: "17px", fontWeight: 800, color: "#FFFFFF" }}>
-                  {lang === "en" ? "Global Deals, Tech Discounts & Auction Radar" : "Ofertas Globales y Subastas"}
+                  {lang === "en" ? "Verified Amazon Deals, Collectibles & Property Lots" : "Ofertas Amazon, Coleccionables y Propiedades"}
                 </h2>
                 <p style={{ margin: "2px 0 0", fontSize: "12px", color: "#94A3B8" }}>
                   {lang === "en"
-                    ? "Curated Amazon price drops, eBay auctions, Catawiki collectibles & property lots"
-                    : "Ofertas de Amazon, subastas eBay, Catawiki y propiedades"}
+                    ? "Curated Amazon tech discounts, Catawiki verified collectibles & property auctions"
+                    : "Descuentos verificados de Amazon, coleccionables Catawiki y propiedades"}
                 </p>
               </div>
               <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
-                {["All", "Amazon Deals", "eBay Auctions", "Catawiki", "Real Estate"].map((cat) => (
+                {["All", "Amazon Deals", "Catawiki", "Real Estate"].map((cat) => (
                   <button
                     key={cat}
                     onClick={() => setLotFilter(cat)}
@@ -1027,7 +1175,7 @@ export default function SmartDealAndArcadeHub() {
                           textDecoration: "none",
                         }}
                       >
-                        {lang === "en" ? "Check Deal / Lot on Partner Site ↗" : "Ver Oferta en Sitio Socio ↗"}
+                        {lang === "en" ? "View Verified Deal ↗" : "Ver Oferta Verificada ↗"}
                       </a>
                     </div>
                   </div>
@@ -1051,19 +1199,19 @@ export default function SmartDealAndArcadeHub() {
               <div style={{ display: "flex", flexDirection: "column", gap: "12px", marginBottom: "20px" }}>
                 <div>
                   <label style={{ fontSize: "12px", color: "#CBD5E1", display: "block", marginBottom: "4px" }}>
-                    Purchase Price ($): <strong style={{ color: "#FFFFFF" }}>${propertyPrice.toLocaleString()}</strong>
+                    Purchase Price (\$): <strong style={{ color: "#FFFFFF" }}>${propertyPrice.toLocaleString()}</strong>
                   </label>
                   <input type="range" min={15000} max={250000} step={2500} value={propertyPrice} onChange={(e) => setPropertyPrice(Number(e.target.value))} style={{ width: "100%" }} />
                 </div>
                 <div>
                   <label style={{ fontSize: "12px", color: "#CBD5E1", display: "block", marginBottom: "4px" }}>
-                    Expected Monthly Rent ($): <strong style={{ color: "#FFFFFF" }}>${monthlyRent}</strong>
+                    Expected Monthly Rent (\$): <strong style={{ color: "#FFFFFF" }}>${monthlyRent}</strong>
                   </label>
                   <input type="range" min={150} max={3000} step={50} value={monthlyRent} onChange={(e) => setMonthlyRent(Number(e.target.value))} style={{ width: "100%" }} />
                 </div>
                 <div>
                   <label style={{ fontSize: "12px", color: "#CBD5E1", display: "block", marginBottom: "4px" }}>
-                    Annual Expenses ($): <strong style={{ color: "#FFFFFF" }}>${annualExpenses}</strong>
+                    Annual Expenses (\$): <strong style={{ color: "#FFFFFF" }}>${annualExpenses}</strong>
                   </label>
                   <input type="range" min={0} max={5000} step={100} value={annualExpenses} onChange={(e) => setAnnualExpenses(Number(e.target.value))} style={{ width: "100%" }} />
                 </div>
@@ -1096,7 +1244,7 @@ export default function SmartDealAndArcadeHub() {
               <div style={{ display: "flex", flexDirection: "column", gap: "12px", marginBottom: "20px" }}>
                 <div>
                   <label style={{ fontSize: "12px", color: "#CBD5E1", display: "block", marginBottom: "4px" }}>
-                    Initial Capital ($): <strong style={{ color: "#FFFFFF" }}>${stockInvest.toLocaleString()}</strong>
+                    Initial Capital (\$): <strong style={{ color: "#FFFFFF" }}>${stockInvest.toLocaleString()}</strong>
                   </label>
                   <input type="range" min={500} max={50000} step={500} value={stockInvest} onChange={(e) => setStockInvest(Number(e.target.value))} style={{ width: "100%" }} />
                 </div>
@@ -1127,7 +1275,47 @@ export default function SmartDealAndArcadeHub() {
             </div>
           </div>
         )}
-      </main>
-    </div>
-  );
+
+        {/* MULTI-PLATFORM SOCIAL VIRAL BAR */}
+        <section style={{ ...cardStyle, marginTop: "28px" }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "12px" }}>
+            <div>
+              <span style={{ fontSize: "11px", fontWeight: 800, color: "#22D3EE", textTransform: "uppercase" }}>
+                {lang === "en" ? "Multi-Platform Traffic & Share Engine" : "Compartir en Redes Sociales"}
+              </span>
+              <h3 style={{ margin: "2px 0 0", fontSize: "1
+"wrap",
+justifyContent: "space-between",
+alignItems: "center",
+gap: "16px",
+}}
+>
+{item.tag}
+{lang === "en" ? item.titleEn : item.titleEs}
+{lang === "en" ? item.descEn : item.descEs}
+{lang === "en" ? item.ctaEn : item.ctaEs}
+{(index + 1) % 2 === 0 && (
+Sponsored Partner Placement • Ready for Adsterra / Monetag Display Banner (#{(index + 1) / 2})
+)}
+</React.Fragment>))}
+{visibleFeedCount < SCROLL_FEED_ITEMS.length && (
+setVisibleFeedCount(SCROLL_FEED_ITEMS.length)}
+style={{
+padding: "12px 28px",
+borderRadius: "12px",
+backgroundColor: "#1E293B",
+border: "1px solid #334155",
+color: "#FFFFFF",
+fontWeight: 800,
+fontSize: "13px",
+cursor: "pointer",
+}}
+>
+{lang === "en" ? "Load More Trending Drops ↓" : "Cargar Más Ofertas ↓"}
+)}
+{lang === "en"
+? "🔥 Limited Time: Up to 45% OFF Tech & Crypto Hardware on Amazon"
+: "🔥 Tiempo Limitado: Hasta 45% de descuento en tecnología en Amazon"}
+{lang === "en" ? "Claim Deal ↗" : "Ver Oferta ↗"}
+);
 }
