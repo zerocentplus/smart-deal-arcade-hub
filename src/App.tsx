@@ -3,14 +3,14 @@ import React, { useState, useEffect } from "react";
 type TabType = "arcade" | "higherlower" | "auctions" | "calculators";
 type LangType = "en" | "es";
 
-interface AuctionLot {
+interface DealLot {
   id: string;
-  category: "Antique" | "Real Estate" | "Electronics";
+  category: "Amazon Deals" | "eBay Auctions" | "Catawiki" | "Real Estate";
   titleEn: string;
   titleEs: string;
-  currentBid: number;
+  currentPrice: number;
   estMarketValue: number;
-  timeLeft: string;
+  badgeText: string;
   platform: string;
   affiliateUrl: string;
 }
@@ -21,6 +21,8 @@ interface PriceItem {
   category: string;
   price: number;
 }
+
+const AMAZON_TAG = "smartdeal0e20-20";
 
 const PRICE_ITEMS: PriceItem[] = [
   { nameEn: "1 oz Fine Gold Bar (24K)", nameEs: "Lingote de Oro Fino 1 oz (24K)", category: "Commodities", price: 2740 },
@@ -35,60 +37,93 @@ const PRICE_ITEMS: PriceItem[] = [
   { nameEn: "1 Kilogram Physical Silver Bar", nameEs: "Lingote de Plata Física de 1 Kilogramo", category: "Commodities", price: 1040 },
 ];
 
-const SAMPLE_LOTS: AuctionLot[] = [
+const GLOBAL_DEALS: DealLot[] = [
   {
-    id: "LOT-101",
-    category: "Antique",
-    titleEn: "1920s Mechanical Chronometer Pocket Watch (Verified Movement)",
-    titleEs: "Reloj de Bolsillo Cronómetro Mecánico 1920s (Verificado)",
-    currentBid: 340,
-    estMarketValue: 620,
-    timeLeft: "02h 14m",
-    platform: "Catawiki / eBay",
-    affiliateUrl: "https://www.ebay" + ".com",
+    id: "AMZ-101",
+    category: "Amazon Deals",
+    titleEn: "Ledger Nano X Crypto Hardware Wallet — Official Store Deal",
+    titleEs: "Billetera Hardware Crypto Ledger Nano X — Oferta Oficial",
+    currentPrice: 119,
+    estMarketValue: 149,
+    badgeText: "20% OFF • Prime",
+    platform: "Amazon Associates",
+    affiliateUrl: `https://amazon.com{AMAZON_TAG}`,
   },
   {
-    id: "LOT-204",
+    id: "AMZ-102",
+    category: "Amazon Deals",
+    titleEn: "High-Refresh Pro Gaming & Trading Monitor (27\" QHD 180Hz)",
+    titleEs: "Monitor Pro Gaming y Trading 27\" QHD 180Hz",
+    currentPrice: 229,
+    estMarketValue: 329,
+    badgeText: "Top Seller • 30% OFF",
+    platform: "Amazon Associates",
+    affiliateUrl: `https://amazon.com{AMAZON_TAG}`,
+  },
+  {
+    id: "AMZ-103",
+    category: "Amazon Deals",
+    titleEn: "Portable NVMe SSD 2TB Ultra-Fast Cold Backup Drive",
+    titleEs: "Disco SSD Portátil NVMe 2TB Ultra Rápido",
+    currentPrice: 134,
+    estMarketValue: 189,
+    badgeText: "Flash Deal",
+    platform: "Amazon Associates",
+    affiliateUrl: `https://amazon.com{AMAZON_TAG}`,
+  },
+  {
+    id: "EBY-201",
+    category: "eBay Auctions",
+    titleEn: "1920s Mechanical Chronometer Pocket Watch (Verified Movement)",
+    titleEs: "Reloj de Bolsillo Cronómetro Mecánico 1920s (Verificado)",
+    currentPrice: 340,
+    estMarketValue: 620,
+    badgeText: "Ends in 02h 14m",
+    platform: "eBay Auctions",
+    affiliateUrl: "https://ebay.com",
+  },
+  {
+    id: "EBY-202",
+    category: "eBay Auctions",
+    titleEn: "Refurbished Enterprise GPU Workstation Node (RTX Series)",
+    titleEs: "Estación de Trabajo GPU Reacondicionada (Serie RTX)",
+    currentPrice: 1150,
+    estMarketValue: 1850,
+    badgeText: "Ends in 00h 48m",
+    platform: "eBay Tech Auctions",
+    affiliateUrl: "https://ebay.com",
+  },
+  {
+    id: "CAT-301",
+    category: "Catawiki",
+    titleEn: "Signed First-Edition Numismatic Atlas & Silver Coin Set",
+    titleEs: "Atlas Numismático Primera Edición y Set de Monedas de Plata",
+    currentPrice: 210,
+    estMarketValue: 430,
+    badgeText: "Expert Verified",
+    platform: "Catawiki Collectibles",
+    affiliateUrl: "https://catawiki.com",
+  },
+  {
+    id: "EST-401",
     category: "Real Estate",
     titleEn: "Studio Apartment — High-Yield Tourist District (Auction Lot)",
     titleEs: "Apartamento Estudio — Zona Turística de Alta Rentabilidad",
-    currentBid: 38500,
+    currentPrice: 38500,
     estMarketValue: 49000,
-    timeLeft: "1d 06h",
+    badgeText: "11.4% Est. ROI",
     platform: "Public Property Auction",
-    affiliateUrl: "https://www.eauction" + ".ge",
-  },
-  {
-    id: "LOT-309",
-    category: "Electronics",
-    titleEn: "Refurbished Enterprise GPU Workstation Node (2x RTX)",
-    titleEs: "Estación de Trabajo GPU Reacondicionada (2x RTX)",
-    currentBid: 1150,
-    estMarketValue: 1850,
-    timeLeft: "00h 48m",
-    platform: "eBay Tech Auctions",
-    affiliateUrl: "https://www.ebay" + ".com",
-  },
-  {
-    id: "LOT-412",
-    category: "Antique",
-    titleEn: "Signed First-Edition Numismatic Atlas & Silver Coin Set",
-    titleEs: "Atlas Numismático Primera Edición y Set de Monedas de Plata",
-    currentBid: 210,
-    estMarketValue: 430,
-    timeLeft: "04h 35m",
-    platform: "Catawiki Collectibles",
-    affiliateUrl: "https://www.catawiki" + ".com",
+    affiliateUrl: "https://eauction.ge",
   },
 ];
 
-// თქვენი ოფიციალური რეფერალური ბმულები
-const OKX_REF_LINK = "https://www.okx" + ".com/join/HGME4SXC";
-const BYBIT_REF_LINK = "https://www.bybit" + ".com/invite?ref=VWDJQRD";
+// ოფიციალური პარტნიორული და რეფერალური ბმულები
+const OKX_REF_LINK = "https://okx.com";
+const BYBIT_REF_LINK = "https://bybit.com";
 const BINANCE_REF_LINK =
-  "https://www.binance" +
-  ".com/referral/earn-together/refer2earn-usdc/claim?hl=en&ref=GRO_28502_CVXF4&utm_source=referral_entrance";
-const SOLANA_FOUNTAIN_LINK = "https://solana-reclaimer" + ".vercel.app/";
+  "https://binance.com";
+const SOLANA_FOUNTAIN_LINK = "https://vercel.app";
+const AMAZON_DAILY_DEALS_LINK = `https://amazon.com{AMAZON_TAG}`;
 
 export default function SmartDealAndArcadeHub() {
   const [lang, setLang] = useState<LangType>("en");
@@ -200,12 +235,12 @@ export default function SmartDealAndArcadeHub() {
     }
   };
 
-  // --- AUCTION FILTER STATE ---
+  // --- DEALS & AUCTION FILTER STATE ---
   const [lotFilter, setLotFilter] = useState<string>("All");
   const filteredLots =
     lotFilter === "All"
-      ? SAMPLE_LOTS
-      : SAMPLE_LOTS.filter((l) => l.category === lotFilter);
+      ? GLOBAL_DEALS
+      : GLOBAL_DEALS.filter((l) => l.category === lotFilter);
 
   // --- FINANCIAL & REAL ESTATE CALCULATOR STATE ---
   const [propertyPrice, setPropertyPrice] = useState(55000);
@@ -224,568 +259,430 @@ export default function SmartDealAndArcadeHub() {
 
   const projectedValue = (
     stockInvest * Math.pow(1 + dividendYield / 100, yearsHold)
-  ).toFixed(2);
+  ).toFixed(0);
+  const totalProfit = (Number(projectedValue) - stockInvest).toFixed(0);
 
   return (
-    <div
-      style={{
-        minHeight: "100vh",
-        background: "#0B0D12",
-        color: "#F4F4F5",
-        fontFamily: "system-ui, -apple-system, sans-serif",
-        padding: "24px 16px",
-      }}
-    >
-      <div style={{ maxWidth: "960px", margin: "0 auto" }}>
-        {/* Header */}
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            flexWrap: "wrap",
-            gap: "12px",
-            borderBottom: "1px solid #1F2430",
-            paddingBottom: "16px",
-            marginBottom: "20px",
-          }}
-        >
-          <div>
-            <span
-              style={{
-                background: "#1E293B",
-                color: "#38BDF8",
-                padding: "4px 10px",
-                borderRadius: "6px",
-                fontSize: "11px",
-                fontWeight: "bold",
-                letterSpacing: "0.05em",
-              }}
-            >
-              SMART DEAL, AUCTION & ARCADE HUB
-            </span>
-            <h1 style={{ fontSize: "24px", margin: "8px 0 4px 0", color: "#FFFFFF" }}>
-              {lang === "en"
-                ? "Market Reflex Arcade & Deal Aggregator"
-                : "Arcade de Reflejos y Radar de Subastas"}
-            </h1>
-            <p style={{ fontSize: "13px", color: "#94A3B8", margin: 0 }}>
-              {lang === "en"
-                ? "Play Free Mini-Games • Track Undervalued Auctions • Calculate Real Estate & Stock ROI"
-                : "Juega Mini-Juegos Gratis • Encuentra Subastas Baratas • Calcula Rentabilidad ROI"}
-            </p>
-          </div>
-          <div style={{ display: "flex", gap: "8px", flexWrap: "wrap", alignItems: "center" }}>
-            <button
-              onClick={() => setLang(lang === "en" ? "es" : "en")}
-              style={{
-                background: "#1E293B",
-                border: "1px solid #38BDF8",
-                color: "#38BDF8",
-                padding: "8px 12px",
-                borderRadius: "10px",
-                fontSize: "12px",
-                fontWeight: "bold",
-                cursor: "pointer",
-              }}
-            >
-              🌐 {lang === "en" ? "EN / ES" : "ES / EN"}
-            </button>
-            <div
-              style={{
-                background: "#111622",
-                border: "1px solid #1E293B",
-                padding: "8px 12px",
-                borderRadius: "10px",
-                fontSize: "12px",
-                color: "#38BDF8",
-                fontWeight: "bold",
-              }}
-            >
-              {lang === "en" ? "REFLEX BEST" : "RÉCORD"}: {highScore} PTS
+    <div className="min-h-screen bg-[#0B0E14] text-slate-100 font-sans">
+      {/* TOP BAR */}
+      <header className="border-b border-slate-800 bg-[#0F131C]/90 backdrop-blur sticky top-0 z-30">
+        <div className="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-cyan-500 flex items-center justify-center text-slate-950 font-black text-lg">
+              $
             </div>
-            <div
-              style={{
-                background: "#111622",
-                border: "1px solid #1E293B",
-                padding: "8px 12px",
-                borderRadius: "10px",
-                fontSize: "12px",
-                color: "#22C55E",
-                fontWeight: "bold",
-              }}
-            >
-              {lang === "en" ? "PRICE STREAK" : "RACHA"}: {bestStreak}x
+            <div>
+              <h1 className="font-bold text-base sm:text-lg tracking-tight text-white">
+                {lang === "en"
+                  ? "Market Reflex Arcade & Deal Aggregator"
+                  : "Arcade Financiero y Radar de Ofertas"}
+              </h1>
+              <p className="text-xs text-slate-400">
+                {lang === "en"
+                  ? "Play Free Games • Track Global Deals & Auctions • Claim Bonuses"
+                  : "Juegos Gratis • Ofertas Globales y Subastas • Reclama Bonos"}
+              </p>
             </div>
           </div>
-        </div>
 
-        {/* LIVE MONETIZATION PARTNER BANNER (OKX + Bybit + Binance + Solana Fountain) */}
-        <div
-          style={{
-            background: "linear-gradient(90deg, #0F172A 0%, #172554 100%)",
-            border: "1px solid #2563EB",
-            borderRadius: "12px",
-            padding: "14px 18px",
-            marginBottom: "20px",
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            flexWrap: "wrap",
-            gap: "12px",
-          }}
-        >
-          <div style={{ maxWidth: "460px" }}>
-            <div style={{ fontSize: "11px", color: "#60A5FA", fontWeight: "bold", marginBottom: "2px" }}>
-              {lang === "en"
-                ? "VERIFIED REWARDS & WALLET TOOLS"
-                : "BONOS VERIFICADOS Y HERRAMIENTAS DE BILLETERA"}
-            </div>
-            <div style={{ fontSize: "13px", color: "#F8FAFC" }}>
-              {lang === "en"
-                ? "Claim welcome bonuses & fee rebates on top exchanges or check forgotten SOL in old wallets."
-                : "Reclama bonos de bienvenida y reembolsos en los mejores exchanges o recupera SOL olvidado."}
-            </div>
-          </div>
-          <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
+          <div className="flex items-center gap-2 flex-wrap">
+            <a
+              href={AMAZON_DAILY_DEALS_LINK}
+              target="_blank"
+              rel="noreferrer"
+              className="px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs transition"
+            >
+              Amazon Deals
+            </a>
             <a
               href={OKX_REF_LINK}
               target="_blank"
               rel="noreferrer"
-              style={{
-                background: "#22C55E",
-                color: "#052E16",
-                fontWeight: "bold",
-                padding: "9px 13px",
-                borderRadius: "8px",
-                textDecoration: "none",
-                fontSize: "12px",
-              }}
+              className="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition"
             >
-              {lang === "en" ? "OKX Bonus ↗" : "Bono OKX ↗"}
+              OKX Bonus
             </a>
             <a
               href={BYBIT_REF_LINK}
               target="_blank"
               rel="noreferrer"
-              style={{
-                background: "#F59E0B",
-                color: "#1C1917",
-                fontWeight: "bold",
-                padding: "9px 13px",
-                borderRadius: "8px",
-                textDecoration: "none",
-                fontSize: "12px",
-              }}
+              className="px-3 py-1.5 rounded-lg bg-amber-500/20 border border-amber-400/50 text-amber-300 hover:bg-amber-500/30 font-bold text-xs transition"
             >
-              {lang === "en" ? "Bybit Bonus ↗" : "Bono Bybit ↗"}
+              Bybit Bonus
             </a>
             <a
               href={BINANCE_REF_LINK}
               target="_blank"
               rel="noreferrer"
-              style={{
-                background: "#EAB308",
-                color: "#1C1917",
-                fontWeight: "bold",
-                padding: "9px 13px",
-                borderRadius: "8px",
-                textDecoration: "none",
-                fontSize: "12px",
-              }}
+              className="px-3 py-1.5 rounded-lg bg-yellow-500/20 border border-yellow-400/50 text-yellow-300 hover:bg-yellow-500/30 font-bold text-xs transition"
             >
-              {lang === "en" ? "Binance Box ↗" : "Caja Binance ↗"}
+              Binance Box
             </a>
             <a
               href={SOLANA_FOUNTAIN_LINK}
               target="_blank"
               rel="noreferrer"
-              style={{
-                background: "#38BDF8",
-                color: "#09090B",
-                fontWeight: "bold",
-                padding: "9px 13px",
-                borderRadius: "8px",
-                textDecoration: "none",
-                fontSize: "12px",
-              }}
+              className="px-3 py-1.5 rounded-lg bg-cyan-500/20 border border-cyan-400/50 text-cyan-300 hover:bg-cyan-500/30 font-bold text-xs transition"
             >
-              {lang === "en" ? "Find Free SOL ↗" : "SOL Gratis ↗"}
+              Find Free SOL
             </a>
-          </div>
-        </div>
-
-        {/* Share Toast Notification */}
-        {copiedMsg && (
-          <div
-            style={{
-              background: "#052E16",
-              border: "1px solid #22C55E",
-              color: "#86EFAC",
-              padding: "10px 14px",
-              borderRadius: "8px",
-              fontSize: "12px",
-              marginBottom: "16px",
-              fontWeight: "bold",
-            }}
-          >
-            ✅ {copiedMsg}
-          </div>
-        )}
-
-        {/* Navigation Tabs */}
-        <div style={{ display: "flex", gap: "8px", marginBottom: "20px", flexWrap: "wrap" }}>
-          {[
-            { id: "arcade", label: lang === "en" ? "🎮 15s Reflex Game" : "🎮 Juego Reflejos 15s" },
-            { id: "higherlower", label: lang === "en" ? "🔮 Higher or Lower (Game 2)" : "🔮 Mayor o Menor (Juego 2)" },
-            { id: "auctions", label: lang === "en" ? "🔨 Auction & Antique Radar" : "🔨 Radar de Subastas" },
-            { id: "calculators", label: lang === "en" ? "📊 Property & Stock ROI Tools" : "📊 Calculadoras ROI" },
-          ].map((tab) => (
             <button
-              key={tab.id}
-              onClick={() => setActiveTab(tab.id as TabType)}
-              style={{
-                padding: "10px 16px",
-                borderRadius: "10px",
-                border: activeTab === tab.id ? "1px solid #38BDF8" : "1px solid #1E293B",
-                background: activeTab === tab.id ? "#0F172A" : "#111622",
-                color: activeTab === tab.id ? "#38BDF8" : "#94A3B8",
-                fontWeight: "bold",
-                cursor: "pointer",
-                fontSize: "13px",
-              }}
+              onClick={() => setLang(lang === "en" ? "es" : "en")}
+              className="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold border border-slate-700"
             >
-              {tab.label}
+              {lang === "en" ? "ES" : "EN"}
             </button>
-          ))}
+          </div>
         </div>
+      </header>
 
-        {/* TAB 1: 15-SECOND ARCADE MINI-GAME */}
-        {activeTab === "arcade" && (
-          <div
-            style={{
-              background: "#111622",
-              border: "1px solid #1E293B",
-              borderRadius: "14px",
-              padding: "20px",
-            }}
+      {copiedMsg && (
+        <div className="max-w-6xl mx-auto px-4 pt-3">
+          <div className="bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-xs font-semibold px-4 py-2.5 rounded-xl text-center">
+            {copiedMsg}
+          </div>
+        </div>
+      )}
+
+      {/* NAVIGATION TABS */}
+      <div className="max-w-6xl mx-auto px-4 pt-5">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 bg-[#121722] p-1.5 rounded-2xl border border-slate-800">
+          <button
+            onClick={() => setActiveTab("arcade")}
+            className={`py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition ${
+              activeTab === "arcade"
+                ? "bg-emerald-500 text-slate-950"
+                : "text-slate-400 hover:text-white"
+            }`}
           >
-            <div
-              style={{
-                display: "flex",
-                justifyContent: "space-between",
-                alignItems: "center",
-                marginBottom: "14px",
-              }}
-            >
-              <div>
-                <h2 style={{ fontSize: "18px", margin: "0 0 4px 0" }}>
-                  {lang === "en"
-                    ? "Catch the Green Alpha (+10) • Avoid Red Traps (-15)"
-                    : "Atrapa los Verdes (+10) • Evita las Trampas Rojas (-15)"}
-                </h2>
-                <p style={{ fontSize: "12px", color: "#94A3B8", margin: 0 }}>
-                  {lang === "en"
-                    ? "Fast-paced reflex challenge. Tap as many green targets as possible in 15 seconds!"
-                    : "Desafío rápido de reflejos. ¡Toca tantos objetivos verdes como puedas en 15 segundos!"}
-                </p>
-              </div>
-              <div style={{ textAlign: "right" }}>
-                <div style={{ fontSize: "20px", fontWeight: "bold", color: "#38BDF8" }}>
-                  {score} PTS
-                </div>
-                <div style={{ fontSize: "12px", color: timeLeft <= 5 ? "#F87171" : "#94A3B8" }}>
-                  {lang === "en" ? "Time" : "Tiempo"}: {timeLeft}s
-                </div>
-              </div>
-            </div>
+            {lang === "en" ? "15s Reflex Game" : "Juego Reflejos 15s"}
+          </button>
+          <button
+            onClick={() => setActiveTab("higherlower")}
+            className={`py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition ${
+              activeTab === "higherlower"
+                ? "bg-purple-500 text-white"
+                : "text-slate-400 hover:text-white"
+            }`}
+          >
+            {lang === "en" ? "Higher or Lower (Game 2)" : "Mayor o Menor (Juego 2)"}
+          </button>
+          <button
+            onClick={() => setActiveTab("auctions")}
+            className={`py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition ${
+              activeTab === "auctions"
+                ? "bg-amber-400 text-slate-950"
+                : "text-slate-400 hover:text-white"
+            }`}
+          >
+            {lang === "en" ? "Global Deals & Auctions" : "Ofertas Globales y Subastas"}
+          </button>
+          <button
+            onClick={() => setActiveTab("calculators")}
+            className={`py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition ${
+              activeTab === "calculators"
+                ? "bg-cyan-400 text-slate-950"
+                : "text-slate-400 hover:text-white"
+            }`}
+          >
+            {lang === "en" ? "Property & Stock ROI Tools" : "Calculadoras ROI"}
+          </button>
+        </div>
+      </div>
 
-            <div
-              style={{
-                position: "relative",
-                height: "320px",
-                background: "#090B10",
-                border: "1px solid #1E293B",
-                borderRadius: "12px",
-                overflow: "hidden",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-              }}
-            >
-              {!playing ? (
-                <div style={{ textAlign: "center", padding: "20px" }}>
-                  <div style={{ fontSize: "22px", fontWeight: "bold", marginBottom: "8px" }}>
-                    {timeLeft === 0
-                      ? lang === "en"
-                        ? `Round Over! Score: ${score} PTS`
-                        : `¡Ronda Terminada! Puntos: ${score} PTS`
-                      : lang === "en"
-                      ? "Ready to Test Your Speed?"
-                      : "¿Listo para Probar tu Velocidad?"}
-                  </div>
-                  <p style={{ fontSize: "13px", color: "#94A3B8", marginBottom: "16px" }}>
+      {/* MAIN CONTENT */}
+      <main className="max-w-6xl mx-auto px-4 py-6">
+        {/* TAB 1: REFLEX GAME */}
+        {activeTab === "arcade" && (
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div className="lg:col-span-2 bg-[#121722] border border-slate-800 rounded-2xl p-5">
+              <div className="flex items-center justify-between mb-4">
+                <div>
+                  <h2 className="text-lg font-bold text-white">
                     {lang === "en"
-                      ? `Beat your high score (${highScore} PTS) or challenge a friend!`
-                      : `¡Supera tu récord (${highScore} PTS) o reta a un amigo!`}
+                      ? "15-Second Market Reflex Challenge"
+                      : "Desafío de Reflejos de Mercado (15s)"}
+                  </h2>
+                  <p className="text-xs text-slate-400">
+                    {lang === "en"
+                      ? "Tap green profit gems (+10) and avoid red rug traps (-15)!"
+                      : "¡Toca las gemas verdes (+10) y evita las trampas rojas (-15)!"}
                   </p>
-                  <div style={{ display: "flex", gap: "10px", justifyContent: "center", flexWrap: "wrap" }}>
-                    <button
-                      onClick={startGame}
-                      style={{
-                        background: "#38BDF8",
-                        color: "#09090B",
-                        fontWeight: "bold",
-                        padding: "12px 24px",
-                        borderRadius: "10px",
-                        border: "none",
-                        cursor: "pointer",
-                        fontSize: "14px",
-                      }}
-                    >
-                      {timeLeft === 0
+                </div>
+                <div className="flex gap-4 text-right">
+                  <div>
+                    <div className="text-[11px] text-slate-400 uppercase">Time</div>
+                    <div className="text-xl font-black text-amber-400">{timeLeft}s</div>
+                  </div>
+                  <div>
+                    <div className="text-[11px] text-slate-400 uppercase">Score</div>
+                    <div className="text-xl font-black text-emerald-400">{score}</div>
+                  </div>
+                  <div>
+                    <div className="text-[11px] text-slate-400 uppercase">Best</div>
+                    <div className="text-xl font-black text-cyan-400">{highScore}</div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="relative h-72 sm:h-80 bg-[#090C12] rounded-xl border border-slate-800 overflow-hidden select-none">
+                {!playing ? (
+                  <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center">
+                    <p className="text-sm text-slate-300 mb-4 max-w-md">
+                      {score > 0
                         ? lang === "en"
-                          ? "Play Again ↻"
-                          : "Jugar de Nuevo ↻"
+                          ? `Round Finished! You scored ${score} points. Challenge a friend or claim your rewards below.`
+                          : `¡Ronda terminada! Lograste ${score} puntos. Reta a un amigo o reclama tus bonos.`
                         : lang === "en"
-                        ? "Start 15s Round ▶"
-                        : "Iniciar Ronda 15s ▶"}
-                    </button>
-                    {timeLeft === 0 && (
-                      <>
+                        ? "Test your trading reaction speed in 15 seconds. Free to play, no login required."
+                        : "Pon a prueba tu velocidad de reacción en 15 segundos. Gratis y sin registro."}
+                    </p>
+                    <div className="flex flex-wrap gap-3 justify-center">
+                      <button
+                        onClick={startGame}
+                        className="px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm shadow-lg shadow-emerald-500/20 transition"
+                      >
+                        {score > 0
+                          ? lang === "en"
+                            ? "Play Again"
+                            : "Jugar de Nuevo"
+                          : lang === "en"
+                          ? "Start 15s Round"
+                          : "Iniciar Ronda de 15s"}
+                      </button>
+                      {score > 0 && (
                         <button
                           onClick={() =>
                             shareChallenge(
-                              lang === "en"
-                                ? `⚡ I scored ${score} PTS in 15 seconds on Market Reflex Arcade! Can you beat me?`
-                                : `⚡ ¡Hice ${score} PTS en 15 segundos en Market Reflex Arcade! ¿Puedes superarme?`
+                              `I just scored ${score} pts in the 15s Market Reflex Challenge! Can you beat my speed?`
                             )
                           }
-                          style={{
-                            background: "#1E293B",
-                            color: "#F8FAFC",
-                            fontWeight: "bold",
-                            padding: "12px 18px",
-                            borderRadius: "10px",
-                            border: "1px solid #38BDF8",
-                            cursor: "pointer",
-                            fontSize: "13px",
-                          }}
+                          className="px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-sm border border-slate-700 transition"
                         >
-                          {lang === "en" ? "Challenge a Friend 📋" : "Retar a un Amigo 📋"}
+                          {lang === "en" ? "Challenge a Friend" : "Retar a un Amigo"}
                         </button>
-                        <a
-                          href={SOLANA_FOUNTAIN_LINK}
-                          target="_blank"
-                          rel="noreferrer"
-                          style={{
-                            background: "#22C55E",
-                            color: "#052E16",
-                            fontWeight: "bold",
-                            padding: "12px 18px",
-                            borderRadius: "10px",
-                            textDecoration: "none",
-                            fontSize: "13px",
-                          }}
-                        >
-                          {lang === "en" ? "Check Unclaimed SOL ↗" : "Revisar SOL Gratis ↗"}
-                        </a>
-                      </>
-                    )}
+                      )}
+                    </div>
                   </div>
+                ) : (
+                  <button
+                    onClick={handleTargetClick}
+                    style={{ top: `${targetPos.top}%`, left: `${targetPos.left}%` }}
+                    className={`absolute -translate-x-1/2 -translate-y-1/2 w-14 h-14 rounded-full font-black text-xs shadow-lg transition-transform active:scale-90 flex items-center justify-center cursor-pointer ${
+                      targetType === "gem"
+                        ? "bg-emerald-400 text-slate-950 ring-4 ring-emerald-400/30"
+                        : "bg-rose-500 text-white ring-4 ring-rose-500/30"
+                    }`}
+                  >
+                    {targetType === "gem" ? "+10" : "-15"}
+                  </button>
+                )}
+              </div>
+            </div>
+
+            {/* SIDEBAR: DIRECT MONETIZATION HUB */}
+            <div className="bg-[#121722] border border-slate-800 rounded-2xl p-5 flex flex-col justify-between">
+              <div>
+                <span className="inline-block px-2.5 py-1 rounded-md bg-amber-400/10 text-amber-400 text-[11px] font-bold uppercase mb-2">
+                  {lang === "en" ? "Verified Partner Hub" : "Centro de Socios Verificados"}
+                </span>
+                <h3 className="text-base font-bold text-white mb-2">
+                  {lang === "en"
+                    ? "Today's Top Deals & Rewards"
+                    : "Mejores Ofertas y Recompensas de Hoy"}
+                </h3>
+                <p className="text-xs text-slate-400 mb-4">
+                  {lang === "en"
+                    ? "Shop daily Amazon discounts or claim verified crypto sign-up bonuses:"
+                    : "Aprovecha descuentos diarios de Amazon o reclama bonos cripto verificados:"}
+                </p>
+
+                <div className="space-y-2.5">
+                  <a
+                    href={AMAZON_DAILY_DEALS_LINK}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="block p-3 rounded-xl bg-amber-400/15 border border-amber-400/40 hover:border-amber-300 transition"
+                  >
+                    <div className="flex justify-between items-center">
+                      <span className="font-bold text-sm text-amber-300">Amazon Today&apos;s Deals</span>
+                      <span className="text-xs font-bold text-white">Up to 45% OFF →</span>
+                    </div>
+                    <p className="text-[11px] text-slate-300 mt-1">
+                      Tech, hardware wallets, monitors &amp; daily lightning deals
+                    </p>
+                  </a>
+
+                  <a
+                    href={OKX_REF_LINK}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="block p-3 rounded-xl bg-[#090C12] border border-slate-800 hover:border-emerald-500/50 transition"
+                  >
+                    <div className="flex justify-between items-center">
+                      <span className="font-bold text-sm text-white">OKX Mystery Box</span>
+                      <span className="text-xs font-bold text-emerald-400">Code: HGME4SXC →</span>
+                    </div>
+                    <p className="text-[11px] text-slate-400 mt-1">
+                      New user mystery box &amp; trading fee rebates
+                    </p>
+                  </a>
+
+                  <a
+                    href={BYBIT_REF_LINK}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="block p-3 rounded-xl bg-[#090C12] border border-slate-800 hover:border-amber-500/50 transition"
+                  >
+                    <div className="flex justify-between items-center">
+                      <span className="font-bold text-sm text-white">Bybit Welcome Rewards</span>
+                      <span className="text-xs font-bold text-amber-400">Ref: VWDJQRD →</span>
+                    </div>
+                    <p className="text-[11px] text-slate-400 mt-1">
+                      Deposit &amp; trade bonus pool for new accounts
+                    </p>
+                  </a>
+
+                  <a
+                    href={BINANCE_REF_LINK}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="block p-3 rounded-xl bg-[#090C12] border border-slate-800 hover:border-yellow-500/50 transition"
+                  >
+                    <div className="flex justify-between items-center">
+                      <span className="font-bold text-sm text-white">Binance USDC Referral</span>
+                      <span className="text-xs font-bold text-yellow-400">Claim USDC →</span>
+                    </div>
+                    <p className="text-[11px] text-slate-400 mt-1">
+                      Refer2Earn USDC reward campaign
+                    </p>
+                  </a>
                 </div>
-              ) : (
-                <button
-                  onClick={handleTargetClick}
-                  style={{
-                    position: "absolute",
-                    top: `${targetPos.top}%`,
-                    left: `${targetPos.left}%`,
-                    width: "58px",
-                    height: "58px",
-                    borderRadius: "50%",
-                    border: "2px solid #FFFFFF",
-                    background: targetType === "gem" ? "#22C55E" : "#EF4444",
-                    color: "#FFFFFF",
-                    fontWeight: "bold",
-                    fontSize: "13px",
-                    cursor: "pointer",
-                    boxShadow: "0 0 18px rgba(56, 189, 248, 0.35)",
-                  }}
-                >
-                  {targetType === "gem" ? "+10" : "-15"}
-                </button>
-              )}
+              </div>
+
+              <div className="mt-4 pt-3 border-t border-slate-800 text-[11px] text-slate-500">
+                As an Amazon Associate, we earn from qualifying purchases.
+              </div>
             </div>
           </div>
         )}
 
-        {/* TAB 2: HIGHER OR LOWER PRICE CHALLENGE */}
+        {/* TAB 2: HIGHER OR LOWER */}
         {activeTab === "higherlower" && (
-          <div
-            style={{
-              background: "#111622",
-              border: "1px solid #1E293B",
-              borderRadius: "14px",
-              padding: "24px",
-            }}
-          >
-            <div
-              style={{
-                display: "flex",
-                justifyContent: "space-between",
-                alignItems: "center",
-                marginBottom: "18px",
-              }}
-            >
+          <div className="bg-[#121722] border border-slate-800 rounded-2xl p-6">
+            <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
               <div>
-                <h2 style={{ fontSize: "18px", margin: "0 0 4px 0" }}>
+                <h2 className="text-xl font-bold text-white">
                   {lang === "en"
-                    ? "Higher or Lower — Real Assets, Antiques & Property"
-                    : "Mayor o Menor — Activos Reales, Antigüedades y Propiedades"}
+                    ? "Higher or Lower: Real-World Asset Price Challenge"
+                    : "Mayor o Menor: Desafío de Precios Reales"}
                 </h2>
-                <p style={{ fontSize: "12px", color: "#94A3B8", margin: 0 }}>
+                <p className="text-xs text-slate-400">
                   {lang === "en"
-                    ? "Guess whether the next item costs MORE or LESS than the current item!"
-                    : "¡Adivina si el siguiente artículo cuesta MÁS o MENOS que el actual!"}
+                    ? "Guess if the next asset, antique, or tech item costs MORE or LESS!"
+                    : "¡Adivina si el siguiente activo, antigüedad o tecnología cuesta MÁS o MENOS!"}
                 </p>
               </div>
-              <div style={{ fontSize: "18px", fontWeight: "bold", color: "#22C55E" }}>
-                {lang === "en" ? "Streak" : "Racha"}: {streak}x
+              <div className="flex gap-4">
+                <div className="bg-[#090C12] px-4 py-2 rounded-xl border border-slate-800 text-center">
+                  <div className="text-[10px] text-slate-400 uppercase">Streak</div>
+                  <div className="text-lg font-black text-purple-400">{streak}</div>
+                </div>
+                <div className="bg-[#090C12] px-4 py-2 rounded-xl border border-slate-800 text-center">
+                  <div className="text-[10px] text-slate-400 uppercase">Best</div>
+                  <div className="text-lg font-black text-emerald-400">{bestStreak}</div>
+                </div>
               </div>
             </div>
 
             {!hlGameOver ? (
-              <div
-                style={{
-                  display: "grid",
-                  gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
-                  gap: "16px",
-                }}
-              >
-                <div
-                  style={{
-                    background: "#090B10",
-                    border: "1px solid #1E293B",
-                    borderRadius: "12px",
-                    padding: "20px",
-                    textAlign: "center",
-                  }}
-                >
-                  <span style={{ fontSize: "11px", color: "#38BDF8", fontWeight: "bold" }}>
-                    {PRICE_ITEMS[currentIdx].category}
-                  </span>
-                  <div style={{ fontSize: "17px", fontWeight: "bold", margin: "8px 0" }}>
-                    {lang === "en" ? PRICE_ITEMS[currentIdx].nameEn : PRICE_ITEMS[currentIdx].nameEs}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="bg-[#090C12] border border-slate-800 rounded-2xl p-6 flex flex-col justify-between">
+                  <div>
+                    <span className="text-xs font-bold uppercase text-cyan-400">
+                      {PRICE_ITEMS[currentIdx].category}
+                    </span>
+                    <h3 className="text-xl font-bold text-white mt-2">
+                      {lang === "en"
+                        ? PRICE_ITEMS[currentIdx].nameEn
+                        : PRICE_ITEMS[currentIdx].nameEs}
+                    </h3>
                   </div>
-                  <div style={{ fontSize: "26px", fontWeight: "bold", color: "#22C55E" }}>
-                    ${PRICE_ITEMS[currentIdx].price.toLocaleString()}
+                  <div className="mt-6">
+                    <div className="text-xs text-slate-400 uppercase">Market Value</div>
+                    <div className="text-3xl font-black text-emerald-400 mt-1">
+                      ${PRICE_ITEMS[currentIdx].price.toLocaleString()}
+                    </div>
                   </div>
                 </div>
 
-                <div
-                  style={{
-                    background: "#090B10",
-                    border: "1px solid #38BDF8",
-                    borderRadius: "12px",
-                    padding: "20px",
-                    textAlign: "center",
-                  }}
-                >
-                  <span style={{ fontSize: "11px", color: "#F59E0B", fontWeight: "bold" }}>
-                    {PRICE_ITEMS[nextIdx].category}
-                  </span>
-                  <div style={{ fontSize: "17px", fontWeight: "bold", margin: "8px 0 14px 0" }}>
-                    {lang === "en" ? PRICE_ITEMS[nextIdx].nameEn : PRICE_ITEMS[nextIdx].nameEs}
+                <div className="bg-[#090C12] border border-purple-500/40 rounded-2xl p-6 flex flex-col justify-between">
+                  <div>
+                    <span className="text-xs font-bold uppercase text-purple-400">
+                      {PRICE_ITEMS[nextIdx].category}
+                    </span>
+                    <h3 className="text-xl font-bold text-white mt-2">
+                      {lang === "en"
+                        ? PRICE_ITEMS[nextIdx].nameEn
+                        : PRICE_ITEMS[nextIdx].nameEs}
+                    </h3>
                   </div>
-                  <div style={{ display: "flex", gap: "10px", justifyContent: "center" }}>
-                    <button
-                      onClick={() => handleHigherLowerGuess("higher")}
-                      style={{
-                        background: "#22C55E",
-                        color: "#052E16",
-                        fontWeight: "bold",
-                        padding: "10px 20px",
-                        borderRadius: "8px",
-                        border: "none",
-                        cursor: "pointer",
-                        fontSize: "13px",
-                      }}
-                    >
-                      ▲ {lang === "en" ? "HIGHER" : "MAYOR"}
-                    </button>
-                    <button
-                      onClick={() => handleHigherLowerGuess("lower")}
-                      style={{
-                        background: "#EF4444",
-                        color: "#FFFFFF",
-                        fontWeight: "bold",
-                        padding: "10px 20px",
-                        borderRadius: "8px",
-                        border: "none",
-                        cursor: "pointer",
-                        fontSize: "13px",
-                      }}
-                    >
-                      ▼ {lang === "en" ? "LOWER" : "MENOR"}
-                    </button>
+                  <div className="mt-6 space-y-3">
+                    <div className="text-xs text-slate-400">
+                      {lang === "en"
+                        ? `Is its value HIGHER or LOWER than $${PRICE_ITEMS[currentIdx].price.toLocaleString()}?`
+                        : `¿Su valor es MAYOR o MENOR que $${PRICE_ITEMS[currentIdx].price.toLocaleString()}?`}
+                    </div>
+                    <div className="grid grid-cols-2 gap-3">
+                      <button
+                        onClick={() => handleHigherLowerGuess("higher")}
+                        className="py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm transition"
+                      >
+                        ▲ {lang === "en" ? "HIGHER" : "MAYOR"}
+                      </button>
+                      <button
+                        onClick={() => handleHigherLowerGuess("lower")}
+                        className="py-3 rounded-xl bg-rose-500 hover:bg-rose-400 text-white font-black text-sm transition"
+                      >
+                        ▼ {lang === "en" ? "LOWER" : "MENOR"}
+                      </button>
+                    </div>
                   </div>
                 </div>
               </div>
             ) : (
-              <div
-                style={{
-                  background: "#090B10",
-                  border: "1px solid #EF4444",
-                  borderRadius: "12px",
-                  padding: "24px",
-                  textAlign: "center",
-                }}
-              >
-                <div style={{ fontSize: "20px", fontWeight: "bold", color: "#F87171", marginBottom: "6px" }}>
-                  {lang === "en"
-                    ? `Wrong Guess! ${PRICE_ITEMS[nextIdx].nameEn} is $${PRICE_ITEMS[nextIdx].price.toLocaleString()}`
-                    : `¡Fallaste! ${PRICE_ITEMS[nextIdx].nameEs} cuesta $${PRICE_ITEMS[nextIdx].price.toLocaleString()}`}
+              <div className="bg-[#090C12] border border-slate-800 rounded-2xl p-8 text-center">
+                <div className="text-sm font-bold text-rose-400 uppercase mb-1">
+                  {lang === "en" ? "Wrong Guess!" : "¡Fallaste!"}
                 </div>
-                <p style={{ fontSize: "13px", color: "#94A3B8", marginBottom: "16px" }}>
-                  {lang === "en" ? "Final Streak" : "Racha Final"}: <strong>{streak}x</strong>
+                <h3 className="text-2xl font-black text-white mb-2">
+                  {lang === "en"
+                    ? `Final Price Streak: ${streak}`
+                    : `Racha Final: ${streak}`}
+                </h3>
+                <p className="text-sm text-slate-400 mb-6">
+                  {lang === "en" ? PRICE_ITEMS[nextIdx].nameEn : PRICE_ITEMS[nextIdx].nameEs}{" "}
+                  costs{" "}
+                  <span className="text-emerald-400 font-bold">
+                    ${PRICE_ITEMS[nextIdx].price.toLocaleString()}
+                  </span>
                 </p>
-                <div style={{ display: "flex", gap: "10px", justifyContent: "center", flexWrap: "wrap" }}>
+                <div className="flex flex-wrap gap-3 justify-center">
                   <button
                     onClick={restartHigherLower}
-                    style={{
-                      background: "#38BDF8",
-                      color: "#09090B",
-                      fontWeight: "bold",
-                      padding: "10px 22px",
-                      borderRadius: "8px",
-                      border: "none",
-                      cursor: "pointer",
-                      fontSize: "13px",
-                    }}
+                    className="px-6 py-3 rounded-xl bg-purple-500 hover:bg-purple-400 text-white font-bold text-sm transition"
                   >
-                    {lang === "en" ? "Play Again ↻" : "Jugar de Nuevo ↻"}
+                    {lang === "en" ? "Play Again" : "Jugar de Nuevo"}
                   </button>
                   <button
                     onClick={() =>
                       shareChallenge(
-                        lang === "en"
-                          ? `🔮 I got a ${streak}x streak guessing real asset & antique prices! Beat my score:`
-                          : `🔮 ¡Logré una racha de ${streak}x adivinando precios de antigüedades y activos! Supérame:`
+                        `I got a ${streak}-item streak in the Asset Price Higher/Lower Game! Beat my score:`
                       )
                     }
-                    style={{
-                      background: "#1E293B",
-                      color: "#F8FAFC",
-                      fontWeight: "bold",
-                      padding: "10px 18px",
-                      borderRadius: "8px",
-                      border: "1px solid #38BDF8",
-                      cursor: "pointer",
-                      fontSize: "13px",
-                    }}
+                    className="px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-sm border border-slate-700 transition"
                   >
-                    {lang === "en" ? "Challenge a Friend 📋" : "Retar a un Amigo 📋"}
+                    {lang === "en" ? "Challenge a Friend" : "Retar a un Amigo"}
                   </button>
                 </div>
               </div>
@@ -793,46 +690,32 @@ export default function SmartDealAndArcadeHub() {
           </div>
         )}
 
-        {/* TAB 3: AUCTION & ANTIQUE DEAL RADAR */}
+        {/* TAB 3: GLOBAL DEALS & AUCTIONS */}
         {activeTab === "auctions" && (
-          <div
-            style={{
-              background: "#111622",
-              border: "1px solid #1E293B",
-              borderRadius: "14px",
-              padding: "20px",
-            }}
-          >
-            <div
-              style={{
-                display: "flex",
-                justifyContent: "space-between",
-                alignItems: "center",
-                flexWrap: "wrap",
-                gap: "10px",
-                marginBottom: "16px",
-              }}
-            >
-              <h2 style={{ fontSize: "18px", margin: 0 }}>
-                {lang === "en"
-                  ? "Curated Undervalued Auction Lots (Antiques, Property & Tech)"
-                  : "Lotes de Subasta Infravalorados (Antigüedades, Propiedades y Tecnología)"}
-              </h2>
-              <div style={{ display: "flex", gap: "6px" }}>
-                {["All", "Antique", "Real Estate", "Electronics"].map((cat) => (
+          <div className="space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-3 bg-[#121722] border border-slate-800 rounded-2xl p-4">
+              <div>
+                <h2 className="text-base font-bold text-white">
+                  {lang === "en"
+                    ? "Global Deals, Tech Discounts & Auction Radar"
+                    : "Ofertas Globales, Descuentos Tech y Radar de Subastas"}
+                </h2>
+                <p className="text-xs text-slate-400">
+                  {lang === "en"
+                    ? "Curated Amazon price drops, eBay auctions, Catawiki collectibles & property lots"
+                    : "Ofertas de Amazon, subastas de eBay, coleccionables Catawiki y propiedades"}
+                </p>
+              </div>
+              <div className="flex gap-2 flex-wrap">
+                {["All", "Amazon Deals", "eBay Auctions", "Catawiki", "Real Estate"].map((cat) => (
                   <button
                     key={cat}
                     onClick={() => setLotFilter(cat)}
-                    style={{
-                      padding: "6px 12px",
-                      borderRadius: "8px",
-                      border: "1px solid #1E293B",
-                      background: lotFilter === cat ? "#38BDF8" : "#090B10",
-                      color: lotFilter === cat ? "#09090B" : "#94A3B8",
-                      fontSize: "12px",
-                      fontWeight: "bold",
-                      cursor: "pointer",
-                    }}
+                    className={`px-3 py-1.5 rounded-lg text-xs font-bold transition ${
+                      lotFilter === cat
+                        ? "bg-amber-400 text-slate-950"
+                        : "bg-slate-800 text-slate-300 hover:bg-slate-700"
+                    }`}
                   >
                     {cat}
                   </button>
@@ -840,65 +723,57 @@ export default function SmartDealAndArcadeHub() {
               </div>
             </div>
 
-            <div style={{ display: "grid", gap: "12px" }}>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {filteredLots.map((lot) => {
-                const spread = lot.estMarketValue - lot.currentBid;
-                const discountPct = Math.round((spread / lot.estMarketValue) * 100);
+                const discount = Math.round(
+                  ((lot.estMarketValue - lot.currentPrice) / lot.estMarketValue) * 100
+                );
                 return (
                   <div
                     key={lot.id}
-                    style={{
-                      background: "#090B10",
-                      border: "1px solid #1E293B",
-                      borderRadius: "10px",
-                      padding: "16px",
-                      display: "flex",
-                      justifyContent: "space-between",
-                      alignItems: "center",
-                      flexWrap: "wrap",
-                      gap: "12px",
-                    }}
+                    className="bg-[#121722] border border-slate-800 rounded-2xl p-5 flex flex-col justify-between"
                   >
                     <div>
-                      <span
-                        style={{
-                          fontSize: "11px",
-                          color: "#38BDF8",
-                          fontWeight: "bold",
-                          textTransform: "uppercase",
-                        }}
-                      >
-                        {lot.category} • {lot.platform} • {lot.timeLeft}
-                      </span>
-                      <div style={{ fontSize: "15px", fontWeight: "bold", margin: "4px 0" }}>
-                        {lang === "en" ? lot.titleEn : lot.titleEs}
-                      </div>
-                      <div style={{ fontSize: "12px", color: "#94A3B8" }}>
-                        {lang === "en" ? "Current Bid" : "Puja Actual"}:{" "}
-                        <strong style={{ color: "#FFFFFF" }}>${lot.currentBid.toLocaleString()}</strong> •{" "}
-                        {lang === "en" ? "Est. Value" : "Valor Est."}:{" "}
-                        <strong>${lot.estMarketValue.toLocaleString()}</strong>{" "}
-                        <span style={{ color: "#22C55E", fontWeight: "bold" }}>
-                          ({discountPct}% {lang === "en" ? "Below Est. Value" : "Bajo Valor Est."})
+                      <div className="flex items-center justify-between gap-2 mb-2">
+                        <span className="text-[11px] font-bold px-2.5 py-0.5 rounded bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">
+                          {lot.category} • {lot.platform}
                         </span>
+                        <span className="text-xs font-bold text-amber-400">{lot.badgeText}</span>
                       </div>
+                      <h3 className="text-base font-bold text-white mb-3">
+                        {lang === "en" ? lot.titleEn : lot.titleEs}
+                      </h3>
                     </div>
-                    <a
-                      href={lot.affiliateUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      style={{
-                        background: "#38BDF8",
-                        color: "#09090B",
-                        fontWeight: "bold",
-                        padding: "10px 16px",
-                        borderRadius: "8px",
-                        textDecoration: "none",
-                        fontSize: "12px",
-                      }}
-                    >
-                      {lang === "en" ? "Inspect Lot ↗" : "Ver Lote ↗"}
-                    </a>
+
+                    <div>
+                      <div className="grid grid-cols-3 gap-2 bg-[#090C12] p-3 rounded-xl border border-slate-800 mb-3">
+                        <div>
+                          <div className="text-[10px] text-slate-400 uppercase">Current</div>
+                          <div className="text-sm font-black text-white">
+                            ${lot.currentPrice.toLocaleString()}
+                          </div>
+                        </div>
+                        <div>
+                          <div className="text-[10px] text-slate-400 uppercase">Est. Value</div>
+                          <div className="text-sm font-bold text-slate-300">
+                            ${lot.estMarketValue.toLocaleString()}
+                          </div>
+                        </div>
+                        <div>
+                          <div className="text-[10px] text-slate-400 uppercase">Savings</div>
+                          <div className="text-sm font-black text-emerald-400">-{discount}%</div>
+                        </div>
+                      </div>
+
+                      <a
+                        href={lot.affiliateUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="block w-full text-center py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs transition"
+                      >
+                        {lang === "en" ? "Check Deal / Lot on Partner Site ↗" : "Ver Oferta en Sitio Socio ↗"}
+                      </a>
+                    </div>
                   </div>
                 );
               })}
@@ -906,174 +781,159 @@ export default function SmartDealAndArcadeHub() {
           </div>
         )}
 
-        {/* TAB 4: PROPERTY & STOCK DIVIDEND CALCULATORS */}
+        {/* TAB 4: PROPERTY & STOCK ROI CALCULATORS */}
         {activeTab === "calculators" && (
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
-              gap: "16px",
-            }}
-          >
-            <div
-              style={{
-                background: "#111622",
-                border: "1px solid #1E293B",
-                borderRadius: "14px",
-                padding: "20px",
-              }}
-            >
-              <h3 style={{ fontSize: "16px", margin: "0 0 12px 0", color: "#38BDF8" }}>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div className="bg-[#121722] border border-slate-800 rounded-2xl p-5">
+              <h3 className="text-base font-bold text-white mb-1">
                 {lang === "en"
-                  ? "🏢 Real Estate Rental Yield & Payback"
-                  : "🏢 Rentabilidad y Retorno Inmobiliario"}
+                  ? "Real Estate & Auction Lot ROI Calculator"
+                  : "Calculadora ROI Inmobiliario y Subastas"}
               </h3>
-              <label style={{ display: "block", fontSize: "12px", color: "#94A3B8", marginBottom: "4px" }}>
-                {lang === "en" ? "Property Purchase Price ($)" : "Precio de Compra ($)"}
-              </label>
-              <input
-                type="number"
-                value={propertyPrice}
-                onChange={(e) => setPropertyPrice(Number(e.target.value))}
-                style={{
-                  width: "100%",
-                  padding: "8px 10px",
-                  borderRadius: "8px",
-                  border: "1px solid #1E293B",
-                  background: "#090B10",
-                  color: "#FFFFFF",
-                  marginBottom: "10px",
-                }}
-              />
-              <label style={{ display: "block", fontSize: "12px", color: "#94A3B8", marginBottom: "4px" }}>
-                {lang === "en" ? "Expected Monthly Rent ($)" : "Alquiler Mensual Esperado ($)"}
-              </label>
-              <input
-                type="number"
-                value={monthlyRent}
-                onChange={(e) => setMonthlyRent(Number(e.target.value))}
-                style={{
-                  width: "100%",
-                  padding: "8px 10px",
-                  borderRadius: "8px",
-                  border: "1px solid #1E293B",
-                  background: "#090B10",
-                  color: "#FFFFFF",
-                  marginBottom: "10px",
-                }}
-              />
-              <label style={{ display: "block", fontSize: "12px", color: "#94A3B8", marginBottom: "4px" }}>
-                {lang === "en" ? "Annual Maintenance / Tax ($)" : "Gastos e Impuestos Anuales ($)"}
-              </label>
-              <input
-                type="number"
-                value={annualExpenses}
-                onChange={(e) => setAnnualExpenses(Number(e.target.value))}
-                style={{
-                  width: "100%",
-                  padding: "8px 10px",
-                  borderRadius: "8px",
-                  border: "1px solid #1E293B",
-                  background: "#090B10",
-                  color: "#FFFFFF",
-                  marginBottom: "14px",
-                }}
-              />
-              <div style={{ background: "#090B10", padding: "12px", borderRadius: "10px", border: "1px solid #1E293B" }}>
-                <div style={{ fontSize: "12px", color: "#94A3B8" }}>
-                  {lang === "en" ? "Net Annual Yield" : "Rentabilidad Neta Anual"}:{" "}
-                  <strong style={{ color: "#22C55E", fontSize: "16px" }}>{annualYieldPercent}%</strong>
+              <p className="text-xs text-slate-400 mb-4">
+                {lang === "en"
+                  ? "Calculate net annual rental yield and payback years before bidding."
+                  : "Calcula el rendimiento neto anual y los años de recuperación."}
+              </p>
+
+              <div className="space-y-3 mb-5">
+                <div>
+                  <label className="text-xs text-slate-300 block mb-1">
+                    Purchase / Auction Price ($): <span className="font-bold text-white">${propertyPrice.toLocaleString()}</span>
+                  </label>
+                  <input
+                    type="range"
+                    min={15000}
+                    max={250000}
+                    step={2500}
+                    value={propertyPrice}
+                    onChange={(e) => setPropertyPrice(Number(e.target.value))}
+                    className="w-full accent-cyan-400"
+                  />
                 </div>
-                <div style={{ fontSize: "12px", color: "#94A3B8", marginTop: "4px" }}>
-                  {lang === "en" ? "Full Payback Period" : "Período de Recuperación"}:{" "}
-                  <strong style={{ color: "#FFFFFF" }}>
-                    {paybackYears} {lang === "en" ? "Years" : "Años"}
-                  </strong>
+                <div>
+                  <label className="text-xs text-slate-300 block mb-1">
+                    Expected Monthly Rent ($): <span className="font-bold text-white">${monthlyRent}</span>
+                  </label>
+                  <input
+                    type="range"
+                    min={150}
+                    max={3000}
+                    step={50}
+                    value={monthlyRent}
+                    onChange={(e) => setMonthlyRent(Number(e.target.value))}
+                    className="w-full accent-cyan-400"
+                  />
+                </div>
+                <div>
+                  <label className="text-xs text-slate-300 block mb-1">
+                    Annual Tax &amp; Maintenance ($): <span className="font-bold text-white">${annualExpenses}</span>
+                  </label>
+                  <input
+                    type="range"
+                    min={0}
+                    max={5000}
+                    step={100}
+                    value={annualExpenses}
+                    onChange={(e) => setAnnualExpenses(Number(e.target.value))}
+                    className="w-full accent-cyan-400"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-3 gap-3 bg-[#090C12] p-4 rounded-xl border border-slate-800">
+                <div>
+                  <div className="text-[10px] text-slate-400 uppercase">Net / Year</div>
+                  <div className="text-base font-black text-emerald-400">
+                    ${netAnnualIncome.toLocaleString()}
+                  </div>
+                </div>
+                <div>
+                  <div className="text-[10px] text-slate-400 uppercase">Annual Yield</div>
+                  <div className="text-base font-black text-cyan-400">{annualYieldPercent}%</div>
+                </div>
+                <div>
+                  <div className="text-[10px] text-slate-400 uppercase">Payback</div>
+                  <div className="text-base font-black text-amber-400">{paybackYears} yrs</div>
                 </div>
               </div>
             </div>
 
-            <div
-              style={{
-                background: "#111622",
-                border: "1px solid #1E293B",
-                borderRadius: "14px",
-                padding: "20px",
-              }}
-            >
-              <h3 style={{ fontSize: "16px", margin: "0 0 12px 0", color: "#38BDF8" }}>
+            <div className="bg-[#121722] border border-slate-800 rounded-2xl p-5">
+              <h3 className="text-base font-bold text-white mb-1">
                 {lang === "en"
-                  ? "📈 Stock Dividend & Compound Estimator"
-                  : "📈 Calculadora de Dividendos e Interés Compuesto"}
+                  ? "Compound Yield & Dividend Growth Simulator"
+                  : "Simulador de Interés Compuesto y Dividendos"}
               </h3>
-              <label style={{ display: "block", fontSize: "12px", color: "#94A3B8", marginBottom: "4px" }}>
-                {lang === "en" ? "Initial Portfolio ($)" : "Inversión Inicial ($)"}
-              </label>
-              <input
-                type="number"
-                value={stockInvest}
-                onChange={(e) => setStockInvest(Number(e.target.value))}
-                style={{
-                  width: "100%",
-                  padding: "8px 10px",
-                  borderRadius: "8px",
-                  border: "1px solid #1E293B",
-                  background: "#090B10",
-                  color: "#FFFFFF",
-                  marginBottom: "10px",
-                }}
-              />
-              <label style={{ display: "block", fontSize: "12px", color: "#94A3B8", marginBottom: "4px" }}>
-                {lang === "en" ? "Annual Yield / Return (%)" : "Rendimiento Anual (%)"}
-              </label>
-              <input
-                type="number"
-                step="0.1"
-                value={dividendYield}
-                onChange={(e) => setDividendYield(Number(e.target.value))}
-                style={{
-                  width: "100%",
-                  padding: "8px 10px",
-                  borderRadius: "8px",
-                  border: "1px solid #1E293B",
-                  background: "#090B10",
-                  color: "#FFFFFF",
-                  marginBottom: "10px",
-                }}
-              />
-              <label style={{ display: "block", fontSize: "12px", color: "#94A3B8", marginBottom: "4px" }}>
-                {lang === "en" ? "Holding Duration (Years)" : "Duración (Años)"}
-              </label>
-              <input
-                type="number"
-                value={yearsHold}
-                onChange={(e) => setYearsHold(Number(e.target.value))}
-                style={{
-                  width: "100%",
-                  padding: "8px 10px",
-                  borderRadius: "8px",
-                  border: "1px solid #1E293B",
-                  background: "#090B10",
-                  color: "#FFFFFF",
-                  marginBottom: "14px",
-                }}
-              />
-              <div style={{ background: "#090B10", padding: "12px", borderRadius: "10px", border: "1px solid #1E293B" }}>
-                <div style={{ fontSize: "12px", color: "#94A3B8" }}>
-                  {lang === "en" ? `Projected Value (${yearsHold}y)` : `Valor Proyectado (${yearsHold} años)`}:{" "}
-                  <strong style={{ color: "#22C55E", fontSize: "16px" }}>${Number(projectedValue).toLocaleString()}</strong>
+              <p className="text-xs text-slate-400 mb-4">
+                {lang === "en"
+                  ? "Project long-term portfolio growth with reinvested yields."
+                  : "Proyecta el crecimiento a largo plazo reinvirtiendo ganancias."}
+              </p>
+
+              <div className="space-y-3 mb-5">
+                <div>
+                  <label className="text-xs text-slate-300 block mb-1">
+                    Initial Capital ($): <span className="font-bold text-white">${stockInvest.toLocaleString()}</span>
+                  </label>
+                  <input
+                    type="range"
+                    min={500}
+                    max={50000}
+                    step={500}
+                    value={stockInvest}
+                    onChange={(e) => setStockInvest(Number(e.target.value))}
+                    className="w-full accent-emerald-400"
+                  />
                 </div>
-                <div style={{ fontSize: "12px", color: "#94A3B8", marginTop: "4px" }}>
-                  {lang === "en" ? "Net Compound Gain" : "Ganancia Neta"}:{" "}
-                  <strong style={{ color: "#FFFFFF" }}>
-                    +${(Number(projectedValue) - stockInvest).toLocaleString()}
-                  </strong>
+                <div>
+                  <label className="text-xs text-slate-300 block mb-1">
+                    Annual Return / Yield (%): <span className="font-bold text-white">{dividendYield}%</span>
+                  </label>
+                  <input
+                    type="range"
+                    min={2}
+                    max={25}
+                    step={0.5}
+                    value={dividendYield}
+                    onChange={(e) => setDividendYield(Number(e.target.value))}
+                    className="w-full accent-emerald-400"
+                  />
+                </div>
+                <div>
+                  <label className="text-xs text-slate-300 block mb-1">
+                    Time Horizon (Years): <span className="font-bold text-white">{yearsHold} yrs</span>
+                  </label>
+                  <input
+                    type="range"
+                    min={1}
+                    max={20}
+                    step={1}
+                    value={yearsHold}
+                    onChange={(e) => setYearsHold(Number(e.target.value))}
+                    className="w-full accent-emerald-400"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-3 bg-[#090C12] p-4 rounded-xl border border-slate-800">
+                <div>
+                  <div className="text-[10px] text-slate-400 uppercase">Projected Total</div>
+                  <div className="text-lg font-black text-emerald-400">
+                    ${Number(projectedValue).toLocaleString()}
+                  </div>
+                </div>
+                <div>
+                  <div className="text-[10px] text-slate-400 uppercase">Net Profit</div>
+                  <div className="text-lg font-black text-cyan-400">
+                    +${Number(totalProfit).toLocaleString()}
+                  </div>
                 </div>
               </div>
             </div>
           </div>
         )}
-      </div>
+      </main>
     </div>
   );
 }
