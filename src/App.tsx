@@ -1,1 +1,26 @@
-https://www.google.com/search?q=binance+%E1%83%93%E1%83%90+bybit+%E1%83%92%E1%83%90%E1%83%A0%E1%83%93%E1%83%90+%E1%83%90%E1%83%A0%E1%83%98%E1%83%A1+%E1%83%A0%E1%83%90%E1%83%98%E1%83%9B%E1%83%94+%E1%83%9B%E1%83%90%E1%83%97%E1%83%A1%E1%83%90%E1%83%95%E1%83%98%E1%83%97+%E1%83%A1%E1%83%94%E1%83%A0%E1%83%98%E1%83%9D%E1%83%96%E1%83%A3%E1%83%9A%E1%83%98+%E1%83%93%E1%83%90+%E1%83%9C%E1%83%90%E1%83%A6%E1%83%93%E1%83%98%3F&sca_esv=2507eaa3ff772ac2&sxsrf=APpeQnvnwogTNKPNOCk267acK29wNvlRyA%3A1791618507147&source=hp&ei=y-3Javz-BsPwi-gPhPn1yQk&iflsig=ABILxe8AAAAAasn72znDOT4oCctCDloIXQoG5xtqIUzj&csuir=1&mstk=AUtExfB-nXz88WwmIYQU0iVIVrU9D7Oak5FsANiyoXo-XVvr33IZLpYXcpbZSqR85iGU_PYB19_hBMuCvPdqbYVtgRSqL9otPyjyVIHq8kaaUcHpDoQa5ctH66UyOO30I1V-NlBuJnlD_lnU4tqVn-M6QVowqBGvM6jH5PPEjRYtrJvk3NkdIgi6noiW_3ZLKKFL3sZP8ip835OJuwCgLkldXU1htGkLQjiZVZ9IR9QoGqK5-wtMQzEldqFSkJzjTdhHvdl1wM-cq1dndkHWkEWSNkKAENWUzwXWy7S5o9V65TQhGFGcEtROKMZUtecQcQkbdmpex4wMQt-owfEXjZv6BPNOcGLttZzxfIyNhzSlAL2rooBFpmxWYHF9FrVYWmcI6EWhNQ&aep=16&oq=&gs_lp=Egdnd3Mtd2l6IgAqEAgEGPAFGJ4GGKIHGOoCGCcyDRAjGJ4GGKIHGOoCGCcyEBAjGPAFGJ4GGKIHGOoCGCcyBxAjGOoCGCcyBxAjGOoCGCcyEBAjGPAFGJ4GGKIHGOoCGCcyBxAjGOoCGCcyEBAjGPAFGJ4GGKIHGOoCGCcyEBAjGKIHGJ4GGPAFGOoCGCcyEBAjGPAFGJ4GGKIHGOoCGCcyEBAjGPAFGJ4GGKIHGOoCGCdIoUJQAFgAcAF4AJABAJgBAKABAKoBALABALgBAcgBAJgCAaACBKgCCpgDBOIDBBgAIF3iAwQYACBe4gMEGAAgX-IDBBgAIGDiAwQYACBh4gMEGAAgYvEFasmxBtOBtOqSBwExoAcAsgcAuAcAwgcDMi0xyAcDgAgB&sclient=gws-wiz&mtid=xNDJaqyFGbmhi-gPuNXtwA0&lns_mode=cvst&elids=CJ7BgI-Ku5m9rAEQARgBIhCM5hPGVaX8J-gQdbyVQxyCMoIBIgJyYSgdQnQKLmxmZS1kdW1teToxZjVlOTJjYy01NWJlLTQ0OTEtOTcyZC1kYjlhNTI5YWEyYWYSQgpAL2Jucy9yYS9ib3JnL3JhL2Jucy9sZW5zLWZyb250ZW5kLWFwaS9wcm9kLmxlbnMtZnJvbnRlbmQtYXBpLzI2MFoECgJyYTiQ4sjZu7GXA1AAagppbWFnZS9qcGVn%2CCJOz3oSy54nylwEQARgBIhAe2jQDq7D11MaiJXZ_trRFMoIBIgJyYSgOQnQKLmxmZS1kdW1teTphYzAxMmQ5Ni04YzIyLTQzMmMtYmM5NS05N2QxMzNkMzkwZGUSQgpAL2Jucy9yYS9ib3JnL3JhL2Jucy9sZW5zLWZyb250ZW5kLWFwaS9wcm9kLmxlbnMtZnJvbnRlbmQtYXBpLzE2MloECgJyYTjAkrn5ubGXA1AAagppbWFnZS9qcGVn%2CCKCnzda3kOeCkgEQARgBIhDwFlgDaD1utCAOA5WLJ26TMoIBIgJyYSgJQnQKLmxmZS1kdW1teTpjNzIyMDcwOS01YjQwLTQ3MTYtYjY1MC1mYjk2MmEyYjk1YTESQgpAL2Jucy9yYS9ib3JnL3JhL2Jucy9sZW5zLWZyb250ZW5kLWFwaS9wcm9kLmxlbnMtZnJvbnRlbmQtYXBpLzE1MVoECgJyYTiI6-H4urGXA1AAagppbWFnZS9qcGVn%2CCKTTz7uhy6jTjgEQARgBIhD6KGb4aWCgvN5_zdjMNQWbMoIBIgJyYSguQnQKLmxmZS1kdW1teToyY2ExNzY4My0zYWEyLTQwMTktODY5Yy1hOGNlYzlkMjYyYmMSQgpAL2Jucy9yYS9ib3JnL3JhL2Jucy9sZW5zLWZyb250ZW5kLWFwaS9wcm9kLmxlbnMtZnJvbnRlbmQtYXBpLzE3MloECgJyYTjQpYi2ha-XA1AAagppbWFnZS9qcGVn%2CCMGyxM_WnPn3pwEQARgBIhD4Z_maTY1OmdqnsYrteY1FMoIBIgJyYSgpQnQKLmxmZS1kdW1teTo4NTY2MTk3Mi00YTM1LTRhZTItOTZmOS0xN2I0NWZlYjA2MDcSQgpAL2Jucy9yYS9ib3JnL3JhL2Jucy9sZW5zLWZyb250ZW5kLWFwaS9wcm9kLmxlbnMtZnJvbnRlbmQtYXBpLzIyOVoECgJyYTiw5bTBvbGXA1AAagppbWFnZS9qcGVn%2CCPH_0P7P9bz6qAEQARgBIhBMHCXpWPq_TwSInfDNu7hhMoEBIgJyYSgVQnMKLmxmZS1kdW1teToxNjJkMzVkZC0zYTNlLTRjZWMtYmQ2NS02NGM1ZjcyZGY1NDESQQo_L2Jucy9yYS9ib3JnL3JhL2Jucy9sZW5zLWZyb250ZW5kLWFwaS9wcm9kLmxlbnMtZnJvbnRlbmQtYXBpLzIzWgQKAnJhOIiQz9aCr5cDUABqCmltYWdlL2pwZWc%2CCJ351eKz46KKuwEQARgBIhDJaj2HI6G2ihE9YVPLZr2IMoIBIgJyYSgAQnQKLmxmZS1kdW1teTo2NzM2YzNkMS02YWI0LTQ1ZGMtODZiYi1hMzEwMDdmMTIxOWISQgpAL2Jucy9yYS9ib3JnL3JhL2Jucy9sZW5zLWZyb250ZW5kLWFwaS9wcm9kLmxlbnMtZnJvbnRlbmQtYXBpLzI1MFoECgJyYTjY6oWI07GXA1AAagppbWFnZS9qcGVn%2CCOnNx7n6lejzmgEQARgBIhAtu1eTCu-pqPMTBBSIJCxLMoIBIgJyYSgVQnQKLmxmZS1kdW1teTo2NTczYzliNi1lNDE4LTQzOTgtYjFhNC1kZDRjMDJmOTY0YzgSQgpAL2Jucy9yYS9ib3JnL3JhL2Jucy9sZW5zLWZyb250ZW5kLWFwaS9wcm9kLmxlbnMtZnJvbnRlbmQtYXBpLzEzNFoECgJyYTiwiJGP1bGXA1AAagppbWFnZS9qcGVn%2CCMX3q-Gn9cCPvgEQARgBIhB3HI-iiTdETGCZBtmSfICoMoIBIgJyYSgIQnQKLmxmZS1kdW1teTo3YjM3MTFmYy1kY2U4LTQxZGUtYTk0OS0wZjNhM2ViZWI3ODISQgpAL2Jucy9yYS9ib3JnL3JhL2Jucy9sZW5zLWZyb250ZW5kLWFwaS9wcm9kLmxlbnMtZnJvbnRlbmQtYXBpLzI0NFoECgJyYTio2N2C37GXA1AAagppbWFnZS9qcGVn%2CCPbcz9yv29CHgQEQARgBIhDk4g6swKg0ETGju_l8m_SPMoEBIgJyYSgaQnMKLmxmZS1kdW1teTpiMTNjYjlkOS05Y2NhLTRmN2ItOGQyNC1lMmNkNTEwYmNhOWQSQQo_L2Jucy9yYS9ib3JnL3JhL2Jucy9sZW5zLWZyb250ZW5kLWFwaS9wcm9kLmxlbnMtZnJvbnRlbmQtYXBpLzEwWgQKAnJhOLicyZXgsZcDUABqCmltYWdlL2pwZWc&udm=50
+import { Toaster } from "@/components/ui/toaster";
+import { Toaster as Sonner } from "@/components/ui/sonner";
+import { TooltipProvider } from "@/components/ui/tooltip";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import Index from "./pages/Index";
+import NotFound from "./pages/NotFound";
+
+const queryClient = new QueryClient();
+
+const App = () => (
+  <QueryClientProvider client={queryClient}>
+    <TooltipProvider>
+      <Toaster />
+      <Sonner />
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<Index />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </BrowserRouter>
+    </TooltipProvider>
+  </QueryClientProvider>
+);
+
+export default App;
