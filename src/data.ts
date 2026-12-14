@@ -1,6 +1,6 @@
 export interface DealLot {
   id: string;
-  category: "Amazon Deals" | "Catawiki" | "Real Estate";
+  category: "Amazon Deals" | "Auctions & Vintage" | "Stocks & Brokers" | "Real Estate";
   titleEn: string;
   titleEs: string;
   currentPrice: number;
@@ -40,6 +40,12 @@ export const SOLANA_FOUNTAIN_LINK = "https://solana-reclaimer" + ".vercel.app/";
 export const AMAZON_DAILY_DEALS_LINK =
   "https://www.amazon" + ".com/gp/goldbox?tag=" + AMAZON_TAG;
 
+export const KRAKEN_REF_LINK = "https://www.kraken" + ".com/sign-up";
+export const IBKR_REF_LINK = "https://www.interactivebrokers" + ".com/en/home.php";
+export const FREEDOM24_REF_LINK = "https://freedom24" + ".com/";
+export const EBAY_DEALS_LINK = "https://www.ebay" + ".com/globaldeals";
+export const CATAWIKI_LINK = "https://www.catawiki" + ".com/en/c/127-coins-banknotes";
+
 export const PRICE_ITEMS: PriceItem[] = [
   { nameEn: "1 oz Fine Gold Bar (24K)", nameEs: "Lingote de Oro Fino 1 oz (24K)", category: "Commodities", price: 2740 },
   { nameEn: "1965 Vintage Swiss Chronograph Watch", nameEs: "Reloj Cronógrafo Suizo Vintage 1965", category: "Antique", price: 3450 },
@@ -68,17 +74,6 @@ export const GLOBAL_DEALS: DealLot[] = [
   {
     id: "AMZ-102",
     category: "Amazon Deals",
-    titleEn: "High-Refresh Pro Gaming & Trading Monitor (27\" QHD 180Hz)",
-    titleEs: "Monitor Pro Gaming y Trading 27\" QHD 180Hz",
-    currentPrice: 229,
-    estMarketValue: 329,
-    badgeText: "Top Seller • 30% OFF",
-    platform: "Amazon Associates",
-    affiliateUrl: "https://www.amazon" + ".com/s?k=27+inch+QHD+180Hz+gaming+monitor&tag=" + AMAZON_TAG,
-  },
-  {
-    id: "AMZ-103",
-    category: "Amazon Deals",
     titleEn: "Portable NVMe SSD 2TB Ultra-Fast Cold Backup Drive",
     titleEs: "Disco SSD Portátil NVMe 2TB Ultra Rápido",
     currentPrice: 134,
@@ -88,15 +83,37 @@ export const GLOBAL_DEALS: DealLot[] = [
     affiliateUrl: "https://www.amazon" + ".com/s?k=Samsung+T7+Shield+2TB+Portable+SSD&tag=" + AMAZON_TAG,
   },
   {
-    id: "CAT-301",
-    category: "Catawiki",
+    id: "AUC-301",
+    category: "Auctions & Vintage",
     titleEn: "Signed First-Edition Numismatic Atlas & Silver Coin Set",
     titleEs: "Atlas Numismático Primera Edición y Set de Monedas de Plata",
     currentPrice: 210,
     estMarketValue: 430,
     badgeText: "Expert Verified",
-    platform: "Catawiki Collectibles",
-    affiliateUrl: "https://www.catawiki" + ".com/en/c/127-coins-banknotes",
+    platform: "Catawiki Auctions",
+    affiliateUrl: CATAWIKI_LINK,
+  },
+  {
+    id: "AUC-302",
+    category: "Auctions & Vintage",
+    titleEn: "Refurbished Enterprise Workstations & Vintage Collectibles",
+    titleEs: "Estaciones de Trabajo Reacondicionadas y Coleccionables Vintage",
+    currentPrice: 340,
+    estMarketValue: 590,
+    badgeText: "Up to 40% OFF",
+    platform: "eBay Partner Deals",
+    affiliateUrl: EBAY_DEALS_LINK,
+  },
+  {
+    id: "STK-501",
+    category: "Stocks & Brokers",
+    titleEn: "S&P 500 ETF & Global Stocks — Low-Commission Brokerage Access",
+    titleEs: "ETF S&P 500 y Acciones Globales — Bróker de Bajas Comisiones",
+    currentPrice: 100,
+    estMarketValue: 100,
+    badgeText: "Institutional Access",
+    platform: "Interactive Brokers",
+    affiliateUrl: IBKR_REF_LINK,
   },
   {
     id: "EST-401",
@@ -150,23 +167,23 @@ export const BASE_FEED_ITEMS: FeedItem[] = [
   },
   {
     id: 4,
-    tag: "TECH & GAMING SETUP",
-    titleEn: "Top 10 Under-$150 Desk & Trading Upgrades This Week",
-    titleEs: "Top 10 mejoras de escritorio y trading por menos de $150",
-    descEn: "Mechanical keyboards, multi-monitor arms, and NVMe backup drives selected from Amazon Lightning Deals.",
-    descEs: "Teclados mecánicos, brazos para monitores y discos NVMe en oferta relámpago.",
-    ctaEn: "Browse Amazon Lightning Deals →",
-    ctaEs: "Ver Ofertas Relámpago →",
-    url: AMAZON_DAILY_DEALS_LINK,
-    accent: "#FBBF24",
+    tag: "GLOBAL STOCKS & ETFS",
+    titleEn: "How International Investors Access US Stocks & Fractional ETFs",
+    titleEs: "Cómo inversores internacionales acceden a acciones de EE. UU. y ETFs",
+    descEn: "Compare regulated global brokers for S&P 500 index investing, dividend portfolios, and multi-currency accounts.",
+    descEs: "Compara brókers globales regulados para invertir en el índice S&P 500 y dividendos.",
+    ctaEn: "Explore Regulated Brokers →",
+    ctaEs: "Explorar Brókers →",
+    url: IBKR_REF_LINK,
+    accent: "#60A5FA",
   },
   {
     id: 5,
-    tag: "BINANCE REWARDS",
-    titleEn: "Earn USDC Together: Verified Refer2Earn Campaign",
-    titleEs: "Gana USDC: Campaña Verificada Refer2Earn",
-    descEn: "Join through the official Binance partner portal to qualify for seasonal USDC reward vouchers.",
-    descEs: "Únete a través del portal oficial para calificar a cupones de recompensa USDC.",
+    tag: "BINANCE & BYBIT REWARDS",
+    titleEn: "Verified Partner Welcome Pools: Binance & Bybit",
+    titleEs: "Bonos de Bienvenida Verificados: Binance y Bybit",
+    descEn: "Claim seasonal USDC reward boxes on Binance or activate Bybit partner referral VWDJQRD for trading fee rebates.",
+    descEs: "Reclama cajas de recompensa USDC en Binance o activa el código VWDJQRD en Bybit.",
     ctaEn: "Open Binance Reward Box →",
     ctaEs: "Abrir Caja Binance →",
     url: BINANCE_REF_LINK,
@@ -174,14 +191,14 @@ export const BASE_FEED_ITEMS: FeedItem[] = [
   },
   {
     id: 6,
-    tag: "BYBIT WELCOME POOL",
-    titleEn: "Bybit New Trader Deposit & Volume Milestone Rewards",
-    titleEs: "Recompensas por Depósito y Volumen en Bybit",
-    descEn: "Register with partner referral VWDJQRD to access tiered welcome bonuses and derivatives fee discounts.",
-    descEs: "Regístrate con el código VWDJQRD para acceder a bonos de bienvenida.",
-    ctaEn: "Activate Bybit Rewards →",
-    ctaEs: "Activar Recompensas Bybit →",
-    url: BYBIT_REF_LINK,
+    tag: "AUCTIONS & COLLECTIBLES",
+    titleEn: "Finding Undervalued Vintage Tech, Coins & Estate Lots",
+    titleEs: "Cómo encontrar tecnología vintage, monedas y lotes subvalorados",
+    descEn: "Browse expert-curated Catawiki auctions, eBay refurbished deals, and public property listings in one radar.",
+    descEs: "Explora subastas curadas en Catawiki, ofertas en eBay y propiedades públicas.",
+    ctaEn: "Browse Curated Auctions →",
+    ctaEs: "Ver Subastas Curadas →",
+    url: CATAWIKI_LINK,
     accent: "#FB923C",
   },
 ];
