@@ -1,204 +1,265 @@
-export interface DealLot {
+export interface DealItem {
   id: string;
-  category: "Amazon Deals" | "Auctions & Vintage" | "Stocks & Brokers" | "Real Estate";
-  titleEn: string;
-  titleEs: string;
-  currentPrice: number;
-  estMarketValue: number;
-  badgeText: string;
-  platform: string;
-  affiliateUrl: string;
-}
-
-export interface PriceItem {
-  nameEn: string;
-  nameEs: string;
-  category: string;
-  price: number;
-}
-
-export interface FeedItem {
-  id: number;
-  tag: string;
-  titleEn: string;
-  titleEs: string;
-  descEn: string;
-  descEs: string;
-  ctaEn: string;
-  ctaEs: string;
+  name: string;
+  badge: string;
+  commission: string;
+  description: string;
+  code?: string;
   url: string;
-  accent: string;
+  cta: string;
 }
 
-export const AMAZON_TAG = "smartdeal0e20-20";
-export const OKX_REF_LINK = "https://www.okx" + ".com/join/HGME4SXC";
-export const BYBIT_REF_LINK = "https://www.bybit" + ".com/invite?ref=VWDJQRD";
-export const BINANCE_REF_LINK =
-  "https://www.binance" +
-  ".com/referral/earn-together/refer2earn-usdc/claim?hl=en&ref=GRO_28502_CVXF4&utm_source=referral_entrance";
-export const SOLANA_FOUNTAIN_LINK = "https://solana-reclaimer" + ".vercel.app/";
-export const AMAZON_DAILY_DEALS_LINK =
-  "https://www.amazon" + ".com/gp/goldbox?tag=" + AMAZON_TAG;
+export interface DealCategory {
+  id: string;
+  title: string;
+  subtitle: string;
+  items: DealItem[];
+}
 
-export const KRAKEN_REF_LINK = "https://www.kraken" + ".com/sign-up";
-export const IBKR_REF_LINK = "https://www.interactivebrokers" + ".com/en/home.php";
-export const FREEDOM24_REF_LINK = "https://freedom24" + ".com/";
-export const EBAY_DEALS_LINK = "https://www.ebay" + ".com/globaldeals";
-export const CATAWIKI_LINK = "https://www.catawiki" + ".com/en/c/127-coins-banknotes";
-
-export const PRICE_ITEMS: PriceItem[] = [
-  { nameEn: "1 oz Fine Gold Bar (24K)", nameEs: "Lingote de Oro Fino 1 oz (24K)", category: "Commodities", price: 2740 },
-  { nameEn: "1965 Vintage Swiss Chronograph Watch", nameEs: "Reloj Cronógrafo Suizo Vintage 1965", category: "Antique", price: 3450 },
-  { nameEn: "Apple Vision Pro (512GB)", nameEs: "Apple Vision Pro (512GB)", category: "Tech", price: 3699 },
-  { nameEn: "19th Century Antique Silver Tea Set", nameEs: "Juego de Té de Plata Antigua Siglo XIX", category: "Antique", price: 1850 },
-  { nameEn: "NVIDIA RTX 4090 GPU", nameEs: "Tarjeta Gráfica NVIDIA RTX 4090", category: "Hardware", price: 1950 },
-  { nameEn: "Rare First-Edition Signed Economics Book", nameEs: "Libro de Economía Primera Edición Firmado", category: "Collectibles", price: 920 },
-  { nameEn: "100 Shares of S&P 500 ETF (SPY)", nameEs: "100 Acciones del ETF S&P 500 (SPY)", category: "Stocks", price: 59800 },
-  { nameEn: "Studio Apartment in Tbilisi (Auction Lot)", nameEs: "Apartamento Estudio en Tiflis (Subasta)", category: "Real Estate", price: 42500 },
-  { nameEn: "Rolex Submariner Date (Pre-Owned)", nameEs: "Rolex Submariner Date (Segunda Mano)", category: "Luxury", price: 11800 },
-  { nameEn: "1 Kilogram Physical Silver Bar", nameEs: "Lingote de Plata Física de 1 Kilogramo", category: "Commodities", price: 1040 },
+export const DEAL_CATEGORIES: DealCategory[] = [
+  {
+    id: "crypto",
+    title: "Crypto Exchanges & Fee Rebate Pools",
+    subtitle: "20%–50% lifetime trading fee kickbacks & welcome mystery boxes",
+    items: [
+      {
+        id: "okx",
+        name: "OKX Exchange",
+        badge: "TOP REBATE • 20% KICKBACK",
+        commission: "Up to 10,000 USDT Mystery Box",
+        description: "Global Tier-1 spot & derivatives exchange with Web3 wallet integration and automated fee rebates.",
+        code: "HGME4SXC",
+        url: "https://okx.com",
+        cta: "Claim OKX Rebate",
+      },
+      {
+        id: "binance",
+        name: "Binance",
+        badge: "HIGHEST LIQUIDITY",
+        commission: "20% Spot & Futures Fee Discount",
+        description: "World's largest digital asset exchange with Launchpool access, Earn vaults, and institutional liquidity.",
+        url: "https://binance.com",
+        cta: "Activate Binance Pool",
+      },
+      {
+        id: "bybit",
+        name: "Bybit",
+        badge: "DERIVATIVES PRO",
+        commission: "Up to $30,000 Deposit Rewards",
+        description: "High-speed matching engine, Unified Trading Account, and copy-trading leaderboards.",
+        url: "https://bybit.com",
+        cta: "Open Bybit Account",
+      },
+      {
+        id: "kraken",
+        name: "Kraken Pro",
+        badge: "SECURITY & FIAT RAILS",
+        commission: "Low Maker/Taker Pro Tiers",
+        description: "Regulated fiat-to-crypto gateway with SEPA/SWIFT wire support and proof-of-reserves audits.",
+        url: "https://kraken.com",
+        cta: "Trade on Kraken",
+      },
+    ],
+  },
+  {
+    id: "brokers",
+    title: "Stock Brokers & ETF Platforms",
+    subtitle: "Regulated S&P 500, fractional shares, and multi-currency brokerage accounts",
+    items: [
+      {
+        id: "ibkr",
+        name: "Interactive Brokers (IBKR)",
+        badge: "INSTITUTIONAL GRADE",
+        commission: "Up to $1,000 IBKR Stock Bonus",
+        description: "Direct market access to 150+ global exchanges, lowest margin rates, and fractional US/EU equities.",
+        url: "https://interactivebrokers.com",
+        cta: "Open IBKR Account",
+      },
+      {
+        id: "freedom24",
+        name: "Freedom24",
+        badge: "EU & IPO ACCESS",
+        commission: "Up to 20 Free Stocks Welcome Pack",
+        description: "NASDAQ-listed European broker offering US/EU stocks, ETFs, and high-yield D-Account savings.",
+        url: "https://freedom24.com",
+        cta: "Claim Free Stocks",
+      },
+      {
+        id: "etoro",
+        name: "eToro",
+        badge: "SOCIAL COPYTRADING",
+        commission: "0% Commission on Stocks",
+        description: "Copy top-performing global investors automatically across equities, ETFs, and commodities.",
+        url: "https://etoro.com",
+        cta: "Explore eToro",
+      },
+      {
+        id: "trading212",
+        name: "Trading 212",
+        badge: "FRACTIONAL PIES",
+        commission: "Free Fractional Share up to €100",
+        description: "Automated dividend reinvestment pies, multi-currency card, and high daily interest on uninvested cash.",
+        url: "https://trading212.com",
+        cta: "Get Free Share",
+      },
+    ],
+  },
+  {
+    id: "radar",
+    title: "Deal Radar — Auctions, Vintage & Tech",
+    subtitle: "Curated global marketplaces, collectibles, and state/bank asset auctions",
+    items: [
+      {
+        id: "amazon",
+        name: "Amazon Tech & Hardware Deals",
+        badge: "PARTNER TAG: smartdeal0e20-20",
+        commission: "Daily Lightning Deals & Hardware",
+        description: "Curated laptops, cold storage hardware wallets, workstations, and home office gear.",
+        code: "smartdeal0e20-20",
+        url: "https://amazon.com",
+        cta: "Browse Amazon Deals",
+      },
+      {
+        id: "ebay",
+        name: "eBay Global Auctions",
+        badge: "REFURBISHED & RARE",
+        commission: "Verified Refurbished & Collector Bids",
+        description: "Real-time bidding on rare electronics, vintage watches, and certified manufacturer-refurbished tech.",
+        url: "https://ebay.com",
+        cta: "Scan eBay Auctions",
+      },
+      {
+        id: "catawiki",
+        name: "Catawiki Curated Auctions",
+        badge: "EXPERT-VETTED VINTAGE",
+        commission: "Weekly Rare Art, Watches & Coins",
+        description: "European online auction house for specialist-verified collectibles, luxury timepieces, and classic items.",
+        url: "https://catawiki.com",
+        cta: "Enter Catawiki",
+      },
+      {
+        id: "etsy",
+        name: "Etsy Vintage & Custom",
+        badge: "HANDMADE & VINTAGE",
+        commission: "Unique Collectibles & Custom Gear",
+        description: "Independent creators, vintage finds, and custom desk accessories worldwide.",
+        url: "https://etsy.com",
+        cta: "Explore Etsy",
+      },
+      {
+        id: "eauction",
+        name: "eAuction.ge — Asset & Property Radar",
+        badge: "STATE & BANK AUCTIONS (GE)",
+        commission: "Real Estate, Vehicles & Equipment",
+        description: "Official electronic auction monitor for discounted real estate, vehicles, and commercial assets in Georgia.",
+        url: "https://eauction.ge",
+        cta: "Monitor eAuction.ge",
+      },
+    ],
+  },
+  {
+    id: "security_saas",
+    title: "Cybersecurity, Cloud Hosting & AI SaaS",
+    subtitle: "Essential OpSec stack for traders, builders, and automated workflows",
+    items: [
+      {
+        id: "nordvpn",
+        name: "NordVPN + Threat Protection",
+        badge: "CRYPTO OPSEC",
+        commission: "Up to 74% Off + 3 Months Free",
+        description: "Encrypted RPC/exchange connections, anti-malware tracker blocker, and dedicated IP protection.",
+        url: "https://nordvpn.com",
+        cta: "Secure Connection",
+      },
+      {
+        id: "surfshark",
+        name: "Surfshark One",
+        badge: "UNLIMITED DEVICES",
+        commission: "80%+ Discount + CleanWeb",
+        description: "Protect all desktop and mobile trading terminals under one account with Rotating IP.",
+        url: "https://surfshark.com",
+        cta: "Get Surfshark",
+      },
+      {
+        id: "1password",
+        name: "1Password",
+        badge: "ZERO-KNOWLEDGE VAULT",
+        commission: "14-Day Free Trial • Passkey Ready",
+        description: "Encrypted vault for exchange 2FA keys, API secrets, and hardware backup codes.",
+        url: "https://1password.com",
+        cta: "Protect Credentials",
+      },
+      {
+        id: "hostinger",
+        name: "Hostinger Cloud & VPS",
+        badge: "FAST WEB DEPLOY",
+        commission: "Up to 79% Off + Free Domain",
+        description: "NVMe cloud hosting and KVM VPS servers for trading bots, web apps, and landing pages.",
+        url: "https://hostinger.com",
+        cta: "Launch VPS",
+      },
+      {
+        id: "digitalocean",
+        name: "DigitalOcean",
+        badge: "DEVELOPER CLOUD",
+        commission: "$200 Free Credit for 60 Days",
+        description: "Scalable Droplets, managed databases, and Kubernetes clusters for production apps.",
+        url: "https://digitalocean.com",
+        cta: "Claim $200 Credit",
+      },
+      {
+        id: "make",
+        name: "Make.com Automation",
+        badge: "NO-CODE WORKFLOWS",
+        commission: "1,000 Free Ops/Month",
+        description: "Connect webhooks, Telegram alerts, Google Sheets, and AI agents visually.",
+        url: "https://make.com",
+        cta: "Build Automations",
+      },
+      {
+        id: "notion",
+        name: "Notion AI Workspace",
+        badge: "PORTFOLIO & DOCS",
+        commission: "Free Personal & Startup Plans",
+        description: "All-in-one workspace for tracking investment theses, deal pipelines, and team wikis.",
+        url: "https://notion.so",
+        cta: "Start with Notion",
+      },
+    ],
+  },
 ];
 
-export const GLOBAL_DEALS: DealLot[] = [
+export const MACRO_OPEN_DATA = [
   {
-    id: "AMZ-101",
-    category: "Amazon Deals",
-    titleEn: "Ledger Nano X Crypto Hardware Wallet — Official Store Deal",
-    titleEs: "Billetera Hardware Crypto Ledger Nano X — Oferta Oficial",
-    currentPrice: 119,
-    estMarketValue: 149,
-    badgeText: "20% OFF • Prime",
-    platform: "Amazon Associates",
-    affiliateUrl: "https://www.amazon" + ".com/s?k=Ledger+Nano+X+Crypto+Hardware+Wallet&tag=" + AMAZON_TAG,
+    source: "World Bank Open Data",
+    metric: "Global GDP & Inflation Indicators",
+    value: "Live API / CSV",
+    note: "Compare sovereign inflation rates against mortgage & dividend yields before locking long-term capital.",
+    url: "https://worldbank.org",
   },
   {
-    id: "AMZ-102",
-    category: "Amazon Deals",
-    titleEn: "Portable NVMe SSD 2TB Ultra-Fast Cold Backup Drive",
-    titleEs: "Disco SSD Portátil NVMe 2TB Ultra Rápido",
-    currentPrice: 134,
-    estMarketValue: 189,
-    badgeText: "Flash Deal",
-    platform: "Amazon Associates",
-    affiliateUrl: "https://www.amazon" + ".com/s?k=Samsung+T7+Shield+2TB+Portable+SSD&tag=" + AMAZON_TAG,
+    source: "IMF DataMapper",
+    metric: "Real GDP Growth & Policy Rates",
+    value: "2026–2027 Outlook",
+    note: "International Monetary Fund macro forecasts across emerging and developed markets.",
+    url: "https://imf.org",
   },
   {
-    id: "AUC-301",
-    category: "Auctions & Vintage",
-    titleEn: "Signed First-Edition Numismatic Atlas & Silver Coin Set",
-    titleEs: "Atlas Numismático Primera Edición y Set de Monedas de Plata",
-    currentPrice: 210,
-    estMarketValue: 430,
-    badgeText: "Expert Verified",
-    platform: "Catawiki Auctions",
-    affiliateUrl: CATAWIKI_LINK,
-  },
-  {
-    id: "AUC-302",
-    category: "Auctions & Vintage",
-    titleEn: "Refurbished Enterprise Workstations & Vintage Collectibles",
-    titleEs: "Estaciones de Trabajo Reacondicionadas y Coleccionables Vintage",
-    currentPrice: 340,
-    estMarketValue: 590,
-    badgeText: "Up to 40% OFF",
-    platform: "eBay Partner Deals",
-    affiliateUrl: EBAY_DEALS_LINK,
-  },
-  {
-    id: "STK-501",
-    category: "Stocks & Brokers",
-    titleEn: "S&P 500 ETF & Global Stocks — Low-Commission Brokerage Access",
-    titleEs: "ETF S&P 500 y Acciones Globales — Bróker de Bajas Comisiones",
-    currentPrice: 100,
-    estMarketValue: 100,
-    badgeText: "Institutional Access",
-    platform: "Interactive Brokers",
-    affiliateUrl: IBKR_REF_LINK,
-  },
-  {
-    id: "EST-401",
-    category: "Real Estate",
-    titleEn: "Studio Apartment — High-Yield Tourist District (Auction Lot)",
-    titleEs: "Apartamento Estudio — Zona Turística de Alta Rentabilidad",
-    currentPrice: 38500,
-    estMarketValue: 49000,
-    badgeText: "11.4% Est. ROI",
-    platform: "Public Property Auction",
-    affiliateUrl: "https://www.eauction" + ".ge/",
+    source: "World Bank Real Estate & Credit",
+    metric: "Domestic Credit & Lending Rates",
+    value: "Benchmark Data",
+    note: "Evaluate real interest spread (Nominal Mortgage Rate minus CPI Inflation).",
+    url: "https://worldbank.org",
   },
 ];
 
-export const BASE_FEED_ITEMS: FeedItem[] = [
-  {
-    id: 1,
-    tag: "TRENDING HARDWARE DEAL",
-    titleEn: "Why Pro Traders Use Offline Hardware Wallets in 2026",
-    titleEs: "Por qué los traders profesionales usan billeteras físicas en 2026",
-    descEn: "Browser extensions are the #1 target for drainers. Compare top-rated cold storage devices currently discounted on Amazon.",
-    descEs: "Las extensiones son el objetivo #1. Compara billeteras frías con descuento en Amazon.",
-    ctaEn: "Check Amazon Hardware Deals →",
-    ctaEs: "Ver Ofertas en Amazon →",
-    url: "https://www.amazon" + ".com/s?k=crypto+hardware+wallet&tag=" + AMAZON_TAG,
-    accent: "#FBBF24",
-  },
-  {
-    id: 2,
-    tag: "SOLANA WALLET HYGIENE",
-    titleEn: "Did You Know Empty Solana Token Accounts Lock Your SOL?",
-    titleEs: "¿Sabías que las cuentas vacías de Solana bloquean tu SOL?",
-    descEn: "Every meme coin or airdrop creates a token account holding ~0.002 SOL rent. Reclaim your locked SOL in 1 click.",
-    descEs: "Cada airdrop bloquea ~0.002 SOL. Recupera tu SOL bloqueado en 1 clic.",
-    ctaEn: "Scan & Reclaim Free SOL →",
-    ctaEs: "Recuperar SOL Gratis →",
-    url: SOLANA_FOUNTAIN_LINK,
-    accent: "#22D3EE",
-  },
-  {
-    id: 3,
-    tag: "EXCHANGE BONUS RADAR",
-    titleEn: "New User Mystery Box & Fee Rebate Pool (OKX)",
-    titleEs: "Caja Misteriosa y Reembolso de Comisiones (OKX)",
-    descEn: "Activate verified partner code HGME4SXC when creating a new account to unlock mystery boxes and lower spot fees.",
-    descEs: "Activa el código HGME4SXC para desbloquear cajas misteriosas y menores comisiones.",
-    ctaEn: "Claim OKX Bonus →",
-    ctaEs: "Reclamar Bono OKX →",
-    url: OKX_REF_LINK,
-    accent: "#34D399",
-  },
-  {
-    id: 4,
-    tag: "GLOBAL STOCKS & ETFS",
-    titleEn: "How International Investors Access US Stocks & Fractional ETFs",
-    titleEs: "Cómo inversores internacionales acceden a acciones de EE. UU. y ETFs",
-    descEn: "Compare regulated global brokers for S&P 500 index investing, dividend portfolios, and multi-currency accounts.",
-    descEs: "Compara brókers globales regulados para invertir en el índice S&P 500 y dividendos.",
-    ctaEn: "Explore Regulated Brokers →",
-    ctaEs: "Explorar Brókers →",
-    url: IBKR_REF_LINK,
-    accent: "#60A5FA",
-  },
-  {
-    id: 5,
-    tag: "BINANCE & BYBIT REWARDS",
-    titleEn: "Verified Partner Welcome Pools: Binance & Bybit",
-    titleEs: "Bonos de Bienvenida Verificados: Binance y Bybit",
-    descEn: "Claim seasonal USDC reward boxes on Binance or activate Bybit partner referral VWDJQRD for trading fee rebates.",
-    descEs: "Reclama cajas de recompensa USDC en Binance o activa el código VWDJQRD en Bybit.",
-    ctaEn: "Open Binance Reward Box →",
-    ctaEs: "Abrir Caja Binance →",
-    url: BINANCE_REF_LINK,
-    accent: "#FDE047",
-  },
-  {
-    id: 6,
-    tag: "AUCTIONS & COLLECTIBLES",
-    titleEn: "Finding Undervalued Vintage Tech, Coins & Estate Lots",
-    titleEs: "Cómo encontrar tecnología vintage, monedas y lotes subvalorados",
-    descEn: "Browse expert-curated Catawiki auctions, eBay refurbished deals, and public property listings in one radar.",
-    descEs: "Explora subastas curadas en Catawiki, ofertas en eBay y propiedades públicas.",
-    ctaEn: "Browse Curated Auctions →",
-    ctaEs: "Ver Subastas Curadas →",
-    url: CATAWIKI_LINK,
-    accent: "#FB923C",
-  },
+export const PRICE_GUESS_ASSETS = [
+  { name: "Bitcoin (BTC)", price: 96400, display: "$96,400" },
+  { name: "Gold (1 oz XAU)", price: 2680, display: "$2,680" },
+  { name: "Ethereum (ETH)", price: 3420, display: "$3,420" },
+  { name: "S&P 500 Index", price: 6050, display: "6,050 pts" },
+  { name: "Solana (SOL)", price: 215, display: "$215" },
+  { name: "NVIDIA (NVDA)", price: 138, display: "$138" },
+  { name: "Tbilisi Prime Sq.m Avg", price: 1450, display: "$1,450/m²" },
+  { name: "Brent Crude Oil (bbl)", price: 74, display: "$74" },
 ];
