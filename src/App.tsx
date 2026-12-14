@@ -120,7 +120,11 @@ export default function SmartDealAndArcadeHub() {
     const text = encodeURIComponent(
       `15s Market Reflex Challenge + Curated Tech & Crypto Deals: ${siteUrl}`
     );
-    window.open(`https://x.com{text}`, "_blank", "noopener,noreferrer");
+    window.open(
+      "https://x.com" + "/intent/tweet?text=" + text,
+      "_blank",
+      "noopener,noreferrer"
+    );
   };
 
   const handleAmazonSearch = (e: React.FormEvent) => {
@@ -188,16 +192,13 @@ export default function SmartDealAndArcadeHub() {
         style={{
           backgroundColor: "#0F131C",
           borderBottom: "1px solid #1E293B",
-          position: "sticky",
-          top: 0,
-          zIndex: 30,
         }}
       >
         <div
           style={{
             maxWidth: "1120px",
             margin: "0 auto",
-            padding: "14px 20px",
+            padding: "16px 20px",
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
