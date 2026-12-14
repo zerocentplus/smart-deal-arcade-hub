@@ -291,7 +291,7 @@ export default function SmartDealAndArcadeHub() {
             display: "grid",
             gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))",
             gap: "20px",
-            marginBottom: "28px",
+            marginBottom: "32px",
           }}
         >
           {activeTab === "arcade" && (
@@ -306,10 +306,14 @@ export default function SmartDealAndArcadeHub() {
               >
                 <div>
                   <h2 style={{ margin: 0, fontSize: "17px" }}>
-                    15-Second Market Reflex Challenge
+                    {lang === "en"
+                      ? "15-Second Market Reflex Challenge"
+                      : "Desafío de Reflejos de 15 Segundos"}
                   </h2>
                   <p style={{ margin: "4px 0 0", fontSize: "12px", color: "#94A3B8" }}>
-                    Tap green gems (+10) and avoid red traps (-15).
+                    {lang === "en"
+                      ? "Tap green gems (+10) and avoid red traps (-15)."
+                      : "Toca gemas verdes (+10) y evita trampas rojas (-15)."}
                   </p>
                 </div>
                 <div style={{ display: "flex", gap: "14px", textAlign: "center" }}>
@@ -345,7 +349,9 @@ export default function SmartDealAndArcadeHub() {
                 {!playing ? (
                   <div style={{ textAlign: "center", padding: "16px" }}>
                     <p style={{ fontSize: "13px", color: "#CBD5E1", marginBottom: "14px" }}>
-                      Test your reaction speed in 15 seconds. Free to play.
+                      {lang === "en"
+                        ? "Test your reaction speed in 15 seconds. Free to play."
+                        : "Pon a prueba tu velocidad de reacción en 15 segundos."}
                     </p>
                     <button
                       onClick={startGame}
@@ -360,7 +366,7 @@ export default function SmartDealAndArcadeHub() {
                         cursor: "pointer",
                       }}
                     >
-                      Start 15s Round
+                      {lang === "en" ? "Start 15s Round" : "Iniciar Ronda 15s"}
                     </button>
                   </div>
                 ) : (
@@ -397,7 +403,9 @@ export default function SmartDealAndArcadeHub() {
                   marginBottom: "14px",
                 }}
               >
-                <h2 style={{ margin: 0, fontSize: "17px" }}>Price Higher or Lower</h2>
+                <h2 style={{ margin: 0, fontSize: "17px" }}>
+                  {lang === "en" ? "Price Higher or Lower" : "Precio Mayor o Menor"}
+                </h2>
                 <div style={{ fontSize: "13px", color: "#34D399", fontWeight: 700 }}>
                   Streak: {streak} | Best: {bestStreak}
                 </div>
@@ -413,12 +421,16 @@ export default function SmartDealAndArcadeHub() {
                       border: "1px solid #1E293B",
                     }}
                   >
-                    <div style={{ fontSize: "12px", color: "#94A3B8" }}>Current Item</div>
+                    <div style={{ fontSize: "11px", color: "#94A3B8" }}>
+                      {PRICE_ITEMS[currentIdx]?.category}
+                    </div>
                     <div style={{ fontWeight: 700, fontSize: "15px" }}>
-                      {PRICE_ITEMS[currentIdx]?.name}
+                      {lang === "en"
+                        ? PRICE_ITEMS[currentIdx]?.nameEn
+                        : PRICE_ITEMS[currentIdx]?.nameEs}
                     </div>
                     <div style={{ color: "#FBBF24", fontWeight: 800, fontSize: "18px" }}>
-                      ${PRICE_ITEMS[currentIdx]?.price}
+                      ${PRICE_ITEMS[currentIdx]?.price.toLocaleString()}
                     </div>
                   </div>
 
@@ -430,9 +442,13 @@ export default function SmartDealAndArcadeHub() {
                       border: "1px solid #1E293B",
                     }}
                   >
-                    <div style={{ fontSize: "12px", color: "#94A3B8" }}>Next Item</div>
+                    <div style={{ fontSize: "11px", color: "#94A3B8" }}>
+                      {PRICE_ITEMS[nextIdx]?.category}
+                    </div>
                     <div style={{ fontWeight: 700, fontSize: "15px", marginBottom: "10px" }}>
-                      {PRICE_ITEMS[nextIdx]?.name}
+                      {lang === "en"
+                        ? PRICE_ITEMS[nextIdx]?.nameEn
+                        : PRICE_ITEMS[nextIdx]?.nameEs}
                     </div>
                     <div style={{ display: "flex", gap: "10px" }}>
                       <button
@@ -471,7 +487,9 @@ export default function SmartDealAndArcadeHub() {
               ) : (
                 <div style={{ textAlign: "center", padding: "24px 0" }}>
                   <div style={{ fontSize: "16px", fontWeight: 700, marginBottom: "8px" }}>
-                    Round Over! Final Streak: {streak}
+                    {lang === "en"
+                      ? `Round Over! Final Streak: ${streak}`
+                      : `¡Ronda Terminada! Racha Final: ${streak}`}
                   </div>
                   <button
                     onClick={restartHigherLower}
@@ -485,7 +503,7 @@ export default function SmartDealAndArcadeHub() {
                       cursor: "pointer",
                     }}
                   >
-                    Play Again
+                    {lang === "en" ? "Play Again" : "Jugar de Nuevo"}
                   </button>
                 </div>
               )}
@@ -502,7 +520,9 @@ export default function SmartDealAndArcadeHub() {
                   marginBottom: "12px",
                 }}
               >
-                <h2 style={{ margin: 0, fontSize: "17px" }}>Global Curated Deals</h2>
+                <h2 style={{ margin: 0, fontSize: "17px" }}>
+                  {lang === "en" ? "Global Curated Deals" : "Ofertas Globales"}
+                </h2>
                 <select
                   value={lotFilter}
                   onChange={(e) => setLotFilter(e.target.value)}
@@ -516,21 +536,23 @@ export default function SmartDealAndArcadeHub() {
                   }}
                 >
                   <option value="All">All Categories</option>
-                  <option value="Tech">Tech</option>
-                  <option value="Crypto">Crypto</option>
+                  <option value="Amazon Deals">Amazon Deals</option>
+                  <option value="Catawiki">Catawiki</option>
+                  <option value="Real Estate">Real Estate</option>
                 </select>
               </div>
               <div style={{ display: "grid", gap: "10px" }}>
-                {filteredLots.slice(0, 4).map((lot) => (
+                {filteredLots.map((lot) => (
                   <a
                     key={lot.id}
-                    href={lot.url}
+                    href={lot.affiliateUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     style={{
                       display: "flex",
                       justifyContent: "space-between",
                       alignItems: "center",
+                      gap: "12px",
                       padding: "12px",
                       backgroundColor: "#0B0E14",
                       border: "1px solid #1E293B",
@@ -540,11 +562,23 @@ export default function SmartDealAndArcadeHub() {
                     }}
                   >
                     <div>
-                      <div style={{ fontWeight: 700, fontSize: "13px" }}>{lot.title}</div>
-                      <div style={{ fontSize: "11px", color: "#94A3B8" }}>{lot.category}</div>
+                      <div style={{ fontWeight: 700, fontSize: "13px" }}>
+                        {lang === "en" ? lot.titleEn : lot.titleEs}
+                      </div>
+                      <div style={{ fontSize: "11px", color: "#94A3B8", marginTop: "2px" }}>
+                        ${lot.currentPrice.toLocaleString()} (Est. $
+                        {lot.estMarketValue.toLocaleString()}) • {lot.platform}
+                      </div>
                     </div>
-                    <span style={{ color: "#FBBF24", fontWeight: 700, fontSize: "12px" }}>
-                      {lot.discount} →
+                    <span
+                      style={{
+                        color: "#FBBF24",
+                        fontWeight: 700,
+                        fontSize: "11px",
+                        whiteSpace: "nowrap",
+                      }}
+                    >
+                      {lot.badgeText} →
                     </span>
                   </a>
                 ))}
@@ -555,7 +589,9 @@ export default function SmartDealAndArcadeHub() {
           {activeTab === "calculators" && (
             <div style={cardStyle}>
               <h2 style={{ margin: "0 0 12px", fontSize: "17px" }}>
-                Property & Dividend ROI Estimator
+                {lang === "en"
+                  ? "Property & Dividend ROI Estimator"
+                  : "Calculadora ROI Inmobiliaria y Dividendos"}
               </h2>
               <div style={{ display: "grid", gap: "12px", fontSize: "13px" }}>
                 <div
@@ -687,7 +723,7 @@ export default function SmartDealAndArcadeHub() {
               SMART DEAL FINDER
             </div>
             <h2 style={{ margin: "0 0 12px", fontSize: "17px" }}>
-              Search Any Amazon Discount
+              {lang === "en" ? "Search Any Amazon Discount" : "Buscar Descuentos en Amazon"}
             </h2>
 
             <form
@@ -722,7 +758,7 @@ export default function SmartDealAndArcadeHub() {
                   cursor: "pointer",
                 }}
               >
-                Find
+                {lang === "en" ? "Find" : "Buscar"}
               </button>
             </form>
 
@@ -831,17 +867,21 @@ export default function SmartDealAndArcadeHub() {
           </div>
         </div>
 
-        <section style={{ marginBottom: "28px" }}>
+        <section style={{ marginBottom: "32px" }}>
           <div
             style={{
               display: "flex",
+              flexWrap: "wrap",
               justifyContent: "space-between",
               alignItems: "center",
-              marginBottom: "14px",
+              gap: "12px",
+              marginBottom: "16px",
             }}
           >
             <h2 style={{ margin: 0, fontSize: "18px" }}>
-              Featured Guides & Verified Offers
+              {lang === "en"
+                ? "Featured Guides & Verified Offers"
+                : "Guías Destacadas y Ofertas Verificadas"}
             </h2>
             <div style={{ display: "flex", gap: "8px" }}>
               <button
@@ -857,7 +897,7 @@ export default function SmartDealAndArcadeHub() {
                   cursor: "pointer",
                 }}
               >
-                Copy Share Link
+                {lang === "en" ? "Copy Share Link" : "Copiar Enlace"}
               </button>
               <button
                 onClick={shareOnX}
@@ -885,7 +925,7 @@ export default function SmartDealAndArcadeHub() {
                 padding: "10px 14px",
                 borderRadius: "10px",
                 fontSize: "13px",
-                marginBottom: "14px",
+                marginBottom: "16px",
               }}
             >
               {copiedMsg}
@@ -915,25 +955,27 @@ export default function SmartDealAndArcadeHub() {
                     style={{
                       fontSize: "11px",
                       fontWeight: 800,
-                      color: "#38BDF8",
+                      color: item.accent,
                       textTransform: "uppercase",
                       marginBottom: "4px",
                     }}
                   >
                     {item.tag}
                   </div>
-                  <h3 style={{ margin: "0 0 6px", fontSize: "16px" }}>{item.title}</h3>
+                  <h3 style={{ margin: "0 0 6px", fontSize: "16px" }}>
+                    {lang === "en" ? item.titleEn : item.titleEs}
+                  </h3>
                   <p style={{ margin: 0, fontSize: "13px", color: "#94A3B8", lineHeight: 1.5 }}>
-                    {item.description}
+                    {lang === "en" ? item.descEn : item.descEs}
                   </p>
                 </div>
                 <a
-                  href={item.link}
+                  href={item.url}
                   target="_blank"
                   rel="noopener noreferrer"
                   style={{
                     alignSelf: "flex-start",
-                    backgroundColor: "#FBBF24",
+                    backgroundColor: item.accent,
                     color: "#0B0E14",
                     padding: "8px 14px",
                     borderRadius: "8px",
@@ -942,7 +984,7 @@ export default function SmartDealAndArcadeHub() {
                     textDecoration: "none",
                   }}
                 >
-                  {item.cta} →
+                  {lang === "en" ? item.ctaEn : item.ctaEs}
                 </a>
               </div>
             ))}
