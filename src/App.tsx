@@ -7,12 +7,13 @@ import {
 import * as YTData from "./youtubeData";
 const SHORTS_LIST: string[] = (YTData as any).YOUTUBE_SHORTS || [];
 const VIDEOS_LIST: string[] = (YTData as any).YOUTUBE_VIDEOS || [];
+const NEWS_LIST: string[] = (YTData as any).YOUTUBE_NEWS_SHORTS || [];
 const YT_EMBED = "https://www.youtube-nocookie.com/embed/";
 
 export function App() {
   const [activeTab, setActiveTab] = useState<string>("all");
   const [copiedId, setCopiedId] = useState<string | null>(null);
-  const [tab, setTab] = useState<'none'|'shorts'|'videos'>('shorts');
+  const [tab, setTab] = useState<'none'|'shorts'|'news'|'videos'>('shorts');
   const [idx, setIdx] = useState(0);
 
   // --- METAMASK WALLET (STRICT EIP-6963 ISOLATION) ---
