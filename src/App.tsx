@@ -14,7 +14,6 @@ export function App() {
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [tab, setTab] = useState<'none'|'shorts'|'videos'>('shorts');
   const [idx, setIdx] = useState(0);
-  const [bonus, setBonus] = useState(0);
 
   // --- METAMASK WALLET (STRICT EIP-6963 ISOLATION) ---
   const [walletAccount, setWalletAccount] = useState<string | null>(null);
@@ -423,17 +422,16 @@ export function App() {
     <section className="sd-card sd-card-accent">
       <div className="sd-card-top">
         <h2 className="sd-h2">📱 შორტები ({idx + 1} / {SHORTS_LIST.length})</h2>
-        <span className="sd-pill">Scroll Bonus: ${bonus.toFixed(2)}</span>
       </div>
       <div style={{ maxWidth: 360, margin: '0 auto', position: 'relative', borderRadius: 14, overflow: 'hidden', background: '#0B0D14' }}>
-        <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 64, background: 'linear-gradient(180deg, #131622 75%, rgba(19,22,34,0) 100%)', zIndex: 10, display: 'flex', alignItems: 'center', padding: '0 14px', fontSize: 12, fontWeight: 700, color: '#A3E635', pointerEvents: 'none' }}>
-          ▶ ARCADE SHORTS STREAM
+        <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 68, background: 'linear-gradient(180deg, #131622 80%, rgba(19,22,34,0) 100%)', zIndex: 10, display: 'flex', alignItems: 'center', padding: '0 14px', fontSize: 12, fontWeight: 700, color: '#A3E635', pointerEvents: 'none' }}>
+          ▶ ARCADE SHORTS
         </div>
         <iframe key={SHORTS_LIST[idx]} width="100%" height="580" src={YT_EMBED + SHORTS_LIST[idx] + '?autoplay=1&rel=0&modestbranding=1&iv_load_policy=3'} style={{ border: 'none', display: 'block' }} allow="autoplay; encrypted-media" allowFullScreen />
       </div>
       <div style={{ maxWidth: 360, margin: '10px auto 0', display: 'flex', gap: 8 }}>
         <button type="button" onClick={() => setIdx((idx - 1 + SHORTS_LIST.length) % SHORTS_LIST.length)} className="sd-tab" style={{ flex: 1 }}>⬆ წინა</button>
-        <button type="button" onClick={() => { setIdx((idx + 1) % SHORTS_LIST.length); setBonus(+(bonus + 0.05).toFixed(2)); }} className="sd-btn-primary" style={{ flex: 2 }}>⬇ შემდეგი (+$0.05)</button>
+        <button type="button" onClick={() => setIdx((idx + 1) % SHORTS_LIST.length)} className="sd-btn-primary" style={{ flex: 2 }}>⬇ შემდეგი</button>
       </div>
     </section>
   )}
@@ -443,7 +441,7 @@ export function App() {
       <div className="sd-grid-3">
         {VIDEOS_LIST.map((v) => (
           <div key={v} className="sd-card" style={{ padding: 8, position: 'relative', overflow: 'hidden' }}>
-            <div style={{ position: 'absolute', top: 8, left: 8, right: 8, height: 54, background: 'linear-gradient(180deg, #131622 78%, rgba(19,22,34,0) 100%)', zIndex: 10, display: 'flex', alignItems: 'center', padding: '0 10px', fontSize: 11, fontWeight: 700, color: '#94A3B8', pointerEvents: 'none', borderRadius: '8px 8px 0 0' }}>
+            <div style={{ position: 'absolute', top: 8, left: 8, right: 8, height: 58, background: 'linear-gradient(180deg, #131622 82%, rgba(19,22,34,0) 100%)', zIndex: 10, display: 'flex', alignItems: 'center', padding: '0 10px', fontSize: 11, fontWeight: 700, color: '#94A3B8', pointerEvents: 'none', borderRadius: '8px 8px 0 0' }}>
               ▶ FEATURED CLIP
             </div>
             <iframe loading="lazy" width="100%" height="215" src={YT_EMBED + v + '?rel=0&modestbranding=1&iv_load_policy=3'} style={{ borderRadius: 8, border: 'none', display: 'block' }} allowFullScreen />
