@@ -81,7 +81,7 @@ export const YOUTUBE_VIDEOS: string[] = [
   "21bbtT2miaw",
   "13XmknWTz2E"
 ];
-export const YOUTUBE_VIDEOS: string[] = [
+export const YOUTUBE_NEWS_SHORTS: string[] = [
   "dQw4w9WgXcQ",
   "jNQXAC9IVRw"
 ];
