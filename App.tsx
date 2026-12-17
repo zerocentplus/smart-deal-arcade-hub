@@ -416,8 +416,13 @@ export function App() {
                 ? `🦊 ${walletAccount.slice(0, 6)}...${walletAccount.slice(-4)}`
                 : "🦊 Connect MetaMask"}
             </button>
-          <button type='button' onClick={() => setTab(tab==='shorts'?'none':'shorts')} className='sd-tab'>📱 შორტი ({SHORTS_LIST.length})</button><button type='button' onClick={() => setTab(tab==='news'?'none':'news')} className='sd-tab'>📰 NEWS ({NEWS_LIST.length})</button><button type='button' onClick={() => setTab(tab==='videos'?'none':'videos')} className='sd-tab'>🎬 ვიდეო ({VIDEOS_LIST.length})</button>{isOwner && <span className='sd-pill'>Views: {views} (${(views*0.05).toFixed(2)})</span>}</nav>
+                   <button type="button" onClick={() => setTab(tab === "shorts" ? "none" : "shorts")} className="sd-tab">📱 შორტი ({SHORTS_LIST.length})</button>
+          <button type="button" onClick={() => setTab(tab === "news" ? "none" : "news")} className="sd-tab">📰 NEWS ({NEWS_LIST.length})</button>
+          <button type="button" onClick={() => setTab(tab === "videos" ? "none" : "videos")} className="sd-tab">🎬 ვიდეო ({VIDEOS_LIST.length})</button>
+          {isOwner && <span className="sd-pill">Views: {views} (${(views * 0.05).toFixed(2)})</span>}
+        </nav>
         </div>
+
       </header>
 
       <main className="sd-main">
