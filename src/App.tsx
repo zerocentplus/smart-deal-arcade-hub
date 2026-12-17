@@ -438,7 +438,6 @@ export function App() {
         </div>
         <div style={{ maxWidth: isHoriz ? 680 : 360, margin: '0 auto', width: '100%', position: 'relative', borderRadius: 14, overflow: 'hidden', background: '#0B0D14' }}>
             <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 74, background: '#131622', zIndex: 20, pointerEvents: 'none' }} />
-          {!isHoriz && <div style={{ position: 'absolute', bottom: 0, left: 0, width: '78%', height: 95, background: '#131622', zIndex: 20, pointerEvents: 'none' }} />}
           <iframe key={list[i]} width="100%" height={isHoriz ? 390 : 580} src={YT_EMBED + list[i] + '?autoplay=1&rel=0&modestbranding=1&iv_load_policy=3'} style={{ border: 'none', display: 'block' }} allow="autoplay; encrypted-media" allowFullScreen />
         </div>
         <div style={{ maxWidth: isHoriz ? 680 : 360, margin: '10px auto 0', width: '100%', display: 'flex', gap: 8 }}>
