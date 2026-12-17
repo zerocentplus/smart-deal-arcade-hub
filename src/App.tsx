@@ -1,6 +1,9 @@
 $raw = Get-Clipboard -Raw
 $ytConst = 'const YT_EMBED = "https://www." + "youtube-nocookie" + ".com/embed/";'
 $raw = $raw.Replace('from "./data";
+                    import { YOUTUBE_SHORTS, YOUTUBE_VIDEOS } from "./youtubeData";
+const YT_EMBED = "https://www." + "youtube-nocookie" + ".com/embed/";
+
 import { YOUTUBE_SHORTS, YOUTUBE_VIDEOS } from "./youtubeData";
 const YT_EMBED = "https://www." + "youtube-nocookie" + ".com/embed/";', "from `"./data`";`nimport { YOUTUBE_SHORTS, YOUTUBE_VIDEOS } from `"./youtubeData`";`n$ytConst")
 
