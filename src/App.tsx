@@ -4,7 +4,9 @@ import {
   MACRO_OPEN_DATA,
   PRICE_GUESS_ASSETS,
 } from "./data";
-import { YOUTUBE_SHORTS, YOUTUBE_VIDEOS } from "./youtubeData";
+import * as YTData from "./youtubeData";
+const SHORTS_LIST: string[] = (YTData as any).YOUTUBE_SHORTS || [];
+const VIDEOS_LIST: string[] = (YTData as any).YOUTUBE_VIDEOS || [];
 const YT_EMBED = "https://www.youtube-nocookie.com/embed/";
 
 export function App() {
@@ -412,11 +414,35 @@ export function App() {
                 ? `🦊 ${walletAccount.slice(0, 6)}...${walletAccount.slice(-4)}`
                 : "🦊 Connect MetaMask"}
             </button>
-          <button onClick={() => setTab(tab==='shorts'?'none':'shorts')} className='sd-tab'>📱 შორტი</button><button onClick={() => setTab(tab==='videos'?'none':'videos')} className='sd-tab'>🎬 ვიდეო</button></nav>
+          <button type='button' onClick={() => setTab(tab==='shorts'?'none':'shorts')} className='sd-tab'>📱 შორტი ({SHORTS_LIST.length})</button><button type='button' onClick={() => setTab(tab==='videos'?'none':'videos')} className='sd-tab'>🎬 ვიდეო ({VIDEOS_LIST.length})</button></nav>
         </div>
       </header>
 
-      <main className="sd-main">{tab==='shorts' && YOUTUBE_SHORTS.length>0 && <section className='sd-card sd-card-accent'><div className='sd-card-top'><h2>📱 შორტები ({idx+1}/{YOUTUBE_SHORTS.length})</h2><span className='sd-pill'>${bonus.toFixed(2)}</span></div><div style={{maxWidth:360,margin:'0 auto'}}><iframe key={YOUTUBE_SHORTS[idx]} width='100%' height='560' src={YT_EMBED+YOUTUBE_SHORTS[idx]+'?autoplay=1&rel=0'} allowFullScreen /><div style={{display:'flex',gap:8,marginTop:8}}><button onClick={()=>setIdx((idx-1+YOUTUBE_SHORTS.length)%YOUTUBE_SHORTS.length)} className='sd-tab'>⬆ წინა</button><button onClick={()=>{setIdx((idx+1)%YOUTUBE_SHORTS.length);setBonus(+(bonus+0.05).toFixed(2));}} className='sd-btn-primary'>⬇ შემდეგი (+$0.05)</button></div></div></section>}{tab==='videos' && YOUTUBE_VIDEOS.length>0 && <div className='sd-grid-3'>{YOUTUBE_VIDEOS.map(v=><iframe key={v} width='100%' height='200' src={YT_EMBED+v} allowFullScreen />)}</div>}
+      <main className="sd-main">
+  {tab === 'shorts' && SHORTS_LIST.length > 0 && (
+    <section className="sd-card sd-card-accent">
+      <div className="sd-card-top">
+        <h2 className="sd-h2">📱 შორტები ({idx + 1} / {SHORTS_LIST.length})</h2>
+        <span className="sd-pill">Scroll Bonus: ${bonus.toFixed(2)}</span>
+      </div>
+      <div style={{ maxWidth: 360, margin: '0 auto' }}>
+        <iframe key={SHORTS_LIST[idx]} width="100%" height="580" src={YT_EMBED + SHORTS_LIST[idx] + '?autoplay=1&rel=0'} style={{ borderRadius: 12, border: 'none' }} allowFullScreen />
+        <div style={{ display: 'flex', gap: 8, marginTop: 10 }}>
+          <button type="button" onClick={() => setIdx((idx - 1 + SHORTS_LIST.length) % SHORTS_LIST.length)} className="sd-tab" style={{ flex: 1 }}>⬆ წინა</button>
+          <button type="button" onClick={() => { setIdx((idx + 1) % SHORTS_LIST.length); setBonus(+(bonus + 0.05).toFixed(2)); }} className="sd-btn-primary" style={{ flex: 2 }}>⬇ შემდეგი (+$0.05)</button>
+        </div>
+      </div>
+    </section>
+  )}
+  {tab === 'videos' && VIDEOS_LIST.length > 0 && (
+    <div className="sd-grid-3">
+      {VIDEOS_LIST.map((v) => (
+        <div key={v} className="sd-card">
+          <iframe width="100%" height="200" src={YT_EMBED + v + '?rel=0'} style={{ borderRadius: 10, border: 'none' }} allowFullScreen />
+        </div>
+      ))}
+    </div>
+  )}
         {/* TOP ADSENSE SLOT */}
         <div className="sd-ad-slot">
           SPONSORED / GOOGLE ADSENSE DISPLAY SLOT (728×90 RESPONSIVE)
