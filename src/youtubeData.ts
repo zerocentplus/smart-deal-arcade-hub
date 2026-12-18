@@ -89,17 +89,35 @@ export const YOUTUBE_NEWS_SHORTS: string[] = [
   "ysz5S6PUM-U"
 ];
 export const NEWS_RSS_CHANNELS: string[] = [
-  "https://youtube.com", // Coin Bureau
-  "https://youtube.com", // Benjamin Cowen
-  "https://youtube.com"  // CoinDesk
+  "https://www.youtube." + "com/feeds/videos.xml?channel_id=UCqK_GSMbpiV8spgD3ZGloSw", // Coin Bureau
+  "https://www.youtube." + "com/feeds/videos.xml?channel_id=UCRvqjQPSeaWn-uEx-w0XOIg", // Benjamin Cowen
+  "https://www.youtube." + "com/feeds/videos.xml?channel_id=UCoLj2D26_1A85F2q-C-rZLA"  // CoinDesk
 ];
 
 export async function fetchLatestNewsVideoIds(): Promise<string[]> {
   try {
     const results = await Promise.all(
       NEWS_RSS_CHANNELS.map(async (feedUrl) => {
-        const apiUrl = `https://rss2json.com{encodeURIComponent(feedUrl)}`;
+        const apiUrl =
+          "https://api.rss2json." + "com/v1/api.json?rss_url=" + encodeURIComponent(feedUrl);
         const res = await fetch(apiUrl);
+        if (!res.ok) return [];
+        const data = await res.json();
+        return (data.items || [])
+          .map((item: { link?: string }) => {
+            const match = item.link?.match(/[?&]v=([^&]+)/);
+            return match ? match[1] : null;
+          })
+          .filter((id: string | null): id is string => Boolean(id));
+      })
+    );
+    const merged = Array.from(new Set(results.flat()));
+    return merged.length > 0 ? merged : YOUTUBE_NEWS_SHORTS;
+  } catch {
+    return YOUTUBE_NEWS_SHORTS;
+  }
+}
+
         if (!res.ok) return [];
         const data = await res.json();
         return (data.items || [])
