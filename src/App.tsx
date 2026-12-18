@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { Analytics } from "@vercel/analytics/react";
 import {
   DEAL_CATEGORIES,
   MACRO_OPEN_DATA,
@@ -959,6 +960,7 @@ export function App() {
       <footer className="sd-footer">
         Smart Deal Arcade Hub • Independent Financial Calculators, Macro Data, Verified Partner Pools &amp; Web3 Command Terminal
       </footer>
+      <Analytics />
     </div>
   );
 }
