@@ -428,29 +428,35 @@ export function App() {
               {walletAccount
                 ? `🦊 ${walletAccount.slice(0, 6)}...${walletAccount.slice(-4)}`
                 : "🦊 Connect MetaMask"}
-            </butt                  <button type="button" onClick={() => setTab(tab === "shorts" ? "none" : "shorts")} className="sd-tab">🎬 გასართობი ({funList.length})</button>
-                                  <button type="button" onClick={() => setTab(tab === "shorts" ? "none" : "shorts")} className="sd-tab">🎬 გასართობი ({funList.length})</button>
-                  <button type="button" onClick={() => setTab(tab === "news" ? "none" : "news")} className="sd-tab">🧠 შემეცნებითი ({eduList.length})</button>
+                 </button>
+                <button type="button" onClick={() => setTab(tab === "shorts" ? "none" : "shorts")} className="sd-tab">🎬 გასართობი ({funList.length})</button>
+                <button type="button" onClick={() => setTab(tab === "news" ? "none" : "news")} className="sd-tab">🧠 შემეცნებითი ({eduList.length})</button>
+                <button type="button" onClick={() => setTab(tab === "videos" ? "none" : "videos")} className="sd-tab">🎥 ვიდეო ({VIDEOS_LIST.length})</button>
+                {isOwner && <span className="sd-pill">Views: {views} (${(views * 0.05).toFixed(2)})</span>}
+              </nav>
+            </div>
+          </header>
 
+          <main className="sd-main">
+            {tab !== 'none' && (() => {
+              const list = tab === 'news' ? eduList : tab === 'videos' ? VIDEOS_LIST : funList;
+              if (!list.length) return null;
+              const i = idx % list.length;
+              const isHoriz = tab === 'videos';
+              return (
+                <section className="sd-card sd-card-accent">
+                  <div className="sd-card-top">
+                    <h2 className="sd-h2">{tab === 'shorts' ? '🎬 გასართობი' : tab === 'news' ? '🧠 შემეცნებითი' : '🎥 ვიდეო'} ({i + 1} / {list.length})</h2>
+                  </div>
+                  <div style={{ maxWidth: isHoriz ? 680 : 360, margin: '0 auto', width: '100%', position: 'relative', borderRadius: 14, overflow: 'hidden', background: '#080a14' }}>
+                    <iframe key={list[i]} width="100%" height={isHoriz ? 390 : 580} src={YT_EMBED + list[i] + "?autoplay=1&rel=0&modestbranding=1&iv_load_policy=3"} style={{ border: 'none', display: 'block' }} allow="autoplay; encrypted-media" allowFullScreen />
+                  </div>
+                  <div style={{ maxWidth: isHoriz ? 680 : 360, margin: '10px auto 0', width: '100%', display: 'flex', gap: 8 }}>
+                    <button type="button" onClick={() => setIdx((i - 1 + list.length) % list.length)} className="sd-tab" style={{ flex: 1 }}>⬆ წინა</button>
+                    <button type="button" onClick={() => { setIdx((i + 1) % list.length); setViews(v => v + 1); }} className="sd-btn-primary" style={{ flex: 2 }}>⬇ შემდეგი</button>
+                  </div>
+                </section>
 
-;
-    if (!list.length) return null;
-    const i = idx % list.length;
-    const isHoriz = tab === 'videos';
-    return (
-      <section className="sd-card sd-card-accent">
-        <div className="sd-card-top">
-          <h2 className="sd-h2">{tab === 'shorts' ? '📱 შორტები' : tab === 'news' ? '📰 ახალი ამბები' : '🎬 ვიდეოები'} ({i + 1} / {list.length})</h2>
-        </div>
-        <div style={{ maxWidth: isHoriz ? 680 : 360, margin: '0 auto', width: '100%', position: 'relative', borderRadius: 14, overflow: 'hidden', background: '#0B0D14' }}>
-                       const list = tab === 'news' ? eduList : tab === 'videos' ? VIDEOS_LIST : funList;
-          <iframe key={list[i]} width="100%" height={isHoriz ? 390 : 580} src={YT_EMBED + list[i] + '?autoplay=1&rel=0&modestbranding=1&iv_load_policy=3'} style={{ border: 'none', display: 'block' }} allow="autoplay; encrypted-media" allowFullScreen />
-        </div>
-        <div style={{ maxWidth: isHoriz ? 680 : 360, margin: '10px auto 0', width: '100%', display: 'flex', gap: 8 }}>
-          <button type="button" onClick={() => setIdx((i - 1 + list.length) % list.length)} className="sd-tab" style={{ flex: 1 }}>⬆ წინა</button>
-          <button type="button" onClick={() => { setIdx((i + 1) % list.length); setViews(v => v + 1); }} className="sd-btn-primary" style={{ flex: 2 }}>⬇ შემდეგი</button>
-        </div>
-      </section>
     );
   })()}
         {/* TOP ADSENSE SLOT */}
