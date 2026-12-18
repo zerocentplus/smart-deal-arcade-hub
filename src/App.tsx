@@ -7,7 +7,7 @@ import {
 import * as YTData from "./youtubeData";
 const SHORTS_LIST: string[] = (YTData as any).YOUTUBE_SHORTS || [];
 const VIDEOS_LIST: string[] = (YTData as any).YOUTUBE_VIDEOS || [];
-Let NEWS_LIST: string[] = (YTData as any).YOUTUBE_NEWS_SHORTS || [];
+let NEWS_LIST: string[] = (YTData as any).YOUTUBE_NEWS_SHORTS || [];
 let YT_EMBED = "https://www.youtube-nocookie.com/embed/";
 const isOwner = new URLSearchParams(window.location.search).get('admin') === '1';
 
@@ -17,17 +17,19 @@ export function App() {
   const [tab, setTab] = useState<'none'|'shorts'|'news'|'videos'>('shorts');
   const [idx, setIdx] = useState(0);
   const [views, setViews] = useState(0);
-  const [newsLoaded, setNewsLoaded] = useState(0);
+    const [funList, setFunList] = useState<string[]>(SHORTS_LIST);
+  const [eduList, setEduList] = useState<string[]>(NEWS_LIST);
+
   useEffect(() => {
-    if (typeof (YTData as any).fetchLatestNewsVideoIds === "function") {
-      (YTData as any).fetchLatestNewsVideoIds().then((ids: string[]) => {
-        if (ids && ids.length > 0) {
-          NEWS_LIST = ids;
-          setNewsLoaded(ids.length);
-        }
-      });
-    }
+    fetch("/api/feeds")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (data?.entertainment?.length) setFunList([...data.entertainment, ...SHORTS_LIST]);
+        if (data?.educational?.length) setEduList([...data.educational, ...NEWS_LIST]);
+      })
+      .catch(() => {});
   }, []);
+
 
   // --- METAMASK WALLET (STRICT EIP-6963 ISOLATION) ---
   const [walletAccount, setWalletAccount] = useState<string | null>(null);
@@ -426,19 +428,9 @@ export function App() {
               {walletAccount
                 ? `🦊 ${walletAccount.slice(0, 6)}...${walletAccount.slice(-4)}`
                 : "🦊 Connect MetaMask"}
-            </button>
-                   <button type="button" onClick={() => setTab(tab === "shorts" ? "none" : "shorts")} className="sd-tab">📱 შორტი ({SHORTS_LIST.length})</button>
-          <button type="button" onClick={() => setTab(tab === "news" ? "none" : "news")} className="sd-tab">📰 NEWS ({NEWS_LIST.length})</button>
-          <button type="button" onClick={() => setTab(tab === "videos" ? "none" : "videos")} className="sd-tab">🎬 ვიდეო ({VIDEOS_LIST.length})</button>
-          {isOwner && <span className="sd-pill">Views: {views} (${(views * 0.05).toFixed(2)})</span>}
-        </nav>
-        </div>
-
-      </header>
-
-      <main className="sd-main">
-  {tab !== 'none' && (() => {
-    const list = tab === 'news' ? NEWS_LIST : tab === 'videos' ? VIDEOS_LIST : SHORTS_LIST;
+            </butt                  <button type="button" onClick={() => setTab(tab === "shorts" ? "none" : "shorts")} className="sd-tab">🎬 გასართობი ({funList.length})</button>
+                  <button type="button" onClick={() => setTab(tab === "news" ? "none" : "news")} className="sd-tab">🧠 შემეცნებითი ({eduList.length})</button>
+;
     if (!list.length) return null;
     const i = idx % list.length;
     const isHoriz = tab === 'videos';
@@ -448,7 +440,7 @@ export function App() {
           <h2 className="sd-h2">{tab === 'shorts' ? '📱 შორტები' : tab === 'news' ? '📰 ახალი ამბები' : '🎬 ვიდეოები'} ({i + 1} / {list.length})</h2>
         </div>
         <div style={{ maxWidth: isHoriz ? 680 : 360, margin: '0 auto', width: '100%', position: 'relative', borderRadius: 14, overflow: 'hidden', background: '#0B0D14' }}>
-            <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 74, background: '#131622', zIndex: 20, pointerEvents: 'none' }} />
+                  const list = tab === 'news' ? eduList : tab === 'videos' ? VIDEOS_LIST : funList;
           <iframe key={list[i]} width="100%" height={isHoriz ? 390 : 580} src={YT_EMBED + list[i] + '?autoplay=1&rel=0&modestbranding=1&iv_load_policy=3'} style={{ border: 'none', display: 'block' }} allow="autoplay; encrypted-media" allowFullScreen />
         </div>
         <div style={{ maxWidth: isHoriz ? 680 : 360, margin: '10px auto 0', width: '100%', display: 'flex', gap: 8 }}>
