@@ -7,7 +7,7 @@ import {
 import * as YTData from "./youtubeData";
 const SHORTS_LIST: string[] = (YTData as any).YOUTUBE_SHORTS || [];
 const VIDEOS_LIST: string[] = (YTData as any).YOUTUBE_VIDEOS || [];
-const NEWS_LIST: string[] = (YTData as any).YOUTUBE_NEWS_SHORTS || [];
+Let NEWS_LIST: string[] = (YTData as any).YOUTUBE_NEWS_SHORTS || [];
 let YT_EMBED = "https://www.youtube-nocookie.com/embed/";
 const isOwner = new URLSearchParams(window.location.search).get('admin') === '1';
 
