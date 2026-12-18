@@ -949,10 +949,11 @@ export function App() {
           )}
         </section>
 
-        {/* BOTTOM ADSENSE SLOT */}
-        <div className="sd-ad-slot">
-          GOOGLE ADSENSE IN-FEED / MULTIPLEX AD UNIT SLOT
-        </div>
+                 {/* BOTTOM ADSENSE SLOT */}
+          <div className="sd-ad-slot">
+            GOOGLE ADSENSE IN-FEED / MULTIPLEX AD UNIT SLOT
+          </div>
+
       </main>
 
       <footer className="sd-footer">
