@@ -468,17 +468,7 @@ export function App() {
               title="A-ADS Banner"
             />
           </div>
-
-
-
-
-              style={{ border: 0, padding: 0, width: "100%", height: "90px", overflow: "hidden", display: "block", margin: "auto", backgroundColor: "transparent" }}
-              title="A-ADS Banner"
-            />
-          </div>
-
-
-
+           
         {/* SECTION 1: MINI-GAMES */}
         <section>
           <span className="sd-kicker">INTERACTIVE RETENTION ARCADE</span>
