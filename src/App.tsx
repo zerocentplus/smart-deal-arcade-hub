@@ -459,15 +459,16 @@ export function App() {
 
     );
   })()}
-                                             {/* A-ADS MONETIZATION BANNER #2466279 */}
-          <div style={{ width: "100%", maxWidth: 728, margin: "12px auto", textAlign: "center", position: "relative", zIndex: 10 }}>
+                                                      {/* A-ADS MONETIZATION BANNER #2466279 */}
+          <div id="frame" style={{ width: "100%", margin: "12px auto", position: "relative", zIndex: 99998 }}>
             <iframe
               data-aa="2466279"
-              src={"https://acceptable." + "https://a-ads.com"}
-              style={{ border: 0, padding: 0, width: "100%", height: "90px", overflow: "hidden", display: "block", margin: "auto", backgroundColor: "transparent" }}
+              src={"//acceptable.a-ads.com/2466279/?size=Adaptive"}
+              style={{ border: 0, padding: 0, width: "70%", height: "auto", overflow: "hidden", display: "block", margin: "auto" }}
               title="A-ADS Banner"
             />
           </div>
+
 
 
 
