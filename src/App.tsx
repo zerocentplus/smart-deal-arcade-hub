@@ -8,7 +8,7 @@ import * as YTData from "./youtubeData";
 const SHORTS_LIST: string[] = (YTData as any).YOUTUBE_SHORTS || [];
 const VIDEOS_LIST: string[] = (YTData as any).YOUTUBE_VIDEOS || [];
 const NEWS_LIST: string[] = (YTData as any).YOUTUBE_NEWS_SHORTS || [];
-const YT_EMBED = "https://www.youtube-nocookie.com/embed/";
+let YT_EMBED = "https://www.youtube-nocookie.com/embed/";
 const isOwner = new URLSearchParams(window.location.search).get('admin') === '1';
 
 export function App() {
@@ -17,6 +17,17 @@ export function App() {
   const [tab, setTab] = useState<'none'|'shorts'|'news'|'videos'>('shorts');
   const [idx, setIdx] = useState(0);
   const [views, setViews] = useState(0);
+  const [newsLoaded, setNewsLoaded] = useState(0);
+  useEffect(() => {
+    if (typeof (YTData as any).fetchLatestNewsVideoIds === "function") {
+      (YTData as any).fetchLatestNewsVideoIds().then((ids: string[]) => {
+        if (ids && ids.length > 0) {
+          NEWS_LIST = ids;
+          setNewsLoaded(ids.length);
+        }
+      });
+    }
+  }, []);
 
   // --- METAMASK WALLET (STRICT EIP-6963 ISOLATION) ---
   const [walletAccount, setWalletAccount] = useState<string | null>(null);
