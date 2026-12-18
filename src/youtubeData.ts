@@ -117,20 +117,3 @@ export async function fetchLatestNewsVideoIds(): Promise<string[]> {
     return YOUTUBE_NEWS_SHORTS;
   }
 }
-
-        if (!res.ok) return [];
-        const data = await res.json();
-        return (data.items || [])
-          .map((item: { link?: string }) => {
-            const match = item.link?.match(/[?&]v=([^&]+)/);
-            return match ? match[1] : null;
-          })
-          .filter((id: string | null): id is string => Boolean(id));
-      })
-    );
-    const merged = Array.from(new Set(results.flat()));
-    return merged.length > 0 ? merged : YOUTUBE_NEWS_SHORTS;
-  } catch {
-    return YOUTUBE_NEWS_SHORTS;
-  }
-}
