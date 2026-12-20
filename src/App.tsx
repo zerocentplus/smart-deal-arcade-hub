@@ -476,7 +476,8 @@ export function App() {
                     <iframe
             key={Math.floor(views / 3)}
             data-aa="2466279"
-            src="https://a-ads.com"
+            src={"//acceptable.a-https://ads.com"}
+"
             style={{ border: 0, padding: 0, width: "70%", height: "auto", overflow: "hidden", display: "block", margin: "0 auto" }}
             title="A-ADS Banner"
           />
