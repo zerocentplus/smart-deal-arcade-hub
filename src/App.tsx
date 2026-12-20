@@ -473,13 +473,14 @@ export function App() {
             gap: "12px",
           }}
         >
-          <iframe
-            key={Math.floor((views + reflexScore) / 10)}
+                    <iframe
+            key={Math.floor(views / 3)}
             data-aa="2466279"
             src="https://a-ads.com"
             style={{ border: 0, padding: 0, width: "70%", height: "auto", overflow: "hidden", display: "block", margin: "0 auto" }}
             title="A-ADS Banner"
           />
+
           <div id="container-fb75f7c8d75481dcec20047239cdb28a" style={{ width: "100%", maxWidth: "728px", margin: "0 auto" }} />
         </div>
 
