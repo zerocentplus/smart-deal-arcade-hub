@@ -459,15 +459,30 @@ export function App() {
 
     );
   })()}
-                                                      {/* A-ADS MONETIZATION BANNER #2466279 */}
-          <div id="frame" style={{ width: "100%", margin: "12px auto", position: "relative", zIndex: 99998 }}>
-            <iframe
-              data-aa="2466279"
-              src={"//acceptable.a-ads.com/2466279/?size=Adaptive"}
-              style={{ border: 0, padding: 0, width: "70%", height: "auto", overflow: "hidden", display: "block", margin: "auto" }}
-              title="A-ADS Banner"
-            />
-          </div>
+                      {/* MULTI-NETWORK MONETIZATION + SMART AD REFRESH */}
+        <div
+          id="frame"
+          style={{
+            width: "100%",
+            margin: "14px auto",
+            position: "relative",
+            zIndex: 99998,
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            gap: "12px",
+          }}
+        >
+          <iframe
+            key={Math.floor((views + reflexScore) / 10)}
+            data-aa="2466279"
+            src="https://a-ads.com"
+            style={{ border: 0, padding: 0, width: "70%", height: "auto", overflow: "hidden", display: "block", margin: "0 auto" }}
+            title="A-ADS Banner"
+          />
+          <div id="container-fb75f7c8d75481dcec20047239cdb28a" style={{ width: "100%", maxWidth: "728px", margin: "0 auto" }} />
+        </div>
+
            
         {/* SECTION 1: MINI-GAMES */}
         <section>
