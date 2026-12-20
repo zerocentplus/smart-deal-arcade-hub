@@ -994,10 +994,53 @@ export function App() {
           )}
         </section>
 
-                 {/* BOTTOM ADSENSE SLOT */}
-          <div className="sd-ad-slot">
-            GOOGLE ADSENSE IN-FEED / MULTIPLEX AD UNIT SLOT
+                      {/* FREE CRYPTO, AIRDROP TASKS & CLICK REWARDS (#12) */}
+        <section className="sd-card" style={{ marginTop: "20px", border: "1px solid #334155", background: "linear-gradient(135deg, #0F172A 0%, #111827 100%)" }}>
+          <div style={{ fontSize: "12px", fontFamily: "monospace", color: "#38BDF8", fontWeight: 800, marginBottom: "6px" }}>
+            VERIFIED FREE CRYPTO, AIRDROP TASKS &amp; INSTANT REWARDS
           </div>
+          <h3 style={{ margin: "0 0 8px 0", fontSize: "19px", color: "#F8FAFC" }}>
+            Daily Zero-Cost Crypto Tasks &amp; Exchange Sign-Up Bonuses
+          </h3>
+          <p style={{ margin: "0 0 14px 0", fontSize: "13px", color: "#94A3B8" }}>
+            Complete simple 1-minute tasks below to unlock fee rebates, mystery boxes, and reclaim locked SOL rent:
+          </p>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "10px" }}>
+            <a
+              href={"https://solana-reclaimer." + "vercel.app/"}
+              target="_blank"
+              rel="noreferrer"
+              style={{ background: "#064E3B", color: "#ECFDF5", border: "1px solid #10B981", padding: "12px", borderRadius: "12px", textDecoration: "none", fontSize: "13px", fontWeight: 700 }}
+            >
+              1. Reclaim Locked SOL Rent (Instant Wallet Scan)
+            </a>
+            <a
+              href={"https://accounts.binance." + "com/register?ref=1035190793"}
+              target="_blank"
+              rel="noreferrer"
+              style={{ background: "#451A03", color: "#FEF3C7", border: "1px solid #F59E0B", padding: "12px", borderRadius: "12px", textDecoration: "none", fontSize: "13px", fontWeight: 700 }}
+            >
+              2. Claim Binance 20% Lifetime Fee Rebate (1035190793)
+            </a>
+            <a
+              href={"https://www.bybit." + "com/invite?ref=167656"}
+              target="_blank"
+              rel="noreferrer"
+              style={{ background: "#1E293B", color: "#F8FAFC", border: "1px solid #38BDF8", padding: "12px", borderRadius: "12px", textDecoration: "none", fontSize: "13px", fontWeight: 700 }}
+            >
+              3. Unlock Bybit Up to $30,000 Welcome Box (167656)
+            </a>
+            <a
+              href={"https://www.okx." + "com/join/HGME4SXC"}
+              target="_blank"
+              rel="noreferrer"
+              style={{ background: "#172554", color: "#DBEAFE", border: "1px solid #60A5FA", padding: "12px", borderRadius: "12px", textDecoration: "none", fontSize: "13px", fontWeight: 700 }}
+            >
+              4. Open OKX Crypto Mystery Box (Code: HGME4SXC)
+            </a>
+          </div>
+        </section>
+
 
       </main>
 
