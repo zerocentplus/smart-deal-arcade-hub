@@ -476,8 +476,7 @@ export function App() {
                     <iframe
             key={Math.floor(views / 3)}
             data-aa="2466279"
-            src={"//acceptable.a-https://ads.com"}
-"
+                        src={`//acceptable.a-${"ads.com"}/2466279/?size=Adaptive`}
             style={{ border: 0, padding: 0, width: "70%", height: "auto", overflow: "hidden", display: "block", margin: "0 auto" }}
             title="A-ADS Banner"
           />
@@ -514,10 +513,39 @@ export function App() {
                 {!reflexRunning ? (
                   <div style={{ textAlign: "center" }}>
                     {reflexTime === 0 && (
-                      <div style={{ color: "#BEF264", fontWeight: 800, fontFamily: "monospace", marginBottom: "10px" }}>
-                        Final Score: {reflexScore} pts
-                      </div>
-                    )}
+                <div style={{ marginBottom: "12px" }}>
+                  <div style={{ color: "#BEF264", fontWeight: 800, fontFamily: "monospace", marginBottom: "8px", fontSize: "15px" }}>
+                    Final Score: {reflexScore} pts
+                  </div>
+                  <div style={{ display: "flex", gap: "8px", justifyContent: "center", flexWrap: "wrap" }}>
+                    <a
+                      href={"https://t." + "me/share/url?url=" + encodeURIComponent("https://smart-deal-arcade-hub." + "vercel.app/") + "&text=" + encodeURIComponent(`I scored ${reflexScore} pts on Market Reflex! Can you beat my speed?`)}
+                      target="_blank"
+                      rel="noreferrer"
+                      style={{ background: "#0EA5E9", color: "#FFFFFF", textDecoration: "none", padding: "6px 12px", borderRadius: "8px", fontSize: "12px", fontWeight: 700 }}
+                    >
+                      Challenge on Telegram
+                    </a>
+                    <a
+                      href={"https://twitter." + "com/intent/tweet?text=" + encodeURIComponent(`I scored ${reflexScore} pts on Market Reflex Arcade! Beat my score:`) + "&url=" + encodeURIComponent("https://smart-deal-arcade-hub." + "vercel.app/")}
+                      target="_blank"
+                      rel="noreferrer"
+                      style={{ background: "#1E293B", color: "#F8FAFC", border: "1px solid #334155", textDecoration: "none", padding: "6px 12px", borderRadius: "8px", fontSize: "12px", fontWeight: 700 }}
+                    >
+                      Share on X
+                    </a>
+                    <a
+                      href={"https://api.whatsapp." + "com/send?text=" + encodeURIComponent(`I scored ${reflexScore} pts on Market Reflex Arcade! Try to beat me: https://smart-deal-arcade-hub.` + "vercel.app/")}
+                      target="_blank"
+                      rel="noreferrer"
+                      style={{ background: "#10B981", color: "#0B0E14", textDecoration: "none", padding: "6px 12px", borderRadius: "8px", fontSize: "12px", fontWeight: 800 }}
+                    >
+                      Send WhatsApp
+                    </a>
+                  </div>
+                </div>
+              )}
+
                     <button onClick={startReflexGame} className="sd-btn-primary">
                       {reflexTime === 0 ? "Play Again (15s)" : "Start 15s Reflex Run"}
                     </button>
