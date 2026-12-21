@@ -994,10 +994,7 @@ export function App() {
           )}
         </section>
 
-                            {/* FREE CRYPTO, AIRDROP TASKS & CLICK MAGNET (#12) */}
-        <section className="sd-card" style={{ marginTop: "20px", border: "1px solid #334155", background: "linear-gradient(135deg, #0F172A 0%, #111827 100%)" }}>
-          <div style={{ fontSize: "12px", fontFamily: "monospace", color: "#38BDF8", fontWeight: 800, marginBottom: "6px" }}>
-            VERIFIED FREE CRYPTO, AIRDROP TASKS &amp; INSTANT REWARDS
+                            4CEevVsBQEaBPtAkGYKYjAS2dGjML5RtT7ejK21oJyAmTO, AIRDROP TASKS &amp; INSTANT REWARDS
           </div>
           <h3 style={{ margin: "0 0 8px 0", fontSize: "19px", color: "#F8FAFC" }}>
             Daily Zero-Cost Crypto Tasks &amp; Exchange Sign-Up Bonuses
