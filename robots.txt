@@ -1,0 +1,4 @@
+﻿User-agent: *
+Allow: /
+Sitemap: https://smart-deal-arcade-hub.vercel.app/sitemap.xml
+
